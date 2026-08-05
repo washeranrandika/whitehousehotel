@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden bg-[#0A192F]">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#0A192F]">
       {/* Background Radial Glow & Image Background */}
       <div className="absolute inset-0 z-0">
         <img
@@ -26,7 +26,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Brand & Headlines */}
-          <div className="lg:col-span-7 text-left space-y-6">
+          <div className="lg:col-span-7 text-left space-y-2">
             
             {/* Top Star Rating Pill */}
             <div className="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-lg-lg text-gold text-xs font-semibold uppercase tracking-widest shadow-luxury">
