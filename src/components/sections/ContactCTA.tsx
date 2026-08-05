@@ -24,18 +24,18 @@ export function ContactCTA() {
         {/* Contact Info Pills */}
         <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
           <a
-            href="tel:+94XXXXXXXXX"
+            href="tel:0716009100"
             className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md hover:bg-gold/20 border border-white/20 hover:border-gold text-white rounded-lg-lg px-6 py-3.5 transition-all shadow-md"
           >
             <Phone className="w-4 h-4 text-gold" />
-            <span className="text-sm font-medium">+94 XX XXX XXXX</span>
+            <span className="text-sm font-medium">071 600 9100</span>
           </a>
           <a
-            href="mailto:info@whitehousehotel.lk"
+            href="mailto:sheranrandika@gmail.com"
             className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md hover:bg-gold/20 border border-white/20 hover:border-gold text-white rounded-lg-lg px-6 py-3.5 transition-all shadow-md"
           >
             <Mail className="w-4 h-4 text-gold" />
-            <span className="text-sm font-medium">info@whitehousehotel.lk</span>
+            <span className="text-sm font-medium">sheranrandika@gmail.com</span>
           </a>
           <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-lg-lg px-6 py-3.5 shadow-md">
             <MapPin className="w-4 h-4 text-gold" />

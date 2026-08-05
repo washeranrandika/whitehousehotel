@@ -18,14 +18,15 @@ const milestones = [
 ];
 
 const whyChooseUs = [
+  "Owned & Managed by Mr. Tikiri Kumara",
+  "100% natural, healthy foods — zero artificial taste items",
+  "Expertly led by our Head of Chef & culinary team",
   "Over 15 years of hospitality excellence",
-  "Award-winning culinary team",
   "Dedicated wedding coordination service",
   "All-inclusive event packages",
   "Premium Halal certified kitchen",
   "24/7 concierge service for hotel guests",
-  "State-of-the-art sound & lighting systems",
-  "Professional in-house décor team",
+  "Professional in-house décor & lighting team",
 ];
 
 export default function AboutPage() {
@@ -34,13 +35,13 @@ export default function AboutPage() {
       {/* Hero */}
       <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-32 text-center">
         <div className="max-w-3xl mx-auto px-6">
-          <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Our Story</p>
+          <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Our Story &amp; Leadership</p>
           <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-6">
             About White House
           </h1>
           <p className="text-gray-300 text-lg leading-relaxed">
-            A story of passion, excellence, and unwavering commitment to creating 
-            unforgettable moments for every guest who walks through our doors.
+            A story of passion, excellence, and unwavering commitment led by Owner Mr. Tikiri Kumara, 
+            creating unforgettable moments and healthy gourmet experiences for every guest.
           </p>
         </div>
       </div>
@@ -50,32 +51,28 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
             <div>
-              <SectionHeader eyebrow="Our History" title="Born from Passion" align="left" />
+              <SectionHeader eyebrow="Our Heritage" title="Leadership &amp; Culinary Excellence" align="left" />
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  White House Hotel &amp; Restaurant was founded with a singular vision: to create 
-                  a space where the finest Sri Lankan traditions meet contemporary luxury. What started 
-                  as a modest restaurant has grown into the region&apos;s most celebrated dining and 
-                  event destination.
+                  White House Hotel &amp; Restaurant was founded and led by <strong>Owner Mr. Tikiri Kumara</strong> with a singular vision: to create 
+                  a space where authentic Sri Lankan warmth meets contemporary luxury.
                 </p>
                 <p>
-                  Our founder believed that every meal should tell a story, and every event should 
-                  leave a lasting impression. This philosophy is woven into every dish we create, 
-                  every table we set, and every celebration we host.
+                  At White House, food quality and guest well-being are paramount. Under the direction of our <strong>Head of Chef</strong>, 
+                  <strong> we do not use artificial taste items</strong> — we use only fresh, natural, healthy ingredients to craft delicious and wholesome dishes.
                 </p>
                 <p>
-                  Today, with over 150 dedicated team members and facilities spanning 20,000 sq. ft., 
-                  we continue to honor that founding vision while constantly innovating to exceed 
-                  the expectations of our discerning guests.
+                  Today, with over 150 dedicated team members, we continue to honor that founding vision while constantly innovating to exceed 
+                  the expectations of our guests.
                 </p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Award, title: "Mission", desc: "To deliver world-class hospitality experiences that celebrate Sri Lankan culture and cuisine with modern luxury." },
-                { icon: Eye, title: "Vision", desc: "To be South Asia's most recognized name in luxury dining and event hospitality." },
-                { icon: Target, title: "Values", desc: "Excellence, authenticity, innovation, and heartfelt service in everything we do." },
-                { icon: Users, title: "Team", desc: "Over 150 passionate hospitality professionals committed to your experience." },
+                { icon: Award, title: "Owner", desc: "Mr. Tikiri Kumara — guiding White House with vision and dedication." },
+                { icon: Eye, title: "Head of Chef", desc: "Master culinary leadership crafting 100% natural & healthy foods." },
+                { icon: Target, title: "Our Promise", desc: "Zero artificial taste items. Pure, natural & healthy food." },
+                { icon: Users, title: "Hospitality Team", desc: "Over 150 passionate professionals committed to excellence." },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="bg-cream rounded p-6">
                   <Icon className="w-8 h-8 text-gold mb-3" />

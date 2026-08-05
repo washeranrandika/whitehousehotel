@@ -66,10 +66,10 @@ export default function ContactPage() {
                 <h2 className="font-serif text-2xl font-bold text-charcoal mb-6">Reach Us</h2>
                 <div className="space-y-5">
                   {[
-                    { icon: Phone, label: "Phone", value: "+94 XX XXX XXXX", href: "tel:+94XXXXXXXXX" },
-                    { icon: Mail, label: "Email", value: "info@whitehousehotel.lk", href: "mailto:info@whitehousehotel.lk" },
-                    { icon: MessageCircle, label: "WhatsApp", value: "+94 XX XXX XXXX", href: "https://wa.me/94XXXXXXXXX" },
-                    { icon: MapPin, label: "Address", value: "Your Street Address, City, Sri Lanka", href: "https://maps.google.com" },
+                    { icon: Phone, label: "Phone", value: "071 600 9100", href: "tel:0716009100" },
+                    { icon: Mail, label: "Email", value: "sheranrandika@gmail.com", href: "mailto:sheranrandika@gmail.com" },
+                    { icon: MessageCircle, label: "WhatsApp", value: "071 600 9100", href: "https://wa.me/94716009100" },
+                    { icon: MapPin, label: "Address", value: "White House Hotel, Sri Lanka", href: "https://maps.google.com" },
                   ].map(({ icon: Icon, label, value, href }) => (
                     <a key={label} href={href} className="flex items-start gap-4 group">
                       <div className="w-10 h-10 bg-gold/10 rounded flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Phone</label>
-                        <input {...register("phone")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="+94 XX XXX XXXX" />
+                        <input {...register("phone")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="071 600 9100" />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Event Type</label>

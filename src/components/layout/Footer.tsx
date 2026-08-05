@@ -65,7 +65,7 @@ export function Footer() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+94XXXXXXXXX"
+              href="tel:0716009100"
               className="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-6 py-4 rounded-lg-lg text-sm transition-all"
             >
               Call Front Desk
@@ -88,7 +88,7 @@ export function Footer() {
               />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Sri Lanka&apos;s premier destination for fine dining, 500-guest luxury wedding halls, and comfortable boutique hotel stays. Serving excellence for over 15 years.
+              Sri Lanka&apos;s premier destination for fine dining, 500-guest luxury wedding halls, and comfortable boutique hotel stays. Owned &amp; Managed by Mr. Tikiri Kumara.
             </p>
             
             {/* Badges */}
@@ -181,19 +181,19 @@ export function Footer() {
               <li className="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
                 <Phone className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
-                  href="tel:+94XXXXXXXXX"
+                  href="tel:0716009100"
                   className="text-xs text-gray-300 hover:text-[#E5A800] font-medium transition-colors"
                 >
-                  +94 XX XXX XXXX
+                  071 600 9100
                 </a>
               </li>
               <li className="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
                 <Mail className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
-                  href="mailto:info@whitehousehotel.lk"
+                  href="mailto:sheranrandika@gmail.com"
                   className="text-xs text-gray-300 hover:text-[#E5A800] font-medium transition-colors"
                 >
-                  info@whitehousehotel.lk
+                  sheranrandika@gmail.com
                 </a>
               </li>
             </ul>

@@ -53,11 +53,11 @@ export function Navbar() {
               ★ ★ ★ ★ ★ 5-Star Hospitality
             </span>
             <a
-              href="tel:+94XXXXXXXXX"
+              href="tel:0716009100"
               className="flex items-center gap-1.5 text-white font-medium hover:text-[#E5A800] transition-colors bg-white/10 px-3 py-1 rounded-lg-lg border border-white/15"
             >
               <Phone className="w-3 h-3 text-[#E5A800]" />
-              <span>+94 XX XXX XXXX</span>
+              <span>071 600 9100</span>
             </a>
           </div>
         </div>

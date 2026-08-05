@@ -37,9 +37,9 @@ export async function FeaturedMenu() {
     <section className="py-24 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
-          eyebrow="100% Halal Chef's Selection"
+          eyebrow="Head of Chef Special — 100% Natural & Healthy"
           title="Featured Food Dishes"
-          subtitle="Handpicked Sri Lankan Rice & Curry, Kottu, Biryani, Fried Rice, and Seafood Specialties"
+          subtitle="Handpicked Sri Lankan Rice & Curry, Kottu, Biryani, Fried Rice, and Seafood Specialties — prepared with natural healthy foods and zero artificial taste items."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">

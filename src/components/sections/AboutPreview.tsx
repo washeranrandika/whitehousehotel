@@ -48,7 +48,7 @@ export function AboutPreview() {
             />
             <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
               <p>
-                Nestled in Sri Lanka, White House Hotel &amp; Restaurant has been a landmark of refined elegance, culinary mastery, and grand celebrations for over 15 years.
+                Nestled in Sri Lanka, White House Hotel &amp; Restaurant — owned by Mr. Tikiri Kumara — is a landmark of refined elegance and culinary mastery. Under the leadership of our Head of Chef, we use 100% natural, healthy foods without any artificial taste items.
               </p>
               <p>
                 Whether you are joining us for an intimate gourmet dinner, relaxing in our boutique hotel suites, or celebrating your dream wedding in our grand hall, every moment is crafted to perfection.
@@ -58,12 +58,12 @@ export function AboutPreview() {
             {/* Checkmark Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {[
-                "100% Authentic Halal Certified Kitchen",
+                "100% Natural Healthy Foods (Zero Artificial Taste)",
+                "Led by Head of Chef & Expert Team",
                 "Grand Banquet Hall for up to 500 Guests",
                 "Boutique Hotel Accommodation",
                 "Dedicated Wedding Event Planners",
-                "Scenic Outdoor Lawn & Patio Dining",
-                "Island-wide Gourmet Outdoor Catering",
+                "100% Authentic Halal Certified Kitchen",
               ].map((feature) => (
                 <div key={feature} className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />

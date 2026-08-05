@@ -89,7 +89,8 @@ export default function RootLayout({
               servesCuisine: ["Sri Lankan", "International", "Continental"],
               hasMenu: `${process.env.NEXT_PUBLIC_SITE_URL}/menu`,
               acceptsReservations: true,
-              telephone: "+94 XX XXX XXXX",
+              telephone: "0716009100",
+              email: "sheranrandika@gmail.com",
               address: {
                 "@type": "PostalAddress",
                 addressCountry: "LK",

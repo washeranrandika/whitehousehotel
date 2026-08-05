@@ -89,11 +89,11 @@ export function HeroSection() {
                 </Button>
               </Link>
               <a
-                href="tel:+94XXXXXXXXX"
+                href="tel:0716009100"
                 className="hidden sm:inline-flex items-center gap-2 text-white/80 hover:text-gold text-sm font-medium transition-colors px-4 py-3"
               >
                 <PhoneCall className="w-4 h-4 text-gold" />
-                <span>+94 XX XXX XXXX</span>
+                <span>071 600 9100</span>
               </a>
             </div>
           </div>

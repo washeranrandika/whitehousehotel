@@ -7,10 +7,10 @@ const experiences = [
     icon: Utensils,
     title: "Fine Dining Restaurant",
     subtitle: "Culinary Masterpieces",
-    description: "Savour over 200+ authentic Sri Lankan and international dishes prepared by master chefs.",
+    description: "Savour over 200+ authentic Sri Lankan and international dishes prepared by our Head of Chef using 100% natural, healthy foods without artificial taste items.",
     image: "/images/interior-dining.jpg",
     link: "/menu",
-    tag: "Authentic Halal",
+    tag: "Natural & Healthy Foods",
   },
   {
     icon: Heart,
