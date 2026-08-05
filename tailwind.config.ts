@@ -9,21 +9,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        white: "#FFFFFF",
+        royal: {
+          DEFAULT: "#1E3A8A",
+          light: "#2563EB",
+          dark: "#0F2942",
+        },
+        blue: {
+          DEFAULT: "#1E3A8A",
+          light: "#2563EB",
+          dark: "#0F2942",
+          navy: "#0A192F",
+        },
         gold: {
           DEFAULT: "#C8A96A",
-          light: "#DFC088",
+          light: "#E2C889",
           dark: "#A8884A",
+          metallic: "#D4AF37",
         },
         charcoal: {
-          DEFAULT: "#2C2C2C",
-          light: "#444444",
+          DEFAULT: "#0F2942", // Royal Navy Blue dark tone
+          light: "#1E3A8A",
         },
         cream: {
-          DEFAULT: "#FAF8F5",
-          dark: "#F0EDE7",
-        },
-        stone: {
-          custom: "#8C8070",
+          DEFAULT: "#F8FAFC", // Ice white with subtle blue warmth
+          dark: "#F1F5F9",
         },
       },
       fontFamily: {
@@ -35,9 +45,10 @@ const config: Config = {
         "2xl": "1.5rem",
       },
       boxShadow: {
-        luxury: "0 4px 24px rgba(0,0,0,0.08)",
-        "luxury-lg": "0 8px 48px rgba(0,0,0,0.12)",
-        gold: "0 4px 20px rgba(200,169,106,0.25)",
+        luxury: "0 4px 24px rgba(30,58,138,0.08)",
+        "luxury-lg": "0 8px 48px rgba(30,58,138,0.14)",
+        gold: "0 4px 20px rgba(200,169,106,0.3)",
+        blue: "0 4px 20px rgba(30,58,138,0.3)",
       },
     },
   },

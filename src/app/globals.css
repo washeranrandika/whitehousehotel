@@ -5,15 +5,17 @@
 /* ─── Base Styles & Custom Variables ─── */
 :root {
   --background: #FFFFFF;
-  --foreground: #2C2C2C;
+  --foreground: #0F2942;
+  --color-blue: #1E3A8A;
+  --color-blue-dark: #0F2942;
+  --color-blue-light: #2563EB;
   --color-gold: #C8A96A;
-  --color-gold-light: #DFC088;
+  --color-gold-light: #E2C889;
   --color-gold-dark: #A8884A;
-  --color-charcoal: #2C2C2C;
-  --color-charcoal-light: #444444;
-  --color-cream: #FAF8F5;
-  --color-cream-dark: #F0EDE7;
-  --color-stone: #8C8070;
+  --color-charcoal: #0F2942;
+  --color-charcoal-light: #1E3A8A;
+  --color-cream: #F8FAFC;
+  --color-cream-dark: #F1F5F9;
   --color-white: #FFFFFF;
 }
 

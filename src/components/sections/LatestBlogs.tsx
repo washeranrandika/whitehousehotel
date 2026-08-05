@@ -8,7 +8,7 @@ const latestPosts = [
     id: "1",
     title: "The Art of Sri Lankan Wedding Cuisine",
     excerpt: "Discover the rich traditions and flavours behind the elaborate feast that graces every Sri Lankan wedding table.",
-    coverImage: null,
+    coverImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
     category: "Culture",
     publishedAt: new Date("2025-12-15"),
     slug: "sri-lankan-wedding-cuisine",
@@ -17,7 +17,7 @@ const latestPosts = [
     id: "2",
     title: "Planning the Perfect Wedding Hall: A Complete Guide",
     excerpt: "From seating arrangements to lighting design, our expert team shares the insider secrets to an unforgettable venue setup.",
-    coverImage: null,
+    coverImage: "/images/buffet-hall.jpg",
     category: "Wedding Tips",
     publishedAt: new Date("2025-12-01"),
     slug: "planning-perfect-wedding-hall",
@@ -26,7 +26,7 @@ const latestPosts = [
     id: "3",
     title: "Top 10 Seafood Dishes You Must Try at White House",
     excerpt: "Our executive chef highlights the most celebrated seafood creations that have made us the talk of the city.",
-    coverImage: null,
+    coverImage: "https://images.unsplash.com/photo-1553240799-36bbf332a5c3?auto=format&fit=crop&w=800&q=80",
     category: "Food & Dining",
     publishedAt: new Date("2025-11-20"),
     slug: "top-10-seafood-dishes",
@@ -61,10 +61,18 @@ export function LatestBlogs() {
               className="group card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gold/30 shadow-luxury"
             >
               {/* Image */}
-              <div className="aspect-[16/9] bg-gradient-to-br from-stone-100 to-stone-200 img-zoom">
-                <div className="w-full h-full flex items-center justify-center text-stone-400 text-xs">
-                  {post.title}
-                </div>
+              <div className="aspect-[16/9] bg-stone-100 img-zoom relative overflow-hidden">
+                {post.coverImage ? (
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-stone-400 text-xs">
+                    {post.title}
+                  </div>
+                )}
               </div>
               {/* Content */}
               <div className="p-6">

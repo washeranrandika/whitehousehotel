@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 };
 
 const blogPosts = [
-  { id: "1", title: "The Art of Sri Lankan Wedding Cuisine", excerpt: "Discover the rich traditions and flavours behind the elaborate feast that graces every Sri Lankan wedding table.", category: "Culture", publishedAt: new Date("2025-12-15"), slug: "sri-lankan-wedding-cuisine", isFeatured: true },
-  { id: "2", title: "Planning the Perfect Wedding Hall: A Complete Guide", excerpt: "From seating arrangements to lighting design, our expert team shares the insider secrets to an unforgettable venue setup.", category: "Wedding Tips", publishedAt: new Date("2025-12-01"), slug: "planning-perfect-wedding-hall", isFeatured: false },
-  { id: "3", title: "Top 10 Seafood Dishes You Must Try at White House", excerpt: "Our executive chef highlights the most celebrated seafood creations that have made us the talk of the city.", category: "Food & Dining", publishedAt: new Date("2025-11-20"), slug: "top-10-seafood-dishes", isFeatured: false },
-  { id: "4", title: "A Guide to Celebrating Milestone Anniversaries", excerpt: "From intimate private dinners to grand ballroom receptions, learn how to craft the perfect anniversary celebration.", category: "Events", publishedAt: new Date("2025-11-05"), slug: "celebrating-milestone-anniversaries", isFeatured: false },
-  { id: "5", title: "The Secret Behind Our Award-Winning Biryani", excerpt: "Executive Chef Suresh reveals the techniques and traditions behind our legendary wedding biryani recipe.", category: "Food & Dining", publishedAt: new Date("2025-10-18"), slug: "award-winning-biryani-secret", isFeatured: false },
-  { id: "6", title: "Corporate Event Planning: Making Every Detail Count", excerpt: "How White House Hotel transforms corporate dinners and conferences into memorable professional experiences.", category: "Events", publishedAt: new Date("2025-10-02"), slug: "corporate-event-planning-guide", isFeatured: false },
+  { id: "1", title: "The Art of Sri Lankan Wedding Cuisine", excerpt: "Discover the rich traditions and flavours behind the elaborate feast that graces every Sri Lankan wedding table.", category: "Culture", publishedAt: new Date("2025-12-15"), slug: "sri-lankan-wedding-cuisine", isFeatured: true, coverImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" },
+  { id: "2", title: "Planning the Perfect Wedding Hall: A Complete Guide", excerpt: "From seating arrangements to lighting design, our expert team shares the insider secrets to an unforgettable venue setup.", category: "Wedding Tips", publishedAt: new Date("2025-12-01"), slug: "planning-perfect-wedding-hall", isFeatured: false, coverImage: "/images/buffet-hall.jpg" },
+  { id: "3", title: "Top 10 Seafood Dishes You Must Try at White House", excerpt: "Our executive chef highlights the most celebrated seafood creations that have made us the talk of the city.", category: "Food & Dining", publishedAt: new Date("2025-11-20"), slug: "top-10-seafood-dishes", isFeatured: false, coverImage: "https://images.unsplash.com/photo-1553240799-36bbf332a5c3?auto=format&fit=crop&w=800&q=80" },
+  { id: "4", title: "A Guide to Celebrating Milestone Anniversaries", excerpt: "From intimate private dinners to grand ballroom receptions, learn how to craft the perfect anniversary celebration.", category: "Events", publishedAt: new Date("2025-11-05"), slug: "celebrating-milestone-anniversaries", isFeatured: false, coverImage: "/images/outdoor-patio.jpg" },
+  { id: "5", title: "The Secret Behind Our Award-Winning Biryani", excerpt: "Executive Chef Suresh reveals the techniques and traditions behind our legendary wedding biryani recipe.", category: "Food & Dining", publishedAt: new Date("2025-10-18"), slug: "award-winning-biryani-secret", isFeatured: false, coverImage: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" },
+  { id: "6", title: "Corporate Event Planning: Making Every Detail Count", excerpt: "How White House Hotel transforms corporate dinners and conferences into memorable professional experiences.", category: "Events", publishedAt: new Date("2025-10-02"), slug: "corporate-event-planning-guide", isFeatured: false, coverImage: "/images/interior-dining.jpg" },
 ];
 
 const categories = ["All", "Culture", "Wedding Tips", "Food & Dining", "Events"];
@@ -27,7 +27,7 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero */}
-      <div className="bg-gradient-to-r from-charcoal to-[#3d2f20] py-28 text-center">
+      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-28 text-center">
         <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Stories & Insights</p>
         <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-4">Our Blog</h1>
         <p className="text-gray-300 text-lg max-w-xl mx-auto">
@@ -41,8 +41,8 @@ export default function BlogPage() {
           {featured && (
             <Link href={`/blog/${featured.slug}`} className="group block mb-16">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-luxury-lg border border-gray-100">
-                <div className="aspect-video lg:aspect-auto bg-gradient-to-br from-stone-200 to-stone-300 lg:min-h-[380px] flex items-center justify-center img-zoom">
-                  <p className="text-stone-500 text-sm">{featured.title}</p>
+                <div className="aspect-video lg:aspect-auto bg-stone-100 lg:min-h-[380px] img-zoom relative overflow-hidden">
+                  <img src={featured.coverImage} alt={featured.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="p-10 bg-cream flex flex-col justify-center">
                   <span className="inline-block bg-gold/10 text-gold text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full w-fit mb-4">
@@ -70,8 +70,8 @@ export default function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="group card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-luxury"
               >
-                <div className="aspect-[16/9] bg-gradient-to-br from-stone-100 to-stone-200 img-zoom flex items-center justify-center">
-                  <p className="text-stone-400 text-xs text-center px-4">{post.title}</p>
+                <div className="aspect-[16/9] bg-stone-100 img-zoom relative overflow-hidden">
+                  <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="p-6">
                   <span className="text-gold text-xs font-semibold uppercase tracking-wider">{post.category}</span>

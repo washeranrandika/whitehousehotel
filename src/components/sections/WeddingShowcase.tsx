@@ -14,7 +14,7 @@ export function WeddingShowcase() {
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal to-[#3d2f20]" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F]" aria-hidden />
       <div
         className="absolute inset-0 opacity-10"
         style={{
@@ -68,19 +68,35 @@ export function WeddingShowcase() {
           {/* Image Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] bg-gradient-to-br from-stone-400/30 to-stone-600/30 border border-white/10 flex items-center justify-center">
-                <p className="text-white/40 text-xs">Wedding Hall Photo 1</p>
+              <div className="rounded-2xl overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+                <img
+                  src="/images/buffet-hall.jpg"
+                  alt="White House Wedding Banquet Hall & Buffet Setup"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="rounded-2xl overflow-hidden aspect-square bg-gradient-to-br from-stone-400/20 to-stone-600/20 border border-white/10 flex items-center justify-center">
-                <p className="text-white/40 text-xs">Bridal Room</p>
+              <div className="rounded-2xl overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+                <img
+                  src="/images/logo-signboard.jpg"
+                  alt="White House Hotel Signboard"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
             <div className="space-y-4 mt-8">
-              <div className="rounded-2xl overflow-hidden aspect-square bg-gradient-to-br from-stone-400/20 to-stone-600/20 border border-white/10 flex items-center justify-center">
-                <p className="text-white/40 text-xs">Decoration</p>
+              <div className="rounded-2xl overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+                <img
+                  src="/images/outdoor-patio.jpg"
+                  alt="White House Outdoor Lawn & Garden"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] bg-gradient-to-br from-stone-400/30 to-stone-600/30 border border-white/10 flex items-center justify-center">
-                <p className="text-white/40 text-xs">Wedding Dinner</p>
+              <div className="rounded-2xl overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+                <img
+                  src="/images/interior-dining.jpg"
+                  alt="White House Main Event Hall Dining Entrance"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </div>

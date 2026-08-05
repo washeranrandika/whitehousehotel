@@ -15,7 +15,7 @@ const featuredItems = [
     prepTime: 25,
     spiceLevel: "MILD",
     dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: null,
+    image: "https://images.unsplash.com/photo-1553240799-36bbf332a5c3?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "2",
@@ -28,7 +28,7 @@ const featuredItems = [
     dietaryTags: [
       { name: "Halal", color: "#10B981" },
     ],
-    image: null,
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "3",
@@ -39,7 +39,7 @@ const featuredItems = [
     prepTime: 30,
     spiceLevel: "HOT",
     dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: null,
+    image: "https://images.unsplash.com/photo-1559742811-822863cc4536?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "4",
@@ -50,7 +50,7 @@ const featuredItems = [
     prepTime: 20,
     spiceLevel: "MEDIUM",
     dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: null,
+    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "5",
@@ -61,7 +61,7 @@ const featuredItems = [
     prepTime: 15,
     spiceLevel: "MILD",
     dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: null,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "6",
@@ -72,7 +72,7 @@ const featuredItems = [
     prepTime: 5,
     spiceLevel: "NONE",
     dietaryTags: [{ name: "Vegetarian", color: "#8B5CF6" }],
-    image: null,
+    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -93,12 +93,20 @@ export function FeaturedMenu() {
               className="bg-white rounded-2xl overflow-hidden shadow-luxury card-hover group"
             >
               {/* Image */}
-              <div className="aspect-[4/3] bg-gradient-to-br from-stone-100 to-stone-200 img-zoom relative">
-                <div className="absolute inset-0 flex items-center justify-center text-stone-400 text-sm">
-                  {item.name}
-                </div>
+              <div className="aspect-[4/3] bg-stone-100 img-zoom relative overflow-hidden">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-stone-400 text-sm">
+                    {item.name}
+                  </div>
+                )}
                 {/* Category badge */}
-                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-full">
+                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-full shadow-sm">
                   {item.category}
                 </span>
               </div>

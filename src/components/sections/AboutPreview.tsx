@@ -9,11 +9,13 @@ export function AboutPreview() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Image Side */}
           <div className="relative">
-            {/* Main image placeholder */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-stone-200 to-stone-300 shadow-luxury-lg">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <p className="text-stone-500 text-sm">Restaurant Interior Image</p>
-              </div>
+            {/* Main image */}
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom">
+              <img
+                src="/images/outdoor-patio.jpg"
+                alt="White House Hotel Garden & Dining Area"
+                className="w-full h-full object-cover"
+              />
             </div>
             {/* Floating accent card */}
             <div className="absolute -bottom-6 -right-6 bg-gold text-white rounded-2xl p-6 shadow-gold">

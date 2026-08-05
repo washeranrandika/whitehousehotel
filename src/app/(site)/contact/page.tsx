@@ -49,7 +49,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <div className="bg-gradient-to-r from-charcoal to-[#3d2f20] py-28 text-center">
+      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-28 text-center">
         <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Get In Touch</p>
         <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-4">Contact Us</h1>
         <p className="text-gray-300 text-lg max-w-xl mx-auto">

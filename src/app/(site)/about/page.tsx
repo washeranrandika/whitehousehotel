@@ -32,7 +32,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <div className="bg-gradient-to-r from-charcoal to-[#3d2f20] py-32 text-center">
+      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-32 text-center">
         <div className="max-w-3xl mx-auto px-6">
           <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Our Story</p>
           <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-6">
@@ -83,6 +83,22 @@ export default function AboutPage() {
                   <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Photo Showcase */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+              <img src="/images/exterior-building.jpg" alt="White House Mansion Premises" className="w-full h-full object-cover" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+              <img src="/images/outdoor-patio.jpg" alt="White House Garden Patio" className="w-full h-full object-cover" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+              <img src="/images/buffet-hall.jpg" alt="White House Event Hall & Buffet" className="w-full h-full object-cover" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+              <img src="/images/interior-dining.jpg" alt="White House Main Dining Entrance" className="w-full h-full object-cover" />
             </div>
           </div>
 

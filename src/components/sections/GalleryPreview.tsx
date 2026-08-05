@@ -3,12 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const galleryImages = [
-  { id: "1", category: "Wedding", label: "Grand Wedding Hall" },
-  { id: "2", category: "Food", label: "Lobster Platter" },
-  { id: "3", category: "Restaurant", label: "Dining Area" },
-  { id: "4", category: "Wedding", label: "Bridal Stage" },
-  { id: "5", category: "Food", label: "Biryani Feast" },
-  { id: "6", category: "Hotel", label: "Suite Room" },
+  { id: "1", category: "Hotel Exterior", label: "White House Premises", src: "/images/exterior-building.jpg" },
+  { id: "2", category: "Event & Catering", label: "Buffet Banquet Hall", src: "/images/buffet-hall.jpg" },
+  { id: "3", category: "Dining Area", label: "Main Event Hall Entrance", src: "/images/interior-dining.jpg" },
+  { id: "4", category: "Outdoor Garden", label: "Garden Dining & Patio", src: "/images/outdoor-patio.jpg" },
+  { id: "5", category: "Entrance & Brand", label: "Official Hotel Signboard", src: "/images/logo-signboard.jpg" },
 ];
 
 export function GalleryPreview() {
@@ -26,17 +25,22 @@ export function GalleryPreview() {
           {galleryImages.map((img, i) => (
             <div
               key={img.id}
-              className={`img-zoom rounded-2xl overflow-hidden shadow-luxury group cursor-pointer bg-gradient-to-br from-stone-200 to-stone-300 relative ${
-                i === 0 ? "row-span-2" : ""
-              } ${i === 0 ? "aspect-auto min-h-[400px]" : "aspect-[4/3]"}`}
+              className={`img-zoom rounded-2xl overflow-hidden shadow-luxury group cursor-pointer bg-stone-200 relative ${
+                i === 0 ? "row-span-2 min-h-[400px]" : "aspect-[4/3]"
+              }`}
             >
-              <div className="absolute inset-0 flex items-center justify-center text-stone-500 text-sm">
-                {img.label}
-              </div>
+              <img
+                src={img.src}
+                alt={img.label}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
               {/* Category label overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-white text-xs font-medium uppercase tracking-wider">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span className="text-gold text-xs font-semibold uppercase tracking-wider block">
                   {img.category}
+                </span>
+                <span className="text-white text-sm font-medium">
+                  {img.label}
                 </span>
               </div>
             </div>

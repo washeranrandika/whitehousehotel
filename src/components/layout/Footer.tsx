@@ -48,13 +48,22 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="mb-6">
-              <h3 className="font-serif text-2xl font-bold text-white mb-1">
-                White House
-              </h3>
-              <p className="text-gold text-xs uppercase tracking-[0.3em] font-semibold">
-                Hotel &amp; Restaurant
-              </p>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl overflow-hidden border border-gold/40 shadow-sm relative shrink-0">
+                <img
+                  src="/images/logo-signboard.jpg"
+                  alt="White House Hotel & Restaurant Logo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h3 className="font-serif text-2xl font-bold text-white mb-0.5">
+                  White House
+                </h3>
+                <p className="text-gold text-xs uppercase tracking-[0.3em] font-semibold">
+                  Hotel &amp; Restaurant
+                </p>
+              </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               A premier destination for luxury dining, elegant weddings, and 

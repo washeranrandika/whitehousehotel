@@ -39,8 +39,14 @@ export default function WeddingPage() {
   return (
     <>
       {/* Hero */}
-      <div className="relative min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-charcoal to-[#2d1f15] text-center">
-        <div className="relative z-10 max-w-3xl mx-auto px-6">
+      <div className="relative min-h-[70vh] flex items-center justify-center text-center overflow-hidden">
+        <img
+          src="/images/buffet-hall.jpg"
+          alt="White House Hotel Wedding Hall"
+          className="absolute inset-0 w-full h-full object-cover filter brightness-75 scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40" />
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20">
           <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Celebrations</p>
           <h1 className="font-serif text-5xl md:text-7xl text-white font-bold mb-6">
             Your Perfect<br />
@@ -49,7 +55,7 @@ export default function WeddingPage() {
           <p className="text-gray-300 text-lg mb-8">
             An exquisite setting for the most important day of your life. Timeless elegance meets modern luxury.
           </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-full transition-all">
+          <Link href="/contact" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-full transition-all shadow-gold">
             Book a Consultation
           </Link>
         </div>

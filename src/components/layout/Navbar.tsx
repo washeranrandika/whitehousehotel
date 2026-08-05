@@ -62,6 +62,13 @@ export function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-gold/30 shadow-sm relative shrink-0">
+                <img
+                  src="/images/logo-signboard.jpg"
+                  alt="White House Hotel & Restaurant Logo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div className="flex flex-col leading-none">
                 <span className="font-serif text-xl font-bold text-charcoal group-hover:text-gold transition-colors">
                   White House

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Link from "next/link";
-import { Utensils, Hotel, Heart, ChefHat, PartyPopper, Coffee, Palmtree } from "lucide-react";
+import { Utensils, Hotel, Heart, ChefHat, PartyPopper, Coffee, Palmtree, Truck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -19,6 +19,7 @@ const services = [
     features: ["200+ menu items", "Private dining rooms", "Live cooking stations", "Special occasion menus", "Halal certified kitchen", "Kids menu available"],
     ctaLabel: "View Menu",
     ctaHref: "/menu",
+    imgSrc: "/images/interior-dining.jpg",
   },
   {
     icon: Hotel,
@@ -28,6 +29,7 @@ const services = [
     features: ["Deluxe and suite rooms", "Room service 24/7", "High-speed Wi-Fi", "Air conditioning", "In-room minibar", "Concierge service"],
     ctaLabel: "Book a Room",
     ctaHref: "/contact",
+    imgSrc: "/images/exterior-building.jpg",
   },
   {
     icon: Heart,
@@ -37,6 +39,7 @@ const services = [
     features: ["Hall for up to 500 guests", "Dedicated coordinator", "Custom décor packages", "In-house catering", "Sound & lighting", "Bridal suite"],
     ctaLabel: "Explore Wedding Hall",
     ctaHref: "/wedding",
+    imgSrc: "/images/buffet-hall.jpg",
   },
   {
     icon: PartyPopper,
@@ -46,15 +49,17 @@ const services = [
     features: ["Multiple venue options", "AV equipment", "Custom seating arrangements", "Event planning support", "Catering included", "Valet parking"],
     ctaLabel: "Plan an Event",
     ctaHref: "/contact",
+    imgSrc: "/images/outdoor-patio.jpg",
   },
   {
-    icon: ChefHat,
+    icon: Truck,
     id: "catering",
-    title: "Catering Services",
-    description: "Our professional catering team brings the White House culinary experience to your location — corporate offices, outdoor venues, or private residences.",
-    features: ["On-site cooking teams", "Custom menu planning", "Buffet & à la carte", "Equipment provided", "Halal certified", "Island-wide delivery"],
-    ctaLabel: "Request a Quote",
+    title: "Outdoor Catering",
+    description: "Bring the exquisite taste of White House to your chosen venue. Full-service catering for weddings, corporate events, and private parties.",
+    features: ["On-site live kitchen", "Customized menu design", "Full serving staff", "Tableware & linen provided", "Beverage service", "Setup & cleanup"],
+    ctaLabel: "Request Catering Quote",
     ctaHref: "/contact",
+    imgSrc: "/images/buffet-hall.jpg",
   },
   {
     icon: Coffee,
@@ -80,7 +85,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <div className="bg-gradient-to-r from-charcoal to-[#3d2f20] py-28 text-center">
+      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-28 text-center">
         <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">What We Offer</p>
         <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-4">Our Services</h1>
         <p className="text-gray-300 text-lg max-w-xl mx-auto">
@@ -102,8 +107,12 @@ export default function ServicesPage() {
                 >
                   {/* Image */}
                   <div className={`${!isEven ? "lg:order-2" : ""}`}>
-                    <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-stone-100 to-stone-200 overflow-hidden img-zoom shadow-luxury-lg flex items-center justify-center">
-                      <Icon className="w-16 h-16 text-stone-400" />
+                    <div className="aspect-[4/3] rounded-2xl overflow-hidden img-zoom shadow-luxury-lg relative bg-stone-100">
+                      <img
+                        src={svc.imgSrc}
+                        alt={svc.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   </div>
 
