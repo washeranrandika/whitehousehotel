@@ -3,77 +3,36 @@ import { ArrowRight, Clock, Utensils } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Badge, SpiceBadge } from "@/components/ui/Badge";
 import { formatPrice } from "@/lib/utils";
+import { prisma } from "@/lib/prisma";
 
-const featuredItems = [
-  {
-    id: "rc-1",
-    name: "White House Royal Rice & Curry Feast",
-    category: "Rice & Curry",
-    description: "Steaming red & white basmati with 6 village curries, fried fish/chicken, papadum & coconut sambol",
-    basePrice: 950,
-    prepTime: 15,
-    spiceLevel: "MEDIUM",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }, { name: "Special", color: "#E5A800" }],
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "kt-1",
-    name: "Cheese & Roast Chicken Kottu",
-    category: "Kottu Roti",
-    description: "Signature shredded roti chopped with roast chicken, melted cheese, eggs & spicy gravy",
-    basePrice: 1150,
-    prepTime: 20,
-    spiceLevel: "MEDIUM",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }, { name: "Bestseller", color: "#E5A800" }],
-    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "fr-1",
-    name: "White House Special Fried Rice",
-    category: "Fried Rice & Biryani",
-    description: "Wok-fried basmati rice loaded with chicken, prawns, cuttlefish, eggs & chili paste",
-    basePrice: 1400,
-    prepTime: 20,
-    spiceLevel: "MEDIUM",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }, { name: "Chef's Special", color: "#E5A800" }],
-    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "fr-2",
-    name: "Royal Hyderabadi Chicken Biryani",
-    category: "Fried Rice & Biryani",
-    description: "Fragrant saffron basmati rice dum-cooked with tender chicken, egg & mint raita",
-    basePrice: 1250,
-    prepTime: 25,
-    spiceLevel: "MEDIUM",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "kt-2",
-    name: "Special Mixed Seafood Kottu",
-    category: "Kottu Roti",
-    description: "Chopped godamba roti wok-fried with fresh prawns, cuttlefish, fish & curry reduction",
-    basePrice: 1350,
-    prepTime: 20,
-    spiceLevel: "HOT",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: "https://images.unsplash.com/photo-1559742811-822863cc4536?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "sf-1",
-    name: "Grilled Garlic Jumbo Lobster",
-    category: "Seafood Special",
-    description: "Fresh ocean lobster grilled with garlic herb butter, french fries & garden salad",
-    basePrice: 3400,
-    prepTime: 25,
-    spiceLevel: "MILD",
-    dietaryTags: [{ name: "Halal", color: "#10B981" }],
-    image: "https://images.unsplash.com/photo-1553240799-36bbf332a5c3?auto=format&fit=crop&w=800&q=80",
-  },
-];
+export async function FeaturedMenu() {
+  let dbItems: any[] = [];
+  try {
+    dbItems = await prisma.menuItem.findMany({
+      where: { isFeatured: true, isAvailable: true },
+      include: {
+        category: true,
+        images: { where: { isPrimary: true }, take: 1 },
+        dietaryTags: true,
+      },
+      take: 6,
+    });
+  } catch (error) {
+    console.error("Failed to fetch featured menu items:", error);
+  }
 
-export function FeaturedMenu() {
+  const featuredItems = dbItems.map(item => ({
+    id: item.id,
+    name: item.name,
+    category: item.category?.name || "Uncategorized",
+    description: item.description || "",
+    basePrice: item.basePrice?.toNumber ? item.basePrice.toNumber() : Number(item.basePrice),
+    prepTime: item.prepTime,
+    spiceLevel: item.spiceLevel,
+    dietaryTags: item.dietaryTags,
+    image: item.images?.[0]?.secureUrl || "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+  }));
+
   return (
     <section className="py-24 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-6">
@@ -120,7 +79,7 @@ export function FeaturedMenu() {
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <div className="flex items-center gap-2 flex-wrap">
                     <SpiceBadge level={item.spiceLevel} />
-                    {item.dietaryTags.map((tag) => (
+                    {item.dietaryTags.map((tag: any) => (
                       <Badge key={tag.name} color={tag.color}>
                         {tag.name}
                       </Badge>
@@ -153,3 +112,4 @@ export function FeaturedMenu() {
     </section>
   );
 }
+

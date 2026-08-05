@@ -132,6 +132,130 @@ async function main() {
   }
   console.log("✅ Services seeded");
 
+  // ─── Menu Items ────────────────────────────────────────────────────────────
+  const categories = await prisma.menuCategory.findMany();
+  const getCatId = (slug: string) => categories.find(c => c.slug === slug)?.id;
+
+  const menuItems = [
+    {
+      name: "Sri Lankan Seafood Fried Rice",
+      slug: "seafood-fried-rice",
+      description: "A highly appetizing Sri Lankan Seafood Fried Rice with prawns and calamari.",
+      categoryId: getCatId("rice")!,
+      basePrice: 1500,
+      spiceLevel: "MEDIUM" as const,
+      isFeatured: true,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/seafood_fried_rice_1785926143125.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Spicy Devilled Chicken",
+      slug: "spicy-devilled-chicken",
+      description: "Spicy Devilled Chicken with bell peppers and onions, glossy sauce.",
+      categoryId: getCatId("chicken")!,
+      basePrice: 1200,
+      spiceLevel: "HOT" as const,
+      isFeatured: true,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/devilled_chicken_1785926153812.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Garlic Butter Prawns",
+      slug: "garlic-butter-prawns",
+      description: "Garlic Butter Prawns garnished with parsley and lemon wedges.",
+      categoryId: getCatId("seafood")!,
+      basePrice: 1800,
+      spiceLevel: "MILD" as const,
+      isFeatured: true,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/garlic_butter_prawns_1785926162414.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Sri Lankan Beef Curry",
+      slug: "beef-curry",
+      description: "Dark, rich Sri Lankan Beef Curry in a clay pot, garnished with curry leaves.",
+      categoryId: getCatId("beef-mutton")!,
+      basePrice: 1400,
+      spiceLevel: "HOT" as const,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/beef_curry_1785926171528.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Crispy Hoppers with Luni Miris",
+      slug: "hoppers",
+      description: "Crispy Sri Lankan Hoppers (Appam) served with bright red spicy Luni Miris.",
+      categoryId: getCatId("breakfast")!,
+      basePrice: 400,
+      spiceLevel: "MEDIUM" as const,
+      isFeatured: true,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/hoppers_1785926180683.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Watalappam",
+      slug: "watalappam",
+      description: "Rich brown coconut custard garnished with cashew nuts.",
+      categoryId: getCatId("desserts")!,
+      basePrice: 600,
+      spiceLevel: "NONE" as const,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/watalappam_1785926189768.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Chicken Biryani",
+      slug: "chicken-biryani",
+      description: "Aromatic Chicken Biryani with saffron rice, topped with fried onions and boiled egg.",
+      categoryId: getCatId("rice")!,
+      basePrice: 1600,
+      spiceLevel: "MEDIUM" as const,
+      isFeatured: true,
+      images: {
+        create: [{ publicId: "local", secureUrl: "/images/food/chicken_biryani_1785926200420.png", isPrimary: true }]
+      }
+    },
+    {
+      name: "Fish Ambul Thiyal",
+      slug: "fish-ambul-thiyal",
+      description: "Sour fish curry coated in dark spices, served in a clay pot.",
+      categoryId: getCatId("seafood")!,
+      basePrice: 1300,
+      spiceLevel: "HOT" as const,
+    },
+    {
+      name: "Mutton Korma",
+      slug: "mutton-korma",
+      description: "Creamy Mutton Korma with rich gravy, garnished with coriander.",
+      categoryId: getCatId("beef-mutton")!,
+      basePrice: 1900,
+      spiceLevel: "MILD" as const,
+    },
+    {
+      name: "Chicken Kottu Roti",
+      slug: "chicken-kottu",
+      description: "Sri Lankan Chicken Kottu Roti, mixed with vegetables and egg.",
+      categoryId: getCatId("chicken")!,
+      basePrice: 1100,
+      spiceLevel: "MEDIUM" as const,
+      isFeatured: true,
+    }
+  ];
+
+  for (const item of menuItems) {
+    if (!item.categoryId) continue;
+    await prisma.menuItem.upsert({
+      where: { slug: item.slug },
+      update: {},
+      create: item,
+    });
+  }
+  console.log("✅ Menu Items seeded");
+
   console.log("\n🎉 Database seeded successfully!");
   console.log("Admin login: admin@whitehousehotel.lk / Admin@2025!");
 }
