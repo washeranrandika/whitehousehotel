@@ -54,7 +54,7 @@ export function Navbar() {
             </span>
             <a
               href="tel:+94XXXXXXXXX"
-              className="flex items-center gap-1.5 text-white font-medium hover:text-[#E5A800] transition-colors bg-white/10 px-3 py-1 rounded-full border border-white/15"
+              className="flex items-center gap-1.5 text-white font-medium hover:text-[#E5A800] transition-colors bg-white/10 px-3 py-1 rounded-lg-lg border border-white/15"
             >
               <Phone className="w-3 h-3 text-[#E5A800]" />
               <span>+94 XX XXX XXXX</span>
@@ -106,7 +106,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-[#E5A800] via-[#FFD034] to-[#E5A800] hover:brightness-110 text-[#0A1F38] text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-all duration-200 shadow-gold hover:scale-105"
+              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-[#E5A800] via-[#FFD034] to-[#E5A800] hover:brightness-110 text-[#0A1F38] text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg-lg transition-all duration-200 shadow-gold hover:scale-105"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Reserve Table</span>
@@ -114,7 +114,7 @@ export function Navbar() {
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2.5 rounded-xl bg-[#0A1F38]/5 border border-[#0A1F38]/10 text-[#0A1F38] hover:bg-[#0A1F38]/10 transition-colors"
+              className="lg:hidden p-2.5 rounded bg-[#0A1F38]/5 border border-[#0A1F38]/10 text-[#0A1F38] hover:bg-[#0A1F38]/10 transition-colors"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -124,14 +124,14 @@ export function Navbar() {
 
         {/* Mobile Menu Dropdown */}
         {mobileOpen && (
-          <div className="lg:hidden mt-3 rounded-3xl bg-[#0A1F38] text-white shadow-2xl border border-white/10 p-6">
+          <div className="lg:hidden mt-3 rounded bg-[#0A1F38] text-white shadow-2xl border border-white/10 p-6">
             <nav className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-4 py-3 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between",
+                    "px-4 py-3 rounded text-sm font-semibold transition-colors flex items-center justify-between",
                     pathname === link.href
                       ? "bg-[#0056B3] text-white"
                       : "text-gray-200 hover:bg-white/10"
@@ -143,7 +143,7 @@ export function Navbar() {
               ))}
               <Link
                 href="/contact"
-                className="mt-4 text-center bg-gradient-to-r from-[#E5A800] to-[#FFD034] text-[#0A1F38] font-bold text-sm uppercase tracking-wider px-6 py-4 rounded-xl shadow-gold"
+                className="mt-4 text-center bg-gradient-to-r from-[#E5A800] to-[#FFD034] text-[#0A1F38] font-bold text-sm uppercase tracking-wider px-6 py-4 rounded-lg shadow-gold"
               >
                 Reserve a Table
               </Link>

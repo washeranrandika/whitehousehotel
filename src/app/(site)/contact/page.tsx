@@ -72,7 +72,7 @@ export default function ContactPage() {
                     { icon: MapPin, label: "Address", value: "Your Street Address, City, Sri Lanka", href: "https://maps.google.com" },
                   ].map(({ icon: Icon, label, value, href }) => (
                     <a key={label} href={href} className="flex items-start gap-4 group">
-                      <div className="w-10 h-10 bg-gold/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
+                      <div className="w-10 h-10 bg-gold/10 rounded flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
                         <Icon className="w-5 h-5 text-gold group-hover:text-white transition-colors" />
                       </div>
                       <div>
@@ -106,7 +106,7 @@ export default function ContactPage() {
 
             {/* Form */}
             <div className="lg:col-span-2">
-              <div className="bg-cream rounded-3xl p-8 md:p-10">
+              <div className="bg-cream rounded p-8 md:p-10">
                 <h2 className="font-serif text-2xl font-bold text-charcoal mb-6">Send a Message</h2>
 
                 {submitted ? (
@@ -125,23 +125,23 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Name *</label>
-                        <input {...register("name")} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Your full name" />
+                        <input {...register("name")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Your full name" />
                         {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Email *</label>
-                        <input {...register("email")} type="email" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="your@email.com" />
+                        <input {...register("email")} type="email" className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="your@email.com" />
                         {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Phone</label>
-                        <input {...register("phone")} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="+94 XX XXX XXXX" />
+                        <input {...register("phone")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="+94 XX XXX XXXX" />
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Event Type</label>
-                        <select {...register("eventType")} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition text-gray-600">
+                        <select {...register("eventType")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition text-gray-600">
                           <option value="">Select event type</option>
                           <option>Table Reservation</option>
                           <option>Wedding</option>
@@ -154,11 +154,11 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Subject</label>
-                      <input {...register("subject")} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Brief subject" />
+                      <input {...register("subject")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Brief subject" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Message *</label>
-                      <textarea {...register("message")} rows={5} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition resize-none" placeholder="Tell us how we can help..." />
+                      <textarea {...register("message")} rows={5} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition resize-none" placeholder="Tell us how we can help..." />
                       {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
                     </div>
                     <Button type="submit" variant="gold" size="lg" loading={loading} className="w-full">
@@ -172,7 +172,7 @@ export default function ContactPage() {
           </div>
 
           {/* Map Placeholder */}
-          <div className="mt-16 rounded-3xl overflow-hidden bg-gray-100 aspect-[21/6] flex items-center justify-center border border-gray-200">
+          <div className="mt-16 rounded overflow-hidden bg-gray-100 aspect-[21/6] flex items-center justify-center border border-gray-200">
             <div className="text-center">
               <MapPin className="w-10 h-10 text-gray-400 mx-auto mb-3" />
               <p className="text-gray-500">Google Map Embed</p>

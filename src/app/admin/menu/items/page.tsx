@@ -22,13 +22,13 @@ export default async function MenuItemsPage() {
         </div>
         <Link
           href="/admin/menu/items/new"
-          className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gold-dark transition-all"
+          className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-lg-lg text-sm font-medium hover:bg-gold-dark transition-all"
         >
           <Plus className="w-4 h-4" /> Add Item
         </Link>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
         <table className="w-full">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr>
@@ -55,7 +55,7 @@ export default async function MenuItemsPage() {
                 <tr key={item.id} className="hover:bg-gray-50/50 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-stone-100 overflow-hidden shrink-0" />
+                      <div className="w-10 h-10 rounded bg-stone-100 overflow-hidden shrink-0" />
                       <div>
                         <p className="font-medium text-sm text-charcoal">{item.name}</p>
                         <p className="text-xs text-gray-400 mt-0.5">{item.slug}</p>
@@ -75,7 +75,7 @@ export default async function MenuItemsPage() {
                   </td>
                   <td className="px-6 py-4">
                     {item.isFeatured && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg-lg text-xs font-medium bg-amber-100 text-amber-700">
                         Featured
                       </span>
                     )}
@@ -84,7 +84,7 @@ export default async function MenuItemsPage() {
                     <div className="flex items-center gap-2 justify-end">
                       <Link
                         href={`/admin/menu/items/${item.id}`}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-gold hover:bg-gold/10 transition-all"
+                        className="p-1.5 rounded text-gray-400 hover:text-gold hover:bg-gold/10 transition-all"
                       >
                         <Pencil className="w-4 h-4" />
                       </Link>

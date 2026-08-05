@@ -48,17 +48,17 @@ export default function NewBlogPostPage() {
       </Link>
       <h1 className="font-serif text-2xl font-bold text-charcoal mb-8">New Blog Post</h1>
 
-      {error && <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{error}</div>}
+      {error && <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">{error}</div>}
 
       <form onSubmit={onSubmit} className="space-y-6">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-5">
+        <div className="bg-white rounded shadow-sm border border-gray-100 p-8 space-y-5">
           <div>
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Title *</label>
             <input
               value={title}
               onChange={(e) => { setTitle(e.target.value); setSlug(slugify(e.target.value)); }}
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
               placeholder="Post title..."
             />
           </div>
@@ -67,7 +67,7 @@ export default function NewBlogPostPage() {
             <input
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition bg-gray-50"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition bg-gray-50"
             />
           </div>
           <div>
@@ -76,7 +76,7 @@ export default function NewBlogPostPage() {
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={2}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-none"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-none"
               placeholder="Brief summary..."
             />
           </div>
@@ -87,7 +87,7 @@ export default function NewBlogPostPage() {
               onChange={(e) => setContent(e.target.value)}
               required
               rows={15}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-y font-mono"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-y font-mono"
               placeholder="Write your post content in HTML..."
             />
             <p className="text-xs text-gray-400 mt-1">Tip: Supports HTML. A rich text editor integration is coming soon.</p>
@@ -97,7 +97,7 @@ export default function NewBlogPostPage() {
             <input
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
             />
           </div>
           <div className="flex gap-8">

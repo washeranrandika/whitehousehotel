@@ -35,7 +35,7 @@ export default function GalleryPage() {
             {galleryImages.map((img) => (
               <div
                 key={img.id}
-                className="img-zoom rounded-2xl overflow-hidden shadow-luxury group cursor-pointer bg-stone-100 relative aspect-[4/3]"
+                className="img-zoom rounded overflow-hidden shadow-luxury group cursor-pointer bg-stone-100 relative aspect-[4/3]"
               >
                 <img
                   src={img.src}

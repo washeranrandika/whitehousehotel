@@ -90,7 +90,7 @@ export function FeaturedMenu() {
           {featuredItems.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-3xl overflow-hidden shadow-luxury border border-gray-100 hover:border-gold/40 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
+              className="bg-white rounded overflow-hidden shadow-luxury border border-gray-100 hover:border-gold/40 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
             >
               {/* Image Container */}
               <div className="aspect-[4/3] bg-stone-100 img-zoom relative overflow-hidden">
@@ -107,12 +107,12 @@ export function FeaturedMenu() {
                 )}
                 {/* Category & Chef Pick badge */}
                 <div className="absolute top-4 left-4 flex gap-2">
-                  <span className="bg-[#0F2942]/90 backdrop-blur-md text-white text-[11px] font-semibold px-3.5 py-1 rounded-full shadow-md">
+                  <span className="bg-[#0F2942]/90 backdrop-blur-md text-white text-[11px] font-semibold px-3.5 py-1 rounded-lg-lg shadow-md">
                     {item.category}
                   </span>
                 </div>
                 {/* Floating Price Tag */}
-                <span className="absolute bottom-4 right-4 bg-gold text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-gold">
+                <span className="absolute bottom-4 right-4 bg-gold text-white text-sm font-bold px-4 py-1.5 rounded-lg-lg shadow-gold">
                   {formatPrice(item.basePrice)}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export function FeaturedMenu() {
         <div className="text-center mt-12">
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 bg-charcoal hover:bg-black text-white font-medium px-8 py-4 rounded-full transition-all duration-200 hover:gap-3"
+            className="inline-flex items-center gap-2 bg-charcoal hover:bg-black text-white font-medium px-8 py-4 rounded-lg-lg transition-all duration-200 hover:gap-3"
           >
             View Full Menu
             <ArrowRight className="w-4 h-4" />

@@ -42,10 +42,10 @@ export function Footer() {
 
       {/* Floating Newsletter & Reservation Banner */}
       <div className="max-w-7xl mx-auto px-6 mb-16">
-        <div className="bg-gradient-to-r from-[#0056B3] via-[#003875] to-[#0A1F38] rounded-3xl p-8 md:p-12 border border-[#E5A800]/30 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="bg-gradient-to-r from-[#0056B3] via-[#003875] to-[#0A1F38] rounded p-8 md:p-12 border border-[#E5A800]/30 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           
           <div className="relative z-10 space-y-2 text-center md:text-left">
-            <span className="text-[#E5A800] text-xs font-bold uppercase tracking-widest bg-black/20 px-3.5 py-1 rounded-full border border-[#E5A800]/30">
+            <span className="text-[#E5A800] text-xs font-bold uppercase tracking-widest bg-black/20 px-3.5 py-1 rounded-lg-lg border border-[#E5A800]/30">
               Royal VIP Experience
             </span>
             <h3 className="font-serif text-3xl md:text-4xl font-bold text-white">
@@ -59,14 +59,14 @@ export function Footer() {
           <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 shrink-0">
             <Link
               href="/contact"
-              className="bg-gradient-to-r from-[#E5A800] to-[#FFD034] hover:brightness-110 text-[#0A1F38] font-bold px-8 py-4 rounded-full text-sm uppercase tracking-wider shadow-gold hover:scale-105 transition-all flex items-center gap-2"
+              className="bg-gradient-to-r from-[#E5A800] to-[#FFD034] hover:brightness-110 text-[#0A1F38] font-bold px-8 py-4 rounded-lg-lg text-sm uppercase tracking-wider shadow-gold hover:scale-105 transition-all flex items-center gap-2"
             >
               <span>Instant Reservation</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="tel:+94XXXXXXXXX"
-              className="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-6 py-4 rounded-full text-sm transition-all"
+              className="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-6 py-4 rounded-lg-lg text-sm transition-all"
             >
               Call Front Desk
             </a>
@@ -93,11 +93,11 @@ export function Footer() {
             
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs text-[#E5A800]">
+              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg-lg text-xs text-[#E5A800]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>100% Halal Certified</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs text-[#E5A800]">
+              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg-lg text-xs text-[#E5A800]">
                 <Award className="w-4 h-4" />
                 <span>5-Star Hospitality</span>
               </div>
@@ -114,7 +114,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#E5A800] text-gray-300 hover:text-[#0A1F38] border border-white/10 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm"
+                  className="w-10 h-10 rounded bg-white/5 hover:bg-[#E5A800] text-gray-300 hover:text-[#0A1F38] border border-white/10 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -150,15 +150,15 @@ export function Footer() {
               Opening Hours
             </h4>
             <div className="space-y-4 text-xs">
-              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+              <div className="bg-white/5 p-3 rounded border border-white/10">
                 <span className="text-gray-400 block mb-1">Mon – Fri</span>
                 <span className="text-[#E5A800] font-bold">6:00 AM – 11:00 PM</span>
               </div>
-              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+              <div className="bg-white/5 p-3 rounded border border-white/10">
                 <span className="text-gray-400 block mb-1">Saturday</span>
                 <span className="text-[#E5A800] font-bold">6:00 AM – 12:00 AM</span>
               </div>
-              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+              <div className="bg-white/5 p-3 rounded border border-white/10">
                 <span className="text-gray-400 block mb-1">Sunday</span>
                 <span className="text-[#E5A800] font-bold">7:00 AM – 11:00 PM</span>
               </div>
@@ -172,13 +172,13 @@ export function Footer() {
               Location &amp; Contact
             </h4>
             <ul className="space-y-4 text-sm">
-              <li className="flex items-start gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+              <li className="flex items-start gap-3 bg-white/5 p-3.5 rounded border border-white/10">
                 <MapPin className="w-4 h-4 text-[#E5A800] mt-0.5 shrink-0" />
                 <span className="text-gray-300 leading-relaxed text-xs">
                   White House Hotel &amp; Restaurant,<br />Main Street, Sri Lanka
                 </span>
               </li>
-              <li className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+              <li className="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
                 <Phone className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
                   href="tel:+94XXXXXXXXX"
@@ -187,7 +187,7 @@ export function Footer() {
                   +94 XX XXX XXXX
                 </a>
               </li>
-              <li className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+              <li className="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
                 <Mail className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
                   href="mailto:info@whitehousehotel.lk"

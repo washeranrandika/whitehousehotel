@@ -77,7 +77,7 @@ export default function AboutPage() {
                 { icon: Target, title: "Values", desc: "Excellence, authenticity, innovation, and heartfelt service in everything we do." },
                 { icon: Users, title: "Team", desc: "Over 150 passionate hospitality professionals committed to your experience." },
               ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-cream rounded-2xl p-6">
+                <div key={title} className="bg-cream rounded p-6">
                   <Icon className="w-8 h-8 text-gold mb-3" />
                   <h3 className="font-serif text-lg font-semibold text-charcoal mb-2">{title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
@@ -88,22 +88,22 @@ export default function AboutPage() {
 
           {/* Photo Showcase */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
-            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+            <div className="rounded overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
               <img src="/images/exterior-building.jpg" alt="White House Mansion Premises" className="w-full h-full object-cover" />
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+            <div className="rounded overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
               <img src="/images/outdoor-patio.jpg" alt="White House Garden Patio" className="w-full h-full object-cover" />
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+            <div className="rounded overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
               <img src="/images/buffet-hall.jpg" alt="White House Event Hall & Buffet" className="w-full h-full object-cover" />
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
+            <div className="rounded overflow-hidden shadow-luxury aspect-[4/3] img-zoom">
               <img src="/images/interior-dining.jpg" alt="White House Main Dining Entrance" className="w-full h-full object-cover" />
             </div>
           </div>
 
           {/* Why Choose Us */}
-          <div className="bg-gradient-to-br from-cream to-white rounded-3xl p-10 md:p-16">
+          <div className="bg-gradient-to-br from-cream to-white rounded p-10 md:p-16">
             <SectionHeader eyebrow="Why Choose Us" title="The White House Difference" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
               {whyChooseUs.map((item) => (
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 >
                   {/* Content */}
                   <div className={`md:w-5/12 ${i % 2 === 0 ? "md:pl-8" : "md:pr-8 md:text-right"}`}>
-                    <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
+                    <div className="bg-white/5 border border-white/10 rounded p-5">
                       <span className="text-gold font-serif text-2xl font-bold">{m.year}</span>
                       <h3 className="text-white font-semibold mt-1 mb-2">{m.title}</h3>
                       <p className="text-gray-400 text-sm leading-relaxed">{m.description}</p>

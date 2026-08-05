@@ -40,7 +40,7 @@ export function WeddingShowcase() {
               {facilities.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2"
+                  className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg-lg px-4 py-2"
                 >
                   <Icon className="w-4 h-4 text-gold" />
                   <span className="text-white text-sm">{label}</span>
@@ -51,14 +51,14 @@ export function WeddingShowcase() {
             <div className="flex gap-4">
               <Link
                 href="/wedding"
-                className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-full transition-all duration-200"
+                className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-lg-lg transition-all duration-200"
               >
                 Explore Wedding Hall
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 border border-white/40 hover:border-gold text-white font-medium px-7 py-3.5 rounded-full transition-all duration-200"
+                className="inline-flex items-center gap-2 border border-white/40 hover:border-gold text-white font-medium px-7 py-3.5 rounded-lg-lg transition-all duration-200"
               >
                 Book a Visit
               </Link>
@@ -68,14 +68,14 @@ export function WeddingShowcase() {
           {/* Image Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+              <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
                 <img
                   src="/images/buffet-hall.jpg"
                   alt="White House Wedding Banquet Hall & Buffet Setup"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="rounded-2xl overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+              <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
                 <img
                   src="/images/logo-signboard.jpg"
                   alt="White House Hotel Signboard"
@@ -84,14 +84,14 @@ export function WeddingShowcase() {
               </div>
             </div>
             <div className="space-y-4 mt-8">
-              <div className="rounded-2xl overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+              <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
                 <img
                   src="/images/outdoor-patio.jpg"
                   alt="White House Outdoor Lawn & Garden"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="rounded-2xl overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+              <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
                 <img
                   src="/images/interior-dining.jpg"
                   alt="White House Main Event Hall Dining Entrance"

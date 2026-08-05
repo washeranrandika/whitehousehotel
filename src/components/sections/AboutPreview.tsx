@@ -10,7 +10,7 @@ export function AboutPreview() {
           {/* Dual Overlapping Image Side */}
           <div className="relative">
             {/* Main larger image */}
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom max-w-[85%] border-4 border-white">
+            <div className="relative rounded overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom max-w-[85%] border-4 border-white">
               <img
                 src="/images/outdoor-patio.jpg"
                 alt="White House Hotel Garden & Outdoor Patio"
@@ -18,7 +18,7 @@ export function AboutPreview() {
               />
             </div>
             {/* Secondary overlapping image */}
-            <div className="absolute top-1/3 right-0 w-3/5 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white img-zoom hidden sm:block">
+            <div className="absolute top-1/3 right-0 w-3/5 aspect-[4/3] rounded overflow-hidden shadow-2xl border-4 border-white img-zoom hidden sm:block">
               <img
                 src="/images/interior-dining.jpg"
                 alt="White House Event Hall Entrance"
@@ -26,8 +26,8 @@ export function AboutPreview() {
               />
             </div>
             {/* Floating accent badge */}
-            <div className="absolute -bottom-6 left-6 bg-[#0F2942] text-white rounded-2xl p-5 shadow-2xl border border-gold/30 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center text-gold">
+            <div className="absolute -bottom-6 left-6 bg-[#0F2942] text-white rounded p-5 shadow-2xl border border-gold/30 flex items-center gap-4">
+              <div className="w-12 h-12 rounded bg-gold/20 flex items-center justify-center text-gold">
                 <Award className="w-7 h-7" />
               </div>
               <div>
@@ -74,7 +74,7 @@ export function AboutPreview() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 bg-[#0F2942] hover:bg-[#1E3A8A] text-white font-semibold px-8 py-4 rounded-full transition-all shadow-luxury hover:gap-3"
+              className="inline-flex items-center gap-2 bg-[#0F2942] hover:bg-[#1E3A8A] text-white font-semibold px-8 py-4 rounded-lg-lg transition-all shadow-luxury hover:gap-3"
             >
               Read Our Full Story
               <ArrowRight className="w-4 h-4 text-gold" />

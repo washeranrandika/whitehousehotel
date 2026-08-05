@@ -40,10 +40,6 @@ const config: Config = {
         serif: ["var(--font-serif)", "Playfair Display", "Georgia", "serif"],
         sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
       },
-      borderRadius: {
-        xl: "1rem",
-        "2xl": "1.5rem",
-      },
       boxShadow: {
         luxury: "0 4px 24px rgba(0,86,179,0.08)",
         "luxury-lg": "0 8px 48px rgba(0,86,179,0.14)",

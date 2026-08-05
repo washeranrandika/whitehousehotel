@@ -58,14 +58,14 @@ export default async function AdminDashboard() {
             <Link
               key={card.label}
               href={card.href}
-              className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-all hover:border-gold/30 relative group"
+              className="bg-white rounded p-5 shadow-sm border border-gray-100 hover:shadow-md transition-all hover:border-gold/30 relative group"
             >
               {card.badge !== undefined && (
                 <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {card.badge}
                 </span>
               )}
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${card.color}`}>
+              <div className={`w-10 h-10 rounded flex items-center justify-center mb-3 ${card.color}`}>
                 <Icon className="w-5 h-5" />
               </div>
               <p className="text-2xl font-bold text-charcoal">{card.value}</p>
@@ -76,7 +76,7 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div className="bg-white rounded p-6 shadow-sm border border-gray-100">
         <h2 className="font-semibold text-charcoal mb-4">Quick Actions</h2>
         <div className="flex flex-wrap gap-3">
           {quickActions.map((action) => (

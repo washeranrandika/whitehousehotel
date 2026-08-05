@@ -107,7 +107,7 @@ export default function ServicesPage() {
                 >
                   {/* Image */}
                   <div className={`${!isEven ? "lg:order-2" : ""}`}>
-                    <div className="aspect-[4/3] rounded-2xl overflow-hidden img-zoom shadow-luxury-lg relative bg-stone-100">
+                    <div className="aspect-[4/3] rounded overflow-hidden img-zoom shadow-luxury-lg relative bg-stone-100">
                       <img
                         src={svc.imgSrc}
                         alt={svc.title}
@@ -118,7 +118,7 @@ export default function ServicesPage() {
 
                   {/* Content */}
                   <div className={`${!isEven ? "lg:order-1" : ""}`}>
-                    <div className="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mb-5">
+                    <div className="w-12 h-12 bg-gold/10 rounded flex items-center justify-center mb-5">
                       <Icon className="w-6 h-6 text-gold" />
                     </div>
                     <h2 className="font-serif text-3xl font-bold text-charcoal mb-4">{svc.title}</h2>
@@ -133,7 +133,7 @@ export default function ServicesPage() {
                     </ul>
                     <Link
                       href={svc.ctaHref}
-                      className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-full transition-all"
+                      className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-lg-lg transition-all"
                     >
                       {svc.ctaLabel}
                       <ArrowRight className="w-4 h-4" />

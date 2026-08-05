@@ -58,12 +58,12 @@ export default function AdminLogin() {
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl shadow-luxury-lg p-8 md:p-10">
+        <div className="bg-white rounded shadow-luxury-lg p-8 md:p-10">
           <h2 className="font-serif text-xl font-semibold text-charcoal mb-2">Sign In</h2>
           <p className="text-gray-500 text-sm mb-8">Access your content management dashboard</p>
 
           {error && (
-            <div className="mb-5 p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">
+            <div className="mb-5 p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">
               {error}
             </div>
           )}
@@ -76,7 +76,7 @@ export default function AdminLogin() {
                 <input
                   {...register("email")}
                   type="email"
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
                   placeholder="admin@whitehousehotel.lk"
                 />
               </div>
@@ -90,7 +90,7 @@ export default function AdminLogin() {
                 <input
                   {...register("password")}
                   type={showPassword ? "text" : "password"}
-                  className="w-full pl-11 pr-11 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
+                  className="w-full pl-11 pr-11 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
                   placeholder="••••••••"
                 />
                 <button

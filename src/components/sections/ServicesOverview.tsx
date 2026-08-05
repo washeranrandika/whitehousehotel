@@ -76,10 +76,10 @@ export function ServicesOverview() {
               <Link
                 key={service.title}
                 href={service.href}
-                className={`group p-7 rounded-2xl bg-gradient-to-br ${service.color} border border-gray-100 hover:border-gold/30 hover:shadow-luxury-lg transition-all duration-300 card-hover`}
+                className={`group p-7 rounded bg-gradient-to-br ${service.color} border border-gray-100 hover:border-gold/30 hover:shadow-luxury-lg transition-all duration-300 card-hover`}
               >
                 <div
-                  className={`w-12 h-12 ${service.iconBg} rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
+                  className={`w-12 h-12 ${service.iconBg} rounded flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
                 >
                   <Icon className={`w-6 h-6 ${service.iconColor}`} />
                 </div>

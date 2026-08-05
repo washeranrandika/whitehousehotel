@@ -69,10 +69,10 @@ export default function NewMenuItemPage() {
       <h1 className="font-serif text-2xl font-bold text-charcoal mb-8">Add New Menu Item</h1>
 
       {error && (
-        <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">{error}</div>
+        <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">{error}</div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded shadow-sm border border-gray-100 p-8 space-y-6">
         {/* Name */}
         <div>
           <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Name *</label>
@@ -82,7 +82,7 @@ export default function NewMenuItemPage() {
               register("name").onChange(e);
               setValue("slug", slugify(e.target.value));
             }}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
             placeholder="e.g. Grilled Lobster"
           />
           {errors.name && <p className="text-red-500 text-xs mt-1">{String(errors.name.message)}</p>}
@@ -93,7 +93,7 @@ export default function NewMenuItemPage() {
           <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Slug *</label>
           <input
             {...register("slug")}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition bg-gray-50"
+            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition bg-gray-50"
             placeholder="auto-generated-slug"
           />
           {errors.slug && <p className="text-red-500 text-xs mt-1">{String(errors.slug.message)}</p>}
@@ -105,7 +105,7 @@ export default function NewMenuItemPage() {
           <textarea
             {...register("description")}
             rows={3}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-none"
+            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-none"
             placeholder="Brief description..."
           />
         </div>
@@ -116,7 +116,7 @@ export default function NewMenuItemPage() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Category ID *</label>
             <input
               {...register("categoryId")}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
               placeholder="Category ID from DB"
             />
             {errors.categoryId && <p className="text-red-500 text-xs mt-1">{String(errors.categoryId.message)}</p>}
@@ -127,7 +127,7 @@ export default function NewMenuItemPage() {
               {...register("basePrice")}
               type="number"
               step="0.01"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
               placeholder="e.g. 1200"
             />
             {errors.basePrice && <p className="text-red-500 text-xs mt-1">{String(errors.basePrice.message)}</p>}
@@ -140,7 +140,7 @@ export default function NewMenuItemPage() {
             <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Spice Level</label>
             <select
               {...register("spiceLevel")}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
             >
               <option value="NONE">No Spice</option>
               <option value="MILD">Mild</option>
@@ -154,7 +154,7 @@ export default function NewMenuItemPage() {
             <input
               {...register("prepTime")}
               type="number"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
               placeholder="e.g. 20"
             />
           </div>

@@ -58,7 +58,7 @@ export function LatestBlogs() {
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="group card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gold/30 shadow-luxury"
+              className="group card-hover bg-white rounded overflow-hidden border border-gray-100 hover:border-gold/30 shadow-luxury"
             >
               {/* Image */}
               <div className="aspect-[16/9] bg-stone-100 img-zoom relative overflow-hidden">

@@ -18,19 +18,19 @@ export default async function TestimonialsPage() {
           <h1 className="font-serif text-2xl font-bold text-charcoal">Testimonials</h1>
           <p className="text-gray-500 text-sm mt-0.5">{testimonials.length} reviews</p>
         </div>
-        <button className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gold-dark transition-all">
+        <button className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-lg-lg text-sm font-medium hover:bg-gold-dark transition-all">
           <Plus className="w-4 h-4" /> Add Testimonial
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {testimonials.length === 0 ? (
-          <div className="col-span-full bg-white rounded-2xl p-12 text-center text-gray-400 shadow-sm border border-gray-100">
+          <div className="col-span-full bg-white rounded p-12 text-center text-gray-400 shadow-sm border border-gray-100">
             No testimonials yet. Run the seed script to add sample data.
           </div>
         ) : (
           testimonials.map((t: any) => (
-            <div key={t.id} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div key={t.id} className="bg-white rounded p-6 shadow-sm border border-gray-100">
               <div className="flex gap-0.5 mb-3">
                 {[...Array(t.rating)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />

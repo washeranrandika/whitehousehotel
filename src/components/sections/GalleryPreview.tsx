@@ -25,7 +25,7 @@ export function GalleryPreview() {
           {galleryImages.map((img, i) => (
             <div
               key={img.id}
-              className={`img-zoom rounded-2xl overflow-hidden shadow-luxury group cursor-pointer bg-stone-200 relative ${
+              className={`img-zoom rounded overflow-hidden shadow-luxury group cursor-pointer bg-stone-200 relative ${
                 i === 0 ? "row-span-2 min-h-[400px]" : "aspect-[4/3]"
               }`}
             >
@@ -50,7 +50,7 @@ export function GalleryPreview() {
         <div className="text-center mt-10">
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2 border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-white font-medium px-8 py-4 rounded-full transition-all duration-200 hover:gap-3"
+            className="inline-flex items-center gap-2 border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-white font-medium px-8 py-4 rounded-lg-lg transition-all duration-200 hover:gap-3"
           >
             View Full Gallery
             <ArrowRight className="w-4 h-4" />

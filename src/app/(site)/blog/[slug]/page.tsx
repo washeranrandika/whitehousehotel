@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Hero */}
       <div className="bg-gradient-to-r from- to-[#3d2f20] py-24 text-center">
         <div className="max-w-3xl mx-auto px-6">
-          <span className="inline-block bg-/20 text- text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-/20 text- text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-lg-lg mb-4">
             {post.category}
           </span>
           <h1 className="font-serif text-4xl md:text-5xl text-white font-bold mb-6">{post.title}</h1>
@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Cover Image Placeholder */}
       <div className="max-w-4xl mx-auto px-6 -mt-8 relative z-10">
-        <div className="aspect-[16/7] rounded-2xl overflow-hidden bg-gradient-to-br from-stone-200 to-stone-300 shadow- flex items-center justify-center">
+        <div className="aspect-[16/7] rounded overflow-hidden bg-gradient-to-br from-stone-200 to-stone-300 shadow- flex items-center justify-center">
           <p className="text-stone-500">{post.title}</p>
         </div>
       </div>

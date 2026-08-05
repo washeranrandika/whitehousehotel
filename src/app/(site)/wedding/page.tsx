@@ -55,7 +55,7 @@ export default function WeddingPage() {
           <p className="text-gray-300 text-lg mb-8">
             An exquisite setting for the most important day of your life. Timeless elegance meets modern luxury.
           </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-full transition-all shadow-gold">
+          <Link href="/contact" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-lg-lg transition-all shadow-gold">
             Book a Consultation
           </Link>
         </div>
@@ -67,8 +67,8 @@ export default function WeddingPage() {
           <SectionHeader eyebrow="What We Offer" title="Hall Facilities" subtitle="Everything you need for a flawless celebration under one elegant roof" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {facilities.map(({ icon: Icon, label, desc }) => (
-              <div key={label} className="bg-cream rounded-2xl p-6 text-center card-hover">
-                <div className="w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <div key={label} className="bg-cream rounded p-6 text-center card-hover">
+                <div className="w-12 h-12 bg-gold/10 rounded flex items-center justify-center mx-auto mb-4">
                   <Icon className="w-6 h-6 text-gold" />
                 </div>
                 <h3 className="font-semibold text-charcoal mb-2">{label}</h3>
@@ -87,14 +87,14 @@ export default function WeddingPage() {
             {packages.map((pkg, i) => (
               <div
                 key={pkg.name}
-                className={`rounded-3xl p-8 shadow-luxury card-hover ${
+                className={`rounded p-8 shadow-luxury card-hover ${
                   i === 1
                     ? "bg-charcoal text-white scale-105"
                     : "bg-white"
                 }`}
               >
                 {i === 1 && (
-                  <span className="inline-block bg-gold text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                  <span className="inline-block bg-gold text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-lg-lg mb-4">
                     Most Popular
                   </span>
                 )}
@@ -133,7 +133,7 @@ export default function WeddingPage() {
           <SectionHeader eyebrow="Events" title="We Host It All" />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {eventTypes.map((evt) => (
-              <div key={evt.title} className="bg-cream rounded-2xl p-5 text-center card-hover border border-transparent hover:border-gold/30">
+              <div key={evt.title} className="bg-cream rounded p-5 text-center card-hover border border-transparent hover:border-gold/30">
                 <h3 className="font-serif font-semibold text-charcoal mb-2">{evt.title}</h3>
                 <p className="text-gray-500 text-xs leading-relaxed">{evt.desc}</p>
               </div>
@@ -147,7 +147,7 @@ export default function WeddingPage() {
         <div className="max-w-2xl mx-auto px-6">
           <h2 className="font-serif text-4xl text-white font-bold mb-4">Ready to Begin?</h2>
           <p className="text-white/80 mb-8">Contact our wedding specialists to start planning your perfect day.</p>
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-gold font-bold px-8 py-4 rounded-full hover:bg-cream transition-all">
+          <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-gold font-bold px-8 py-4 rounded-lg-lg hover:bg-cream transition-all">
             Contact Our Wedding Team
           </Link>
         </div>

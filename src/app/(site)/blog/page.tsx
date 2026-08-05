@@ -40,12 +40,12 @@ export default function BlogPage() {
           {/* Featured Post */}
           {featured && (
             <Link href={`/blog/${featured.slug}`} className="group block mb-16">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-luxury-lg border border-gray-100">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded overflow-hidden shadow-luxury-lg border border-gray-100">
                 <div className="aspect-video lg:aspect-auto bg-stone-100 lg:min-h-[380px] img-zoom relative overflow-hidden">
                   <img src={featured.coverImage} alt={featured.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="p-10 bg-cream flex flex-col justify-center">
-                  <span className="inline-block bg-gold/10 text-gold text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full w-fit mb-4">
+                  <span className="inline-block bg-gold/10 text-gold text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-lg-lg w-fit mb-4">
                     Featured · {featured.category}
                   </span>
                   <h2 className="font-serif text-3xl font-bold text-charcoal mb-4 group-hover:text-gold transition-colors">
@@ -68,7 +68,7 @@ export default function BlogPage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-luxury"
+                className="group card-hover bg-white rounded overflow-hidden border border-gray-100 shadow-luxury"
               >
                 <div className="aspect-[16/9] bg-stone-100 img-zoom relative overflow-hidden">
                   <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />

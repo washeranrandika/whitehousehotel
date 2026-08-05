@@ -23,13 +23,13 @@ export default async function BlogPostsPage() {
         </div>
         <Link
           href="/admin/blog/posts/new"
-          className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gold-dark transition-all"
+          className="flex items-center gap-2 bg-gold text-white px-5 py-2.5 rounded-lg-lg text-sm font-medium hover:bg-gold-dark transition-all"
         >
           <Plus className="w-4 h-4" /> New Post
         </Link>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
         <table className="w-full">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr>
@@ -73,7 +73,7 @@ export default async function BlogPostsPage() {
                   <td className="px-6 py-4">
                     <Link
                       href={`/admin/blog/posts/${post.id}`}
-                      className="p-1.5 rounded-lg text-gray-400 hover:text-gold hover:bg-gold/10 transition-all inline-flex"
+                      className="p-1.5 rounded text-gray-400 hover:text-gold hover:bg-gold/10 transition-all inline-flex"
                     >
                       <Pencil className="w-4 h-4" />
                     </Link>

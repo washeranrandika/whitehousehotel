@@ -64,7 +64,7 @@ export default function MenuPage() {
                 placeholder="Search dishes..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
+                className="w-full pl-11 pr-4 py-3 rounded-lg-lg border border-gray-200 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition"
               />
             </div>
             <button
@@ -107,7 +107,7 @@ export default function MenuPage() {
               {filtered.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-luxury card-hover group"
+                  className="bg-white rounded overflow-hidden border border-gray-100 shadow-luxury card-hover group"
                 >
                   {/* Image */}
                   <div className="aspect-[4/3] bg-stone-100 img-zoom relative overflow-hidden">
@@ -123,11 +123,11 @@ export default function MenuPage() {
                       </div>
                     )}
                     <div className="absolute top-3 left-3 flex gap-2">
-                      <span className="bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-full shadow-sm">
+                      <span className="bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-lg-lg shadow-sm">
                         {item.category}
                       </span>
                       {item.isFeatured && (
-                        <span className="bg-gold text-white text-xs font-medium px-3 py-1 rounded-full shadow-sm">
+                        <span className="bg-gold text-white text-xs font-medium px-3 py-1 rounded-lg-lg shadow-sm">
                           Chef&apos;s Pick
                         </span>
                       )}

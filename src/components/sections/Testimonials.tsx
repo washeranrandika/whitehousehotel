@@ -48,7 +48,7 @@ export function Testimonials() {
           {testimonials.map((t) => (
             <div
               key={t.id}
-              className="bg-white rounded-3xl p-8 shadow-luxury border border-gray-100 relative hover:border-gold/40 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded p-8 shadow-luxury border border-gray-100 relative hover:border-gold/40 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 {/* Header row */}
@@ -59,7 +59,7 @@ export function Testimonials() {
                       <Star key={i} className="w-4 h-4 fill-gold text-gold" />
                     ))}
                   </div>
-                  <span className="bg-[#0F2942]/10 text-[#0F2942] text-[11px] font-semibold px-3 py-1 rounded-full">
+                  <span className="bg-[#0F2942]/10 text-[#0F2942] text-[11px] font-semibold px-3 py-1 rounded-lg-lg">
                     {t.event}
                   </span>
                 </div>

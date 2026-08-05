@@ -58,7 +58,7 @@ export function ExperienceFeatures() {
               <Link
                 key={exp.title}
                 href={exp.link}
-                className="group relative bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-luxury hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5"
+                className="group relative bg-white rounded overflow-hidden border border-gray-100 shadow-luxury hover:shadow-2xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5"
               >
                 {/* Image Header */}
                 <div className="aspect-[4/3] relative overflow-hidden bg-stone-100">
@@ -68,7 +68,7 @@ export function ExperienceFeatures() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/80 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[11px] font-semibold text-[#0F2942] uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[11px] font-semibold text-[#0F2942] uppercase tracking-wider px-3 py-1 rounded-lg-lg shadow-sm">
                     {exp.tag}
                   </span>
                   <div className="absolute bottom-3 right-4 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center group-hover:bg-gold group-hover:text-white transition-colors">
