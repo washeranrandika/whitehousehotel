@@ -5,15 +5,15 @@
 /* ─── Base Styles & Custom Variables ─── */
 :root {
   --background: #FFFFFF;
-  --foreground: #0F2942;
-  --color-blue: #1E3A8A;
-  --color-blue-dark: #0F2942;
-  --color-blue-light: #2563EB;
-  --color-gold: #C8A96A;
-  --color-gold-light: #E2C889;
-  --color-gold-dark: #A8884A;
-  --color-charcoal: #0F2942;
-  --color-charcoal-light: #1E3A8A;
+  --foreground: #0A1F38;
+  --color-blue: #0056B3;
+  --color-blue-dark: #003875;
+  --color-blue-light: #0066D6;
+  --color-gold: #E5A800;
+  --color-gold-light: #FFD034;
+  --color-gold-dark: #C88900;
+  --color-charcoal: #0A1F38;
+  --color-charcoal-light: #0056B3;
   --color-cream: #F8FAFC;
   --color-cream-dark: #F1F5F9;
   --color-white: #FFFFFF;
@@ -23,16 +23,20 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scroll-behavior: smooth;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth !important;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background: var(--color-white);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
 }
 
 /* ─── Typography Utilities ─── */

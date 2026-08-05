@@ -62,6 +62,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
+
 export default function RootLayout({
   children,
 }: {
@@ -97,6 +99,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-charcoal font-sans">
+        <SmoothScroll />
         {children}
       </body>
     </html>

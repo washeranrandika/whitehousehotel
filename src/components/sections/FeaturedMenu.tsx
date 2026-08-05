@@ -86,46 +86,49 @@ export function FeaturedMenu() {
           subtitle="Handpicked favourites that showcase the very best of our kitchen's craft"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
           {featuredItems.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl overflow-hidden shadow-luxury card-hover group"
+              className="bg-white rounded-3xl overflow-hidden shadow-luxury border border-gray-100 hover:border-gold/40 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
             >
-              {/* Image */}
+              {/* Image Container */}
               <div className="aspect-[4/3] bg-stone-100 img-zoom relative overflow-hidden">
                 {item.image ? (
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-stone-400 text-sm">
                     {item.name}
                   </div>
                 )}
-                {/* Category badge */}
-                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-full shadow-sm">
-                  {item.category}
+                {/* Category & Chef Pick badge */}
+                <div className="absolute top-4 left-4 flex gap-2">
+                  <span className="bg-[#0F2942]/90 backdrop-blur-md text-white text-[11px] font-semibold px-3.5 py-1 rounded-full shadow-md">
+                    {item.category}
+                  </span>
+                </div>
+                {/* Floating Price Tag */}
+                <span className="absolute bottom-4 right-4 bg-gold text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-gold">
+                  {formatPrice(item.basePrice)}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="font-serif text-lg font-semibold text-charcoal group-hover:text-gold transition-colors">
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#0F2942] group-hover:text-gold transition-colors mb-2">
                     {item.name}
                   </h3>
-                  <span className="text-gold font-bold text-sm whitespace-nowrap">
-                    {formatPrice(item.basePrice)}
-                  </span>
+                  <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-2">
+                    {item.description}
+                  </p>
                 </div>
-                <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-2">
-                  {item.description}
-                </p>
 
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <div className="flex items-center gap-2 flex-wrap">
                     <SpiceBadge level={item.spiceLevel} />
                     {item.dietaryTags.map((tag) => (
@@ -135,9 +138,9 @@ export function FeaturedMenu() {
                     ))}
                   </div>
                   {item.prepTime && (
-                    <div className="flex items-center gap-1 text-gray-400 text-xs">
-                      <Clock className="w-3 h-3" />
-                      {item.prepTime}m
+                    <div className="flex items-center gap-1 text-gray-400 text-xs font-medium">
+                      <Clock className="w-3.5 h-3.5 text-gold" />
+                      {item.prepTime} mins
                     </div>
                   )}
                 </div>

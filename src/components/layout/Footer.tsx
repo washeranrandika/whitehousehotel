@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ShieldCheck, Award, ArrowRight, Heart } from "lucide-react";
 
-// Simple SVG social icons (lucide-react v1 doesn't include social icons)
 function FacebookIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -9,6 +8,7 @@ function FacebookIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
 function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,6 +16,7 @@ function InstagramIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
 function YoutubeIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -24,54 +25,86 @@ function YoutubeIcon({ className }: { className?: string }) {
   );
 }
 
-
 const quickLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/menu", label: "Our Menu" },
-  { href: "/wedding", label: "Wedding Hall" },
-  { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
-
-const businessHours = [
-  { day: "Monday – Friday", hours: "6:00 AM – 11:00 PM" },
-  { day: "Saturday", hours: "6:00 AM – 12:00 AM" },
-  { day: "Sunday", hours: "7:00 AM – 11:00 PM" },
+  { href: "/about", label: "About White House" },
+  { href: "/menu", label: "Gourmet Food Menu" },
+  { href: "/wedding", label: "Grand Wedding Hall" },
+  { href: "/services", label: "Hotel & Dining Services" },
+  { href: "/gallery", label: "Photo Gallery" },
+  { href: "/blog", label: "Latest News & Events" },
+  { href: "/contact", label: "Bookings & Contact" },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-gray-300">
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl overflow-hidden border border-gold/40 shadow-sm relative shrink-0">
-                <img
-                  src="/images/logo-signboard.jpg"
-                  alt="White House Hotel & Restaurant Logo"
-                  className="w-full h-full object-cover"
-                />
+    <footer className="relative bg-gradient-to-b from-[#0A1F38] via-[#051124] to-[#020A17] text-gray-300 overflow-hidden pt-12">
+      
+
+      {/* Floating Newsletter & Reservation Banner */}
+      <div className="max-w-7xl mx-auto px-6 mb-16">
+        <div className="bg-gradient-to-r from-[#0056B3] via-[#003875] to-[#0A1F38] rounded-3xl p-8 md:p-12 border border-[#E5A800]/30 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+          
+          <div className="relative z-10 space-y-2 text-center md:text-left">
+            <span className="text-[#E5A800] text-xs font-bold uppercase tracking-widest bg-black/20 px-3.5 py-1 rounded-full border border-[#E5A800]/30">
+              Royal VIP Experience
+            </span>
+            <h3 className="font-serif text-3xl md:text-4xl font-bold text-white">
+              Reserve Your Special Occasion
+            </h3>
+            <p className="text-gray-200 text-sm max-w-lg">
+              Contact our team today to reserve your table, book our 500-guest wedding hall, or enquire about room bookings.
+            </p>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 shrink-0">
+            <Link
+              href="/contact"
+              className="bg-gradient-to-r from-[#E5A800] to-[#FFD034] hover:brightness-110 text-[#0A1F38] font-bold px-8 py-4 rounded-full text-sm uppercase tracking-wider shadow-gold hover:scale-105 transition-all flex items-center gap-2"
+            >
+              <span>Instant Reservation</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="tel:+94XXXXXXXXX"
+              className="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-6 py-4 rounded-full text-sm transition-all"
+            >
+              Call Front Desk
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer Grid */}
+      <div className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+          
+          {/* Col 1: Brand & Logo */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="">
+              <img
+                src="/logo.png"
+                alt="White House Hotel & Restaurant Official Logo"
+                className="h-24 w-auto object-contain"
+              />
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Sri Lanka&apos;s premier destination for fine dining, 500-guest luxury wedding halls, and comfortable boutique hotel stays. Serving excellence for over 15 years.
+            </p>
+            
+            {/* Badges */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs text-[#E5A800]">
+                <ShieldCheck className="w-4 h-4" />
+                <span>100% Halal Certified</span>
               </div>
-              <div>
-                <h3 className="font-serif text-2xl font-bold text-white mb-0.5">
-                  White House
-                </h3>
-                <p className="text-gold text-xs uppercase tracking-[0.3em] font-semibold">
-                  Hotel &amp; Restaurant
-                </p>
+              <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs text-[#E5A800]">
+                <Award className="w-4 h-4" />
+                <span>5-Star Hospitality</span>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              A premier destination for luxury dining, elegant weddings, and 
-              comfortable hotel accommodation. Creating unforgettable memories 
-              since our founding.
-            </p>
-            {/* Social Icons */}
-            <div className="flex items-center gap-3">
+
+            {/* Social Media Buttons */}
+            <div className="flex items-center gap-3 pt-2">
               {[
                 { Icon: FacebookIcon, href: "#", label: "Facebook" },
                 { Icon: InstagramIcon, href: "#", label: "Instagram" },
@@ -81,28 +114,28 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold flex items-center justify-center transition-all duration-200 hover:scale-110"
+                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#E5A800] text-gray-300 hover:text-[#0A1F38] border border-white/10 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
-
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-white font-semibold mb-5 uppercase text-xs tracking-widest">
-              Quick Links
+          {/* Col 2: Quick Links */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-white font-serif font-bold text-lg mb-6 border-b border-white/10 pb-3 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#E5A800]" />
+              Quick Navigation
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-400 hover:text-gold transition-colors flex items-center gap-2 group"
+                    className="text-sm text-gray-400 hover:text-[#E5A800] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="w-1 h-1 rounded-full bg-gold opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E5A800] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {link.label}
                   </Link>
                 </li>
@@ -110,32 +143,55 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="text-white font-semibold mb-5 uppercase text-xs tracking-widest">
-              Contact Us
+          {/* Col 3: Business Hours */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-white font-serif font-bold text-lg mb-6 border-b border-white/10 pb-3 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#E5A800]" />
+              Opening Hours
             </h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
-                <span className="text-sm text-gray-400 leading-relaxed">
-                  Your Street Address,<br />City, Sri Lanka
+            <div className="space-y-4 text-xs">
+              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                <span className="text-gray-400 block mb-1">Mon – Fri</span>
+                <span className="text-[#E5A800] font-bold">6:00 AM – 11:00 PM</span>
+              </div>
+              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                <span className="text-gray-400 block mb-1">Saturday</span>
+                <span className="text-[#E5A800] font-bold">6:00 AM – 12:00 AM</span>
+              </div>
+              <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                <span className="text-gray-400 block mb-1">Sunday</span>
+                <span className="text-[#E5A800] font-bold">7:00 AM – 11:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Col 4: Contact & Location */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-white font-serif font-bold text-lg mb-6 border-b border-white/10 pb-3 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#E5A800]" />
+              Location &amp; Contact
+            </h4>
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                <MapPin className="w-4 h-4 text-[#E5A800] mt-0.5 shrink-0" />
+                <span className="text-gray-300 leading-relaxed text-xs">
+                  White House Hotel &amp; Restaurant,<br />Main Street, Sri Lanka
                 </span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-gold shrink-0" />
+              <li className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                <Phone className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
                   href="tel:+94XXXXXXXXX"
-                  className="text-sm text-gray-400 hover:text-gold transition-colors"
+                  className="text-xs text-gray-300 hover:text-[#E5A800] font-medium transition-colors"
                 >
                   +94 XX XXX XXXX
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-gold shrink-0" />
+              <li className="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                <Mail className="w-4 h-4 text-[#E5A800] shrink-0" />
                 <a
                   href="mailto:info@whitehousehotel.lk"
-                  className="text-sm text-gray-400 hover:text-gold transition-colors"
+                  className="text-xs text-gray-300 hover:text-[#E5A800] font-medium transition-colors"
                 >
                   info@whitehousehotel.lk
                 </a>
@@ -143,34 +199,20 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Opening Hours */}
-          <div>
-            <h4 className="text-white font-semibold mb-5 uppercase text-xs tracking-widest">
-              Opening Hours
-            </h4>
-            <ul className="space-y-3">
-              {businessHours.map((item) => (
-                <li key={item.day} className="text-sm">
-                  <span className="text-gray-300 font-medium block">{item.day}</span>
-                  <span className="text-gold">{item.hours}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
-          <p className="text-xs text-gray-500">
+      <div className="border-t border-white/10 bg-black/40">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">
+          <p>
             &copy; {new Date().getFullYear()} White House Hotel &amp; Restaurant. All rights reserved.
           </p>
-          <div className="flex gap-4">
-            <Link href="/privacy" className="text-xs text-gray-500 hover:text-gold transition-colors">
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-[#E5A800] transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-xs text-gray-500 hover:text-gold transition-colors">
+            <Link href="/terms" className="hover:text-[#E5A800] transition-colors">
               Terms of Service
             </Link>
           </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ExperienceFeatures } from "@/components/sections/ExperienceFeatures";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { FeaturedMenu } from "@/components/sections/FeaturedMenu";
 import { WeddingShowcase } from "@/components/sections/WeddingShowcase";
@@ -19,6 +20,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ExperienceFeatures />
       <AboutPreview />
       <FeaturedMenu />
       <WeddingShowcase />
@@ -26,7 +28,7 @@ export default function HomePage() {
       <LatestBlogs />
       <Testimonials />
       <GalleryPreview />
-      <ContactCTA />
+      {/* <ContactCTA /> */}
     </>
   );
 }

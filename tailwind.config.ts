@@ -11,28 +11,28 @@ const config: Config = {
       colors: {
         white: "#FFFFFF",
         royal: {
-          DEFAULT: "#1E3A8A",
-          light: "#2563EB",
-          dark: "#0F2942",
+          DEFAULT: "#0056B3",
+          light: "#0066D6",
+          dark: "#003875",
         },
         blue: {
-          DEFAULT: "#1E3A8A",
-          light: "#2563EB",
-          dark: "#0F2942",
-          navy: "#0A192F",
+          DEFAULT: "#0056B3",
+          light: "#0066D6",
+          dark: "#003875",
+          navy: "#0A1F38",
         },
         gold: {
-          DEFAULT: "#C8A96A",
-          light: "#E2C889",
-          dark: "#A8884A",
-          metallic: "#D4AF37",
+          DEFAULT: "#E5A800",
+          light: "#FFD034",
+          dark: "#C88900",
+          metallic: "#F5B800",
         },
         charcoal: {
-          DEFAULT: "#0F2942", // Royal Navy Blue dark tone
-          light: "#1E3A8A",
+          DEFAULT: "#0A1F38",
+          light: "#0056B3",
         },
         cream: {
-          DEFAULT: "#F8FAFC", // Ice white with subtle blue warmth
+          DEFAULT: "#F8FAFC",
           dark: "#F1F5F9",
         },
       },
@@ -45,10 +45,10 @@ const config: Config = {
         "2xl": "1.5rem",
       },
       boxShadow: {
-        luxury: "0 4px 24px rgba(30,58,138,0.08)",
-        "luxury-lg": "0 8px 48px rgba(30,58,138,0.14)",
-        gold: "0 4px 20px rgba(200,169,106,0.3)",
-        blue: "0 4px 20px rgba(30,58,138,0.3)",
+        luxury: "0 4px 24px rgba(0,86,179,0.08)",
+        "luxury-lg": "0 8px 48px rgba(0,86,179,0.14)",
+        gold: "0 4px 20px rgba(229,168,0,0.35)",
+        blue: "0 4px 20px rgba(0,86,179,0.35)",
       },
     },
   },

@@ -1,84 +1,83 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Award } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="py-24 bg-white">
+    <section id="about" className="py-24 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Image Side */}
+          {/* Dual Overlapping Image Side */}
           <div className="relative">
-            {/* Main image */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom">
+            {/* Main larger image */}
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom max-w-[85%] border-4 border-white">
               <img
                 src="/images/outdoor-patio.jpg"
-                alt="White House Hotel Garden & Dining Area"
+                alt="White House Hotel Garden & Outdoor Patio"
                 className="w-full h-full object-cover"
               />
             </div>
-            {/* Floating accent card */}
-            <div className="absolute -bottom-6 -right-6 bg-gold text-white rounded-2xl p-6 shadow-gold">
-              <p className="font-serif text-4xl font-bold">15+</p>
-              <p className="text-xs uppercase tracking-wider mt-1 text-white/80">
-                Years of Excellence
-              </p>
+            {/* Secondary overlapping image */}
+            <div className="absolute top-1/3 right-0 w-3/5 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white img-zoom hidden sm:block">
+              <img
+                src="/images/interior-dining.jpg"
+                alt="White House Event Hall Entrance"
+                className="w-full h-full object-cover"
+              />
             </div>
-            {/* Decorative border */}
-            <div className="absolute -top-4 -left-4 w-32 h-32 border-2 border-gold rounded-2xl opacity-40" aria-hidden />
+            {/* Floating accent badge */}
+            <div className="absolute -bottom-6 left-6 bg-[#0F2942] text-white rounded-2xl p-5 shadow-2xl border border-gold/30 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center text-gold">
+                <Award className="w-7 h-7" />
+              </div>
+              <div>
+                <p className="font-serif text-3xl font-bold text-gold">15+</p>
+                <p className="text-[11px] uppercase tracking-wider text-gray-300">
+                  Years of Hospitality Excellence
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Content Side */}
-          <div>
+          <div className="lg:pl-4">
             <SectionHeader
-              eyebrow="Our Story"
-              title="A Legacy of Luxury & Hospitality"
+              eyebrow="Our Legacy"
+              title="A Symbol of Elegance & Heritage"
               align="left"
             />
-            <div className="space-y-5 text-gray-600 leading-relaxed">
+            <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
               <p>
-                Nestled in the heart of the city, White House Hotel &amp; Restaurant 
-                has been a symbol of refined elegance and exceptional hospitality 
-                for over 15 years. We are more than a restaurant — we are a 
-                destination where memories are created.
+                Nestled in Sri Lanka, White House Hotel &amp; Restaurant has been a landmark of refined elegance, culinary mastery, and grand celebrations for over 15 years.
               </p>
               <p>
-                From our carefully crafted menu featuring the finest Sri Lankan 
-                and international cuisine, to our breathtaking wedding halls that 
-                transform your special day into an unforgettable fairy tale, every 
-                detail is curated to perfection.
-              </p>
-              <p>
-                Our dedicated team of culinary experts and hospitality professionals 
-                work tirelessly to ensure that every guest experience exceeds 
-                expectations.
+                Whether you are joining us for an intimate gourmet dinner, relaxing in our boutique hotel suites, or celebrating your dream wedding in our grand hall, every moment is crafted to perfection.
               </p>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-gray-100">
+            {/* Checkmark Features */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {[
-                { value: "5000+", label: "Happy Guests" },
-                { value: "200+", label: "Menu Items" },
-                { value: "500+", label: "Events Hosted" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <p className="font-serif text-2xl font-bold text-gold">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-gray-500 mt-1 uppercase tracking-wider">
-                    {stat.label}
-                  </p>
+                "100% Authentic Halal Certified Kitchen",
+                "Grand Banquet Hall for up to 500 Guests",
+                "Boutique Hotel Accommodation",
+                "Dedicated Wedding Event Planners",
+                "Scenic Outdoor Lawn & Patio Dining",
+                "Island-wide Gourmet Outdoor Catering",
+              ].map((feature) => (
+                <div key={feature} className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
+                  <span className="text-sm font-medium text-[#0F2942]">{feature}</span>
                 </div>
               ))}
             </div>
 
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center gap-2 text-gold font-semibold hover:gap-3 transition-all"
+              className="inline-flex items-center gap-2 bg-[#0F2942] hover:bg-[#1E3A8A] text-white font-semibold px-8 py-4 rounded-full transition-all shadow-luxury hover:gap-3"
             >
-              Learn More About Us
-              <ArrowRight className="w-4 h-4" />
+              Read Our Full Story
+              <ArrowRight className="w-4 h-4 text-gold" />
             </Link>
           </div>
         </div>
