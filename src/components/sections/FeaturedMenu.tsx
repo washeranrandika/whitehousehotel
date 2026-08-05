@@ -1,0 +1,153 @@
+import Link from "next/link";
+import { ArrowRight, Clock, Flame } from "lucide-react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Badge, SpiceBadge } from "@/components/ui/Badge";
+import { formatPrice } from "@/lib/utils";
+
+// Placeholder featured items — replaced by DB data in production
+const featuredItems = [
+  {
+    id: "1",
+    name: "Grilled Lobster",
+    category: "Seafood",
+    description: "Fresh lobster grilled to perfection with garlic butter and herbs",
+    basePrice: 2800,
+    prepTime: 25,
+    spiceLevel: "MILD",
+    dietaryTags: [{ name: "Halal", color: "#10B981" }],
+    image: null,
+  },
+  {
+    id: "2",
+    name: "Wedding Biryani",
+    category: "Rice",
+    description: "Aromatic basmati rice with tender chicken, saffron and whole spices",
+    basePrice: 1200,
+    prepTime: 35,
+    spiceLevel: "MEDIUM",
+    dietaryTags: [
+      { name: "Halal", color: "#10B981" },
+    ],
+    image: null,
+  },
+  {
+    id: "3",
+    name: "Black Pepper Crab",
+    category: "Seafood",
+    description: "Sri Lankan blue swimmer crab in rich black pepper sauce",
+    basePrice: 3200,
+    prepTime: 30,
+    spiceLevel: "HOT",
+    dietaryTags: [{ name: "Halal", color: "#10B981" }],
+    image: null,
+  },
+  {
+    id: "4",
+    name: "Coconut Fish Curry",
+    category: "Seafood",
+    description: "Traditional Sri Lankan fish curry simmered in coconut milk",
+    basePrice: 950,
+    prepTime: 20,
+    spiceLevel: "MEDIUM",
+    dietaryTags: [{ name: "Halal", color: "#10B981" }],
+    image: null,
+  },
+  {
+    id: "5",
+    name: "Chicken Kottu",
+    category: "Chicken",
+    description: "Classic Sri Lankan street-style kottu with shredded roti and vegetables",
+    basePrice: 650,
+    prepTime: 15,
+    spiceLevel: "MILD",
+    dietaryTags: [{ name: "Halal", color: "#10B981" }],
+    image: null,
+  },
+  {
+    id: "6",
+    name: "Mango Cheesecake",
+    category: "Desserts",
+    description: "Velvety mango cheesecake with a buttery biscuit base and mango coulis",
+    basePrice: 450,
+    prepTime: 5,
+    spiceLevel: "NONE",
+    dietaryTags: [{ name: "Vegetarian", color: "#8B5CF6" }],
+    image: null,
+  },
+];
+
+export function FeaturedMenu() {
+  return (
+    <section className="py-24 bg-cream">
+      <div className="max-w-7xl mx-auto px-6">
+        <SectionHeader
+          eyebrow="Chef's Selection"
+          title="Featured Dishes"
+          subtitle="Handpicked favourites that showcase the very best of our kitchen's craft"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredItems.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white rounded-2xl overflow-hidden shadow-luxury card-hover group"
+            >
+              {/* Image */}
+              <div className="aspect-[4/3] bg-gradient-to-br from-stone-100 to-stone-200 img-zoom relative">
+                <div className="absolute inset-0 flex items-center justify-center text-stone-400 text-sm">
+                  {item.name}
+                </div>
+                {/* Category badge */}
+                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 px-3 py-1 rounded-full">
+                  {item.category}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h3 className="font-serif text-lg font-semibold text-charcoal group-hover:text-gold transition-colors">
+                    {item.name}
+                  </h3>
+                  <span className="text-gold font-bold text-sm whitespace-nowrap">
+                    {formatPrice(item.basePrice)}
+                  </span>
+                </div>
+                <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-2">
+                  {item.description}
+                </p>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <SpiceBadge level={item.spiceLevel} />
+                    {item.dietaryTags.map((tag) => (
+                      <Badge key={tag.name} color={tag.color}>
+                        {tag.name}
+                      </Badge>
+                    ))}
+                  </div>
+                  {item.prepTime && (
+                    <div className="flex items-center gap-1 text-gray-400 text-xs">
+                      <Clock className="w-3 h-3" />
+                      {item.prepTime}m
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 bg-charcoal hover:bg-black text-white font-medium px-8 py-4 rounded-full transition-all duration-200 hover:gap-3"
+          >
+            View Full Menu
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

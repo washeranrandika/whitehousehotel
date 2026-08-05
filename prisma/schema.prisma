@@ -1,0 +1,267 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Connection URL is configured in prisma.config.ts (Prisma 7+)
+}
+
+// ─── Auth ───────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+enum Role {
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ─── Menu ───────────────────────────────────────────────────
+
+model MenuCategory {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  image       String?
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  menuItems   MenuItem[]
+
+  @@index([slug])
+}
+
+model MenuItem {
+  id              String            @id @default(cuid())
+  name            String
+  slug            String            @unique
+  description     String?
+  categoryId      String
+  category        MenuCategory      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  basePrice       Decimal           @db.Decimal(10, 2)
+  spiceLevel      SpiceLevel        @default(NONE)
+  prepTime        Int?              // minutes
+  isAvailable     Boolean           @default(true)
+  isFeatured      Boolean           @default(false)
+  sortOrder       Int               @default(0)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  images          MenuItemImage[]
+  variations      MenuVariation[]
+  dietaryTags     DietaryTag[]
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([isFeatured])
+}
+
+enum SpiceLevel {
+  NONE
+  MILD
+  MEDIUM
+  HOT
+  EXTRA_HOT
+}
+
+model MenuItemImage {
+  id         String   @id @default(cuid())
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  publicId   String
+  secureUrl  String
+  width      Int?
+  height     Int?
+  isPrimary  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([menuItemId])
+}
+
+model MenuVariation {
+  id         String   @id @default(cuid())
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  name       String   // e.g. "Small", "1kg", "Family Pack"
+  price      Decimal  @db.Decimal(10, 2)
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([menuItemId])
+}
+
+model DietaryTag {
+  id        String     @id @default(cuid())
+  name      String     @unique // "Halal", "Vegan", "Vegetarian", "Gluten-Free"
+  slug      String     @unique
+  color     String     @default("#C8A96A")
+  menuItems MenuItem[]
+}
+
+// ─── Blog ───────────────────────────────────────────────────
+
+model BlogCategory {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  createdAt DateTime   @default(now())
+  posts     BlogPost[]
+
+  @@index([slug])
+}
+
+model BlogPost {
+  id             String       @id @default(cuid())
+  title          String
+  slug           String       @unique
+  excerpt        String?
+  content        String       @db.Text
+  coverImage     String?
+  coverPublicId  String?
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id])
+  author         String        @default("White House Hotel")
+  publishedAt    DateTime?
+  isPublished    Boolean       @default(false)
+  isFeatured     Boolean       @default(false)
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  tags           BlogTag[]
+
+  @@index([slug])
+  @@index([isPublished])
+  @@index([isFeatured])
+}
+
+model BlogTag {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]
+
+  @@index([slug])
+}
+
+// ─── Wedding ─────────────────────────────────────────────────
+
+model WeddingPackage {
+  id               String               @id @default(cuid())
+  name             String
+  slug             String               @unique
+  description      String?              @db.Text
+  price            Decimal              @db.Decimal(10, 2)
+  capacity         Int
+  includedServices Json                 // Array of service strings
+  isAvailable      Boolean              @default(true)
+  isFeatured       Boolean              @default(false)
+  sortOrder        Int                  @default(0)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  images           WeddingPackageImage[]
+
+  @@index([slug])
+}
+
+model WeddingPackageImage {
+  id        String         @id @default(cuid())
+  packageId String
+  package   WeddingPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  publicId  String
+  secureUrl String
+  width     Int?
+  height    Int?
+  isPrimary Boolean        @default(false)
+  createdAt DateTime       @default(now())
+
+  @@index([packageId])
+}
+
+// ─── Services ────────────────────────────────────────────────
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  features    Json     // Array of feature strings
+  image       String?
+  publicId    String?
+  ctaLabel    String   @default("Learn More")
+  ctaHref     String   @default("/services")
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+}
+
+// ─── Gallery ─────────────────────────────────────────────────
+
+model GalleryImage {
+  id         String          @id @default(cuid())
+  publicId   String
+  secureUrl  String
+  title      String?
+  category   GalleryCategory @default(RESTAURANT)
+  width      Int?
+  height     Int?
+  sortOrder  Int             @default(0)
+  createdAt  DateTime        @default(now())
+
+  @@index([category])
+}
+
+enum GalleryCategory {
+  RESTAURANT
+  WEDDING
+  FOOD
+  EVENTS
+  HOTEL
+}
+
+// ─── Contact ─────────────────────────────────────────────────
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String   @db.Text
+  eventDate DateTime?
+  eventType String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+// ─── Testimonials ─────────────────────────────────────────────
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  author    String
+  role      String?
+  content   String   @db.Text
+  rating    Int      @default(5)
+  avatar    String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

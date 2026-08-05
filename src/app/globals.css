@@ -1,26 +1,141 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* ─── Base Styles & Custom Variables ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #2C2C2C;
+  --color-gold: #C8A96A;
+  --color-gold-light: #DFC088;
+  --color-gold-dark: #A8884A;
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-light: #444444;
+  --color-cream: #FAF8F5;
+  --color-cream-dark: #F0EDE7;
+  --color-stone: #8C8070;
+  --color-white: #FFFFFF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+/* ─── Typography Utilities ─── */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* ─── Gold accent line (used in section headings) ─── */
+.gold-line::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--color-gold);
+  margin: 0.75rem auto 0;
+}
+
+.gold-line-left::after {
+  margin-left: 0;
+}
+
+/* ─── Luxury Card Hover ─── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.12);
+}
+
+/* ─── Image Zoom Hover ─── */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── Scroll Reveal Base ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Scrollbar Styling ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0ede7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+
+/* ─── Prose Overrides for Blog Content ─── */
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: var(--font-serif);
+  color: var(--color-charcoal);
+}
+
+.prose a {
+  color: var(--color-gold-dark);
+}
+
+/* ─── Admin Sidebar ─── */
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: all 0.15s ease;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  background: #faf8f5;
+  color: var(--color-charcoal);
+}
+
+.admin-nav-link.active {
+  background: linear-gradient(135deg, rgba(200,169,106,0.15), rgba(200,169,106,0.05));
+  color: var(--color-gold-dark);
+  border-left: 3px solid var(--color-gold);
 }
