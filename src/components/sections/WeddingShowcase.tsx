@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Users, Music, Camera, Utensils, Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SlideInLeft, SlideInRight, FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 
 const facilities = [
   { icon: Users, label: "Up to 500 Guests" },
@@ -25,81 +28,72 @@ export function WeddingShowcase() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Content */}
-          <div>
-            <SectionHeader
-              eyebrow="Wedding & Events"
-              title="Your Dream Wedding Begins Here"
-              subtitle="Transform your special day into an unforgettable fairy tale in our magnificent wedding hall designed for grandeur and intimacy."
-              align="left"
-              light
-            />
 
-            {/* Facilities */}
-            <div className="flex flex-wrap gap-3 mb-10">
-              {facilities.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg-lg px-4 py-2"
-                >
-                  <Icon className="w-4 h-4 text-gold" />
-                  <span className="text-white text-sm">{label}</span>
+          {/* Content — slides in from left */}
+          <SlideInLeft>
+            <div>
+              <SectionHeader
+                eyebrow="Wedding & Events"
+                title="Your Dream Wedding Begins Here"
+                subtitle="Transform your special day into an unforgettable fairy tale in our magnificent wedding hall designed for grandeur and intimacy."
+                align="left"
+                light
+              />
+
+              {/* Staggered facility chips */}
+              <StaggerContainer className="flex flex-wrap gap-3 mb-10" stagger={0.08} delayChildren={0.1}>
+                {facilities.map(({ icon: Icon, label }) => (
+                  <StaggerItem key={label} y={16}>
+                    <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2">
+                      <Icon className="w-4 h-4 text-gold" />
+                      <span className="text-white text-sm">{label}</span>
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+
+              <FadeUp delay={0.4}>
+                <div className="flex gap-4">
+                  <Link
+                    href="/wedding"
+                    className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-lg transition-all duration-200"
+                  >
+                    Explore Wedding Hall
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 border border-white/40 hover:border-gold text-white font-medium px-7 py-3.5 rounded-lg transition-all duration-200"
+                  >
+                    Book a Visit
+                  </Link>
                 </div>
-              ))}
+              </FadeUp>
             </div>
+          </SlideInLeft>
 
-            <div className="flex gap-4">
-              <Link
-                href="/wedding"
-                className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-medium px-7 py-3.5 rounded-lg-lg transition-all duration-200"
-              >
-                Explore Wedding Hall
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-white/40 hover:border-gold text-white font-medium px-7 py-3.5 rounded-lg-lg transition-all duration-200"
-              >
-                Book a Visit
-              </Link>
+          {/* Image Grid — slides in from right */}
+          <SlideInRight delay={0.2}>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4">
+                <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+                  <img src="/images/buffet-hall.jpg" alt="White House Wedding Banquet Hall & Buffet Setup" className="w-full h-full object-cover" />
+                </div>
+                <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+                  <img src="/images/logo-signboard.jpg" alt="White House Hotel Signboard" className="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div className="space-y-4 mt-8">
+                <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
+                  <img src="/images/outdoor-patio.jpg" alt="White House Outdoor Lawn & Garden" className="w-full h-full object-cover" />
+                </div>
+                <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
+                  <img src="/images/interior-dining.jpg" alt="White House Main Event Hall Dining Entrance" className="w-full h-full object-cover" />
+                </div>
+              </div>
             </div>
-          </div>
+          </SlideInRight>
 
-          {/* Image Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
-                <img
-                  src="/images/buffet-hall.jpg"
-                  alt="White House Wedding Banquet Hall & Buffet Setup"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
-                <img
-                  src="/images/logo-signboard.jpg"
-                  alt="White House Hotel Signboard"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="space-y-4 mt-8">
-              <div className="rounded overflow-hidden aspect-square border border-white/10 shadow-2xl img-zoom">
-                <img
-                  src="/images/outdoor-patio.jpg"
-                  alt="White House Outdoor Lawn & Garden"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="rounded overflow-hidden aspect-[3/4] border border-white/10 shadow-2xl img-zoom">
-                <img
-                  src="/images/interior-dining.jpg"
-                  alt="White House Main Event Hall Dining Entrance"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

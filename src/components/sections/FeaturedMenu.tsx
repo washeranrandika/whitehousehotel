@@ -43,10 +43,11 @@ export async function FeaturedMenu() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-          {featuredItems.map((item) => (
+          {featuredItems.map((item, i) => (
             <div
               key={item.id}
-              className="bg-white rounded overflow-hidden shadow-luxury border border-gray-100 hover:border-[#E5A800]/40 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
+              className="reveal-card bg-white rounded overflow-hidden shadow-luxury border border-gray-100 hover:border-[#E5A800]/40 hover:shadow-2xl transition-all duration-300 group flex flex-col justify-between hover:-translate-y-1"
+              style={{ animationDelay: `${i * 0.12}s` }}
             >
               {/* Image Container */}
               <div className="aspect-[4/3] bg-stone-100 img-zoom relative overflow-hidden">

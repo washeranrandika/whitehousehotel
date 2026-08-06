@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 
 export default function RootLayout({
   children,
@@ -72,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} scroll-smooth`}
+      className={`${playfair.variable} ${inter.variable}`}
     >
       <head>
         {/* Structured data — LocalBusiness / Restaurant */}
@@ -100,8 +100,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-charcoal font-sans">
-        <SmoothScroll />
-        {children}
+        <SmoothScrollProvider>
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

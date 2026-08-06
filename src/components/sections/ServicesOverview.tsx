@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Utensils, Hotel, Heart, ChefHat, PartyPopper, Coffee, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 
 const services = [
   {
@@ -63,40 +66,39 @@ export function ServicesOverview() {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader
-          eyebrow="What We Offer"
-          title="Our Services"
-          subtitle="A complete hospitality experience under one prestigious roof"
-        />
+        <FadeUp>
+          <SectionHeader
+            eyebrow="What We Offer"
+            title="Our Services"
+            subtitle="A complete hospitality experience under one prestigious roof"
+          />
+        </FadeUp>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12" stagger={0.09} delayChildren={0.1}>
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <Link
-                key={service.title}
-                href={service.href}
-                className={`group p-7 rounded bg-gradient-to-br ${service.color} border border-gray-100 hover:border-gold/30 hover:shadow-luxury-lg transition-all duration-300 card-hover`}
-              >
-                <div
-                  className={`w-12 h-12 ${service.iconBg} rounded flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
+              <StaggerItem key={service.title}>
+                <Link
+                  href={service.href}
+                  className={`group p-7 rounded bg-gradient-to-br ${service.color} border border-gray-100 hover:border-gold/30 hover:shadow-luxury-lg transition-all duration-300 card-hover block h-full`}
                 >
-                  <Icon className={`w-6 h-6 ${service.iconColor}`} />
-                </div>
-                <h3 className="font-serif text-xl font-semibold text-charcoal mb-3 group-hover:text-gold transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-4">
-                  {service.description}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-gold text-sm font-medium group-hover:gap-2.5 transition-all">
-                  Learn More
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
+                  <div className={`w-12 h-12 ${service.iconBg} rounded flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
+                    <Icon className={`w-6 h-6 ${service.iconColor}`} />
+                  </div>
+                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-3 group-hover:text-gold transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed mb-4">{service.description}</p>
+                  <span className="inline-flex items-center gap-1.5 text-gold text-sm font-medium group-hover:gap-2.5 transition-all">
+                    Learn More
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
