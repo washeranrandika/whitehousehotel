@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { sendThankYouEmail, sendAdminNotificationEmail } from "@/lib/email";
 
 const contactSchema = z.object({
   name: z.string().min(2),
@@ -29,6 +30,16 @@ export async function POST(request: Request) {
       },
     });
 
+    // Send thank-you and admin notification emails asynchronously
+    try {
+      await Promise.all([
+        sendThankYouEmail(data),
+        sendAdminNotificationEmail(data),
+      ]);
+    } catch (emailErr) {
+      console.error("Failed to send email notification:", emailErr);
+    }
+
     return NextResponse.json({ success: true, id: submission.id }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -38,3 +49,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+
