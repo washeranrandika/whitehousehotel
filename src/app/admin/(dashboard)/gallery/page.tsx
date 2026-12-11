@@ -76,7 +76,7 @@ export default function GalleryPage() {
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
-                selectedCategory === cat ? "bg-primary text-secondary" : "bg-secondary text-tertiary /10"
+                selectedCategory === cat ? "bg-primary text-secondary" : "bg-secondary text-tertiary hover:bg-tertiary/10"
               }`}
             >
               {cat}

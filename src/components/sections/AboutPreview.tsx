@@ -1,19 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Leaf } from "lucide-react";
 import { SlideInLeft, SlideInRight } from "@/components/ui/AnimatedSection";
+import { ArrowRight, Leaf } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export function AboutPreview() {
   return (
     <section id="about" className="py-24 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-          
+
           <SlideInLeft className="lg:col-span-6">
             <div className="relative pb-12 sm:pb-16">
-              
+
               <div className="relative w-[86%] aspect-[4/5] overflow-hidden rounded-2xl border border-tertiary/10 bg-secondary shadow-lg img-zoom">
                 <Image
                   src="/images/food/hoppers_1785926180683.png"
@@ -24,7 +24,7 @@ export function AboutPreview() {
                 />
               </div>
 
-              
+
               <div className="hidden sm:block absolute bottom-0 right-0 w-[50%] aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-tertiary shadow-2xl bg-secondary img-zoom">
                 <Image
                   src="/images/food/watalappam_1785926189768.png"
@@ -35,7 +35,7 @@ export function AboutPreview() {
                 />
               </div>
 
-              
+
               <div className="absolute top-5 right-2 sm:right-6 bg-primary text-secondary px-4 py-3 rounded-xl shadow-xl border border-secondary/10 max-w-[195px]">
                 <div className="flex items-center gap-2 text-secondary text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
                   <Leaf className="w-3.5 h-3.5" />
@@ -48,7 +48,7 @@ export function AboutPreview() {
             </div>
           </SlideInLeft>
 
-          
+
           <SlideInRight delay={0.1} className="lg:col-span-6">
             <div className="space-y-7">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
@@ -78,7 +78,7 @@ export function AboutPreview() {
                 </p>
               </div>
 
-              
+
               <blockquote className="bg-secondary border-l-2 border-tertiary rounded-r-xl p-5 sm:p-6 shadow-sm">
                 <p className="font-serif italic text-xl sm:text-2xl text-primary leading-snug">
                   &ldquo;When guests gather under our roof — whether for a quiet morning
@@ -90,7 +90,7 @@ export function AboutPreview() {
                 </footer>
               </blockquote>
 
-              
+
               <div className="grid grid-cols-3 gap-6 pt-3 border-t border-tertiary/12">
                 <div>
                   <p className="font-serif text-3xl sm:text-4xl text-primary">200+</p>

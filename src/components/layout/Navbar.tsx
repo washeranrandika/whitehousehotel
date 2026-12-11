@@ -244,7 +244,7 @@ export function Navbar() {
               <Link
                 href="/contact#booking-form"
                 onClick={() => setDrawerOpenPath(null)}
-                className="inline-flex items-center gap-1.5 sm:gap-2 bg-secondary hover:bg-tertiary/10 text-primary text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 sm:px-5 py-2.5 rounded-full whitespace-nowrap shadow-lg transition-all duration-300 shrink-0 group"
+                className="inline-flex items-center gap-1.5 sm:gap-2 bg-secondary text-primary hover:bg-tertiary hover:text-secondary text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 sm:px-5 py-2.5 rounded-full whitespace-nowrap shadow-lg transition-all duration-300 shrink-0 group"
               >
                 <span>Reserve</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -408,7 +408,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/contact#booking-form"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-semibold bg-secondary text-primary"
+            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-semibold bg-secondary text-primary hover:bg-tertiary hover:text-secondary transition-colors"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Reserve</span>

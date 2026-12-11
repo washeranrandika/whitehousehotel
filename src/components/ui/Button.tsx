@@ -14,9 +14,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-primary  text-secondary shadow-sm",
+  primary: "bg-primary hover:bg-tertiary text-secondary shadow-sm",
   white:
-    "bg-secondary hover:bg-secondary text-primary shadow-sm border border-tertiary/12",
+    "bg-secondary hover:bg-tertiary/10 text-primary shadow-sm border border-tertiary/12",
   outline:
     "border border-tertiary/25 text-primary hover:border-tertiary  hover:text-secondary",
   ghost: "text-primary hover:bg-secondary",

@@ -83,7 +83,7 @@ export default async function MenuItemsPage() {
                     <div className="flex items-center gap-2 justify-end">
                       <Link
                         href={`/admin/menu/items/${item.id}`}
-                        className="p-1.5 rounded text-tertiary hover:text-primary /10 transition-all"
+                        className="p-1.5 rounded text-tertiary hover:text-primary hover:bg-tertiary/10 transition-all"
                       >
                         <Pencil className="w-4 h-4" />
                       </Link>

@@ -72,7 +72,7 @@ export default async function BlogPostsPage() {
                   <td className="px-6 py-4">
                     <Link
                       href={`/admin/blog/posts/${post.id}`}
-                      className="p-1.5 rounded text-tertiary hover:text-primary /10 transition-all inline-flex"
+                      className="p-1.5 rounded text-tertiary hover:text-primary hover:bg-tertiary/10 transition-all inline-flex"
                     >
                       <Pencil className="w-4 h-4" />
                     </Link>
