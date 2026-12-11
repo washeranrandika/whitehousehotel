@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { LinkButton } from "@/components/ui/LinkButton";
 import {
   UtensilsCrossed, Heart, BookOpen, Image, MessageSquare, Star
 } from "lucide-react";
@@ -37,10 +38,10 @@ export default async function AdminDashboard() {
   ];
 
   const quickActions = [
-    { label: "Add Menu Item", href: "/admin/menu/items/new", color: "bg-primary text-secondary" },
-    { label: "Add Blog Post", href: "/admin/blog/posts/new", color: "bg-primary text-secondary" },
-    { label: "Add Wedding Package", href: "/admin/wedding/packages/new", color: "bg-primary text-secondary" },
-    { label: "Upload Gallery Images", href: "/admin/gallery", color: "bg-primary text-secondary" },
+    { label: "Add Menu Item", href: "/admin/menu/items/new" },
+    { label: "Add Blog Post", href: "/admin/blog/posts/new" },
+    { label: "Add Wedding Package", href: "/admin/wedding/packages/new" },
+    { label: "Upload Gallery Images", href: "/admin/gallery" },
   ];
 
   return (
@@ -80,13 +81,15 @@ export default async function AdminDashboard() {
         <h2 className="font-semibold text-primary mb-4">Quick Actions</h2>
         <div className="flex flex-wrap gap-3">
           {quickActions.map((action) => (
-            <Link
+            <LinkButton
               key={action.label}
+              variant="primary"
+              size="sm"
               href={action.href}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:opacity-90 ${action.color}`}
+              className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal"
             >
               {action.label}
-            </Link>
+            </LinkButton>
           ))}
         </div>
       </div>

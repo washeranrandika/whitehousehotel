@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 import {
   getButtonClassName,
   type ButtonSize,
@@ -32,10 +33,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || loading}
-        className={getButtonClassName(
-          variant === "white" || variant === "dark" ? "secondary" : variant,
-          size,
-          className
+        className={cn(
+          getButtonClassName(
+            variant === "white" || variant === "dark" ? "secondary" : variant,
+            size,
+            className
+          )
         )}
         {...props}
       >

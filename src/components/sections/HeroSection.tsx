@@ -12,10 +12,10 @@ import {
   Utensils,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 const heroScenes = [
   {
@@ -214,13 +214,15 @@ export function HeroSection() {
 
               
               <div className="flex flex-wrap items-center gap-6 pt-1">
-                <Link
+                <LinkButton
+                  variant="outlineInverse"
+                  size="md"
                   href={currentConfig.secondaryHref}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-secondary hover:text-secondary transition-colors group"
+                  className="gap-2 group"
                 >
                   <span>{currentConfig.secondaryLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
+                </LinkButton>
                 <span className="text-secondary/25 hidden sm:inline">|</span>
                 <span className="text-xs text-secondary/70 tracking-wide">
                   Open Daily · 6:00 AM – 11:00 PM
@@ -299,16 +301,13 @@ export function HeroSection() {
                     const Icon = item.icon;
                     const isSelected = experience === key;
                     return (
-                      <button
+                      <Button
                         key={key}
                         type="button"
+                        variant={isSelected ? "primary" : "ghost"}
+                        size="sm"
                         onClick={() => handleExperienceChange(key)}
-                        className={cn(
-                          "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-[0.06em] transition-all duration-200",
-                          isSelected
-                            ? "bg-primary text-secondary shadow-sm"
-                            : "text-tertiary hover:text-primary hover:bg-secondary/70",
-                        )}
+                        className="gap-2 px-4 py-2 normal-case tracking-[0.06em]"
                       >
                         <Icon
                           className={cn(
@@ -317,7 +316,7 @@ export function HeroSection() {
                           )}
                         />
                         <span>{item.label}</span>
-                      </button>
+                      </Button>
                     );
                   },
                 )}

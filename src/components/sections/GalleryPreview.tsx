@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LinkButton } from "@/components/ui/LinkButton";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeUp, ScaleFadeIn } from "@/components/ui/AnimatedSection";
@@ -64,13 +65,15 @@ export function GalleryPreview() {
               </h2>
             </div>
 
-            <Link
+            <LinkButton
+              variant="ghost"
+              size="sm"
               href="/gallery"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary hover:text-primary transition-colors group shrink-0"
+              className="gap-2 group shrink-0"
             >
               <span>Open Full Lookbook</span>
               <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
-            </Link>
+            </LinkButton>
           </div>
         </FadeUp>
 

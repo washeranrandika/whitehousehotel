@@ -96,13 +96,15 @@ export default function AdminLogin() {
                   className="w-full pl-11 pr-11 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary transition"
                   placeholder="••••••••"
                 />
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-tertiary hover:text-tertiary"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+                </Button>
               </div>
               {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>}
             </div>

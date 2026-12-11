@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { Button } from "@/components/ui/Button";
 import {
   X,
   Calendar,
@@ -127,30 +128,27 @@ export function Navbar() {
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
             
             <div className="flex items-center justify-self-start gap-3.5 xl:gap-5">
-              <button
+              <Button
                 type="button"
+                variant={drawerOpen ? "secondary" : "outlineInverse"}
+                size="sm"
                 onClick={toggleDrawer}
                 aria-expanded={drawerOpen}
                 aria-label="Open visual precinct menu"
-                className={cn(
-                  "group inline-flex items-center gap-2 rounded-full border px-3 sm:px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-all duration-300 shrink-0",
-                  drawerOpen
-                    ? "bg-secondary border-secondary text-primary"
-                    : "bg-secondary/5 hover:bg-secondary/12 border-secondary/20 text-secondary"
-                )}
+                className="group gap-2 rounded-full px-3 sm:px-3.5 py-2 text-[10.5px] whitespace-nowrap shrink-0"
               >
                 {drawerOpen ? (
                   <X className="w-3.5 h-3.5" />
                 ) : (
                   <span className="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
-                    <span className="h-[1.5px] w-full bg-secondary rounded-full transition-all group-hover:w-2.5" />
-                    <span className="h-[1.5px] w-2.5 bg-secondary/70 rounded-full transition-all group-hover:w-full" />
+                    <span className={cn("h-[1.5px] w-full rounded-full transition-all group-hover:w-2.5", drawerOpen ? "bg-primary" : "bg-secondary group-hover:bg-primary")} />
+                    <span className={cn("h-[1.5px] w-2.5 rounded-full transition-all group-hover:w-full", drawerOpen ? "bg-primary/70" : "bg-secondary/70 group-hover:bg-primary")} />
                   </span>
                 )}
                 <span className="hidden sm:inline">
                   {drawerOpen ? "Close" : "Explore"}
                 </span>
-              </button>
+              </Button>
 
               <nav
                 className="hidden lg:flex items-center gap-4 xl:gap-6"
@@ -232,15 +230,17 @@ export function Navbar() {
                 })}
               </nav>
 
-              <a
+              <LinkButton
+                variant="outlineInverse"
+                size="sm"
                 href="tel:0716009100"
                 title="Concierge Desk: 071 600 9100"
                 aria-label="Call Concierge Desk 071 600 9100"
-                className="hidden md:inline-flex items-center gap-2 rounded-full border border-secondary/20 bg-secondary/5 hover:bg-secondary/12 text-secondary px-3 py-2 text-[11px] font-medium tracking-wide whitespace-nowrap transition-colors shrink-0"
+                className="hidden md:inline-flex gap-2 px-3 py-2 text-[11px] font-medium normal-case tracking-wide whitespace-nowrap shrink-0"
               >
                 <Phone className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden lg:inline xl:hidden">071 600 9100</span>
-              </a>
+              </LinkButton>
 
               <LinkButton
                 variant="secondary"

@@ -21,7 +21,7 @@ export function LinkButton({
 }: LinkButtonProps) {
   const buttonClassName = getButtonClassName(variant, size, className);
 
-  if (/^(https?:|mailto:|tel:)/i.test(href)) {
+  if (/^(https?:|mailto:|tel:|#)/i.test(href)) {
     return <a href={href} className={buttonClassName} {...props} />;
   }
 

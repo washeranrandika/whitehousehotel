@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {
   Check,
@@ -423,13 +422,15 @@ export default function WeddingPage() {
                   Beyond Wedding Receptions
                 </h3>
               </div>
-              <Link
+              <LinkButton
+                variant="outlineInverse"
+                size="md"
                 href="/contact?type=Corporate%20Event#booking-form"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-secondary hover:text-secondary transition-colors"
+                className="gap-2"
               >
                 <span>Enquire Custom Event</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              </LinkButton>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

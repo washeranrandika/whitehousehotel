@@ -120,26 +120,30 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
           className="fixed inset-0 z-50 bg-primary/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
           onClick={closeLightbox}
         >
-          <button
+          <Button
             type="button"
+            variant="outlineInverse"
+            size="sm"
             onClick={closeLightbox}
-            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-secondary/10 hover:bg-secondary/20 text-secondary flex items-center justify-center border border-secondary/15 transition-colors"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full p-0"
             aria-label="Close lookbook viewer"
           >
             <X className="w-5 h-5" />
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="outlineInverse"
+            size="sm"
             onClick={(e) => {
               e.stopPropagation();
               showPrev();
             }}
-            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-secondary/10 hover:bg-tertiary/10 text-secondary hover:text-primary flex items-center justify-center border border-secondary/15 transition-colors z-10"
+            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full p-0 z-10"
             aria-label="Previous photograph"
           >
             <ChevronLeft className="w-5 h-5" />
-          </button>
+          </Button>
 
           <div
             className="max-w-5xl w-full space-y-4"
@@ -173,17 +177,19 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
             </div>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outlineInverse"
+            size="sm"
             onClick={(e) => {
               e.stopPropagation();
               showNext();
             }}
-            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-secondary/10 hover:bg-tertiary/10 text-secondary hover:text-primary flex items-center justify-center border border-secondary/15 transition-colors z-10"
+            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full p-0 z-10"
             aria-label="Next photograph"
           >
             <ChevronRight className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
       )}
     </>
