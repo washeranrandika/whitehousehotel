@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LinkButton } from "@/components/ui/LinkButton";
 import {
   Check,
   Users,
@@ -177,20 +178,24 @@ export default function WeddingPage() {
               kitchen and dedicated coordination.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
+              <LinkButton
+                variant="secondary"
+                size="lg"
                 href="/contact?type=Wedding#booking-form"
-                className="inline-flex items-center gap-3 bg-secondary hover:bg-tertiary/10 text-primary font-semibold text-xs uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors group"
+                className="gap-3 group"
               >
                 <span>Book a Private Ballroom Tour</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
+              </LinkButton>
+              <LinkButton
+                variant="outlineInverse"
+                size="lg"
                 href="tel:0716009100"
-                className="inline-flex items-center gap-2 border border-secondary/25 hover:border-tertiary text-secondary font-medium text-xs uppercase tracking-[0.18em] px-6 py-4 rounded-full transition-colors"
+                className="gap-2 font-medium px-6"
               >
                 <Phone className="w-3.5 h-3.5 text-secondary" />
                 <span>Speak to Events Desk</span>
-              </a>
+              </LinkButton>
             </div>
           </div>
         </div>
@@ -361,17 +366,15 @@ export default function WeddingPage() {
                     </ul>
                   </div>
 
-                  <Link
+                  <LinkButton
+                    variant={pkg.featured ? "secondary" : "primary"}
+                    size="lg"
                     href={enquiryUrl}
-                    className={`w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
-                      pkg.featured
-                        ? "bg-secondary hover:bg-tertiary/10 text-primary"
-                        : "bg-primary  text-secondary"
-                    }`}
+                    className="w-full gap-2"
                   >
                     <span>Enquire {pkg.name}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  </LinkButton>
                 </div>
               );
             })}

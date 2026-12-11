@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { slugify } from "@/lib/utils";
 
 export default function NewBlogPostPage() {
@@ -114,7 +115,7 @@ export default function NewBlogPostPage() {
 
         <div className="flex gap-3">
           <Button type="submit" variant="primary" loading={loading}>Create Post</Button>
-          <Link href="/admin/blog/posts"><Button type="button" variant="white">Cancel</Button></Link>
+          <LinkButton href="/admin/blog/posts" variant="secondary">Cancel</LinkButton>
         </div>
       </form>
     </div>

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
 import { Plus, Pencil } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 
 export default async function ServicesPage() {
   let services: Awaited<ReturnType<typeof prisma.service.findMany>> = [];
@@ -18,9 +18,9 @@ export default async function ServicesPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Services</h1>
           <p className="text-tertiary text-sm mt-0.5">{services.length} services</p>
         </div>
-        <button className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg text-sm font-medium  transition-all">
+        <Button type="button" size="sm" className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal">
           <Plus className="w-4 h-4" /> Add Service
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -41,9 +41,9 @@ export default async function ServicesPage() {
                   <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${svc.isActive ? "bg-secondary text-primary" : "bg-red-100 text-red-700"}`}>
                     {svc.isActive ? "Active" : "Hidden"}
                   </span>
-                  <button className="text-tertiary hover:text-primary transition-colors">
+                  <Button type="button" variant="ghost" size="sm" className="rounded p-2">
                     <Pencil className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

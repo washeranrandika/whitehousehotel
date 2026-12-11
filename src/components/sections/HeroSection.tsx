@@ -15,6 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/Button";
 
 const heroScenes = [
   {
@@ -372,13 +373,15 @@ export function HeroSection() {
 
               
               <div className="md:col-span-3 p-4 sm:px-5">
-                <button
+                <Button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-secondary hover:bg-tertiary/10 text-primary font-semibold text-xs uppercase tracking-[0.18em] px-6 py-4 rounded-xl transition-all duration-300 group"
+                  variant="secondary"
+                  size="lg"
+                  className="w-full rounded-xl px-6 group"
                 >
                   <span>{currentConfig.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4 text-primary transition-transform group-hover:translate-x-1" />
-                </button>
+                </Button>
               </div>
             </div>
           </form>

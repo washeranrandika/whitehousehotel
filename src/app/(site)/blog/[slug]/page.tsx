@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { LinkButton } from "@/components/ui/LinkButton";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { formatDate, readingTime } from "@/lib/utils";
@@ -48,13 +49,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             The article you are looking for may have moved. Explore our latest
             stories from the kitchen and ballroom below.
           </p>
-          <Link
+          <LinkButton
+            variant="primary"
+            size="md"
             href="/blog"
-            className="inline-flex items-center gap-2 bg-primary text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-6 py-3.5 rounded-full"
+            className="gap-2"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-secondary" />
             <span>Back to Journal</span>
-          </Link>
+          </LinkButton>
         </div>
       </div>
     );
@@ -132,13 +135,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Reserve a table or private venue tour.
             </h3>
           </div>
-          <Link
+          <LinkButton
+            variant="primary"
+            size="md"
             href="/contact#booking-form"
-            className="inline-flex items-center justify-center gap-2.5 bg-primary  text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-6 py-3.5 rounded-full shrink-0"
+            className="shrink-0 gap-2.5"
           >
             <span>Make an Enquiry</span>
             <ArrowRight className="w-3.5 h-3.5 text-secondary" />
-          </Link>
+          </LinkButton>
         </div>
       </article>
 

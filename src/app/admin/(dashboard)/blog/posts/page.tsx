@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Plus, Pencil } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 export default async function BlogPostsPage() {
   let posts: Awaited<ReturnType<typeof prisma.blogPost.findMany>> = [];
@@ -20,12 +21,14 @@ export default async function BlogPostsPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Blog Posts</h1>
           <p className="text-tertiary text-sm mt-0.5">{posts.length} posts</p>
         </div>
-        <Link
+        <LinkButton
+          variant="primary"
+          size="sm"
           href="/admin/blog/posts/new"
-          className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg-lg text-sm font-medium  transition-all"
+          className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal"
         >
           <Plus className="w-4 h-4" /> New Post
-        </Link>
+        </LinkButton>
       </div>
 
       <div className="bg-secondary rounded shadow-sm border border-tertiary overflow-hidden">
@@ -70,12 +73,15 @@ export default async function BlogPostsPage() {
                     {formatDate(post.createdAt)}
                   </td>
                   <td className="px-6 py-4">
-                    <Link
+                    <LinkButton
+                      variant="ghost"
+                      size="sm"
                       href={`/admin/blog/posts/${post.id}`}
-                      className="p-1.5 rounded text-tertiary hover:text-primary hover:bg-tertiary/10 transition-all inline-flex"
+                      className="rounded p-2"
+                      aria-label="Edit post"
                     >
                       <Pencil className="w-4 h-4" />
-                    </Link>
+                    </LinkButton>
                   </td>
                 </tr>
               ))

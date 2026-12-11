@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { LinkButton } from "@/components/ui/LinkButton";
 import {
   X,
   Calendar,
@@ -241,14 +242,16 @@ export function Navbar() {
                 <span className="hidden lg:inline xl:hidden">071 600 9100</span>
               </a>
 
-              <Link
+              <LinkButton
+                variant="secondary"
+                size="sm"
                 href="/contact#booking-form"
                 onClick={() => setDrawerOpenPath(null)}
-                className="inline-flex items-center gap-1.5 sm:gap-2 bg-secondary text-primary hover:bg-tertiary hover:text-secondary text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 sm:px-5 py-2.5 rounded-full whitespace-nowrap shadow-lg transition-all duration-300 shrink-0 group"
+                className="gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] px-3.5 sm:px-5 py-2.5 whitespace-nowrap shrink-0 group"
               >
                 <span>Reserve</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </LinkButton>
             </div>
           </div>
 
@@ -364,21 +367,25 @@ export function Navbar() {
                       </div>
 
                       <div className="grid grid-cols-2 gap-2.5 pt-1">
-                        <a
+                        <LinkButton
+                          variant="outlineInverse"
+                          size="sm"
                           href="tel:0716009100"
-                          className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary/20 hover:border-secondary py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold text-secondary transition-colors"
+                          className="gap-2 py-2.5 px-3 text-[11px]"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>071 600 9100</span>
-                        </a>
-                        <Link
+                        </LinkButton>
+                        <LinkButton
+                          variant="secondary"
+                          size="sm"
                           href="/wedding"
                           onClick={() => setDrawerOpenPath(null)}
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-primary hover:bg-tertiary/10 py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold transition-colors"
+                          className="gap-2 py-2.5 px-3 text-[11px]"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>250-Pax Hall</span>
-                        </Link>
+                        </LinkButton>
                       </div>
                     </div>
                   </div>
@@ -406,13 +413,15 @@ export function Navbar() {
             <Heart className="w-3.5 h-3.5 text-secondary/75" />
             <span>Weddings</span>
           </Link>
-          <Link
+          <LinkButton
+            variant="secondary"
+            size="sm"
             href="/contact#booking-form"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-semibold bg-secondary text-primary hover:bg-tertiary hover:text-secondary transition-colors"
+            className="flex-1 gap-1.5 py-3 text-[11px] rounded-none"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Reserve</span>
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </>

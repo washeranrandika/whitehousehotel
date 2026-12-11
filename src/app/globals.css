@@ -177,39 +177,4 @@ body {
   animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-button:not(:disabled),
-a[class~="bg-primary"],
-a[class~="bg-secondary"] {
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-button:not(:disabled):hover,
-a[class~="bg-primary"]:hover,
-a[class~="bg-secondary"]:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgb(var(--color-primary) / 0.16);
-}
-
-button:not(:disabled):active,
-a[class~="bg-primary"]:active,
-a[class~="bg-secondary"]:active {
-  transform: translateY(0) scale(0.98);
-}
-
-button:focus-visible,
-a[class~="bg-primary"]:focus-visible,
-a[class~="bg-secondary"]:focus-visible {
-  outline: 2px solid rgb(var(--color-tertiary));
-  outline-offset: 3px;
-}
-
-button[class~="bg-primary"]:hover,
-a[class~="bg-primary"]:hover,
-button[class~="bg-secondary"]:hover,
-a[class~="bg-secondary"]:hover {
-  background-color: rgb(var(--color-tertiary));
-  color: rgb(var(--color-secondary));
-}
 

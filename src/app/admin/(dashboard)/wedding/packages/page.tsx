@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
 import { Plus, CheckCircle } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 
 export default async function WeddingPackagesPage() {
   let packages: Awaited<ReturnType<typeof prisma.weddingPackage.findMany>> = [];
@@ -19,9 +19,9 @@ export default async function WeddingPackagesPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Wedding Packages</h1>
           <p className="text-tertiary text-sm mt-0.5">{packages.length} packages</p>
         </div>
-        <button className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg-lg text-sm font-medium  transition-all">
+        <Button type="button" size="sm" className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal">
           <Plus className="w-4 h-4" /> Add Package
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -57,9 +57,9 @@ export default async function WeddingPackagesPage() {
                   )}
                 </ul>
                 <div className="flex gap-2">
-                  <button className="flex-1 text-center py-2 text-xs font-medium border border-tertiary text-primary rounded-lg-lg  hover:text-secondary transition-all">
+                  <Button type="button" variant="outline" size="sm" className="flex-1 rounded-lg py-2 normal-case tracking-normal">
                     Edit
-                  </button>
+                  </Button>
                   <span className={`px-3 py-2 text-xs rounded-full ${pkg.isAvailable ? "bg-secondary text-primary" : "bg-red-100 text-red-700"}`}>
                     {pkg.isAvailable ? "Active" : "Hidden"}
                   </span>

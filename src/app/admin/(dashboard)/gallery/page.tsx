@@ -49,14 +49,16 @@ export default function GalleryPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Gallery Management</h1>
           <p className="text-tertiary text-sm mt-0.5">{images.length} images uploaded</p>
         </div>
-        <button
+        <Button
+          type="button"
+          size="sm"
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
-          className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg-lg text-sm font-medium  transition-all disabled:opacity-50"
+          className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal"
         >
           <Upload className="w-4 h-4" />
           {uploading ? "Uploading..." : "Upload Images"}
-        </button>
+        </Button>
         <input
           ref={fileRef}
           type="file"
@@ -72,15 +74,16 @@ export default function GalleryPage() {
         <p className="text-xs font-semibold text-tertiary uppercase tracking-wider mb-3">Upload to category:</p>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((cat) => (
-            <button
+            <Button
               key={cat}
+              type="button"
+              variant={selectedCategory === cat ? "primary" : "ghost"}
+              size="sm"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
-                selectedCategory === cat ? "bg-primary text-secondary" : "bg-secondary text-tertiary hover:bg-tertiary/10"
-              }`}
+              className="px-4 py-2 font-medium normal-case tracking-normal"
             >
               {cat}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -88,15 +91,16 @@ export default function GalleryPage() {
       
       <div className="flex flex-wrap gap-2 mb-6">
         {["ALL", ...CATEGORIES].map((cat) => (
-          <button
+          <Button
             key={cat}
+            type="button"
+            variant={activeCategory === cat ? "primary" : "ghost"}
+            size="sm"
             onClick={() => setActiveCategory(cat as Category | "ALL")}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
-              activeCategory === cat ? "bg-primary text-secondary" : "bg-secondary text-tertiary hover:bg-tertiary/10"
-            }`}
+            className="px-4 py-2 font-medium normal-case tracking-normal"
           >
             {cat}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -117,9 +121,9 @@ export default function GalleryPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.secureUrl} alt="" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <button className="p-2 bg-red-500 rounded text-secondary hover:bg-red-600 transition-colors">
+                <Button type="button" variant="danger" size="sm" className="rounded p-2">
                   <Trash2 className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
               <span className="absolute bottom-2 left-2 bg-primary/50 text-secondary text-[10px] px-2 py-0.5 rounded-lg-lg">
                 {img.category}

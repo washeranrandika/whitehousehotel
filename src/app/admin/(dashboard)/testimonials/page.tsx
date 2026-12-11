@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { Plus, Star } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 
 export default async function TestimonialsPage() {
   let testimonials: Awaited<ReturnType<typeof prisma.testimonial.findMany>> = [];
@@ -17,9 +18,9 @@ export default async function TestimonialsPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Testimonials</h1>
           <p className="text-tertiary text-sm mt-0.5">{testimonials.length} reviews</p>
         </div>
-        <button className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg-lg text-sm font-medium  transition-all">
+        <Button type="button" size="sm" className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal">
           <Plus className="w-4 h-4" /> Add Testimonial
-        </button>
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

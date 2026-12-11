@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
 
 export interface LookbookItem {
   id: string;
@@ -62,22 +62,19 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
         {categories.map((cat) => {
           const active = activeCategory === cat;
           return (
-            <button
+            <Button
               key={cat}
               type="button"
+              variant={active ? "primary" : "ghost"}
+              size="sm"
               onClick={() => {
                 setActiveCategory(cat);
                 setLightboxIndex(null);
               }}
-              className={cn(
-                "px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-all",
-                active
-                  ? "bg-primary text-secondary shadow-sm"
-                  : "bg-secondary text-tertiary hover:text-primary hover:bg-secondary"
-              )}
+              className="px-5 py-2.5"
             >
               {cat}
-            </button>
+            </Button>
           );
         })}
       </div>

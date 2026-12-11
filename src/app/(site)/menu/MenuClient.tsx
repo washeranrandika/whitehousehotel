@@ -14,6 +14,8 @@ import {
   Leaf,
 } from "lucide-react";
 import { Badge, SpiceBadge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { cn, formatPrice } from "@/lib/utils";
 
 export interface MenuDish {
@@ -109,15 +111,12 @@ export function MenuClient({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button
+                <Button
                   type="button"
+                  variant={featuredOnly ? "primary" : "outline"}
+                  size="sm"
                   onClick={() => setFeaturedOnly(!featuredOnly)}
-                  className={cn(
-                    "inline-flex items-center gap-2 px-5 py-3 rounded-xl border text-xs font-semibold uppercase tracking-[0.16em] transition-all",
-                    featuredOnly
-                      ? "bg-primary text-secondary border-tertiary"
-                      : "bg-secondary text-primary border-tertiary/12 hover:border-tertiary/35"
-                  )}
+                  className="gap-2 rounded-xl px-5 py-3"
                >
                   <Sparkles
                     className={cn(
@@ -126,38 +125,32 @@ export function MenuClient({
                     )}
                   />
                   <span>Chef&apos;s Signatures</span>
-                </button>
+                </Button>
 
                 
                 <div className="inline-flex bg-secondary p-1 rounded-xl border border-tertiary/10">
-                  <button
+                  <Button
                     type="button"
+                    variant={viewMode === "cards" ? "secondary" : "ghost"}
+                    size="sm"
                     onClick={() => setViewMode("cards")}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all",
-                      viewMode === "cards"
-                        ? "bg-secondary text-primary shadow-sm"
-                        : "text-tertiary hover:text-primary"
-                    )}
+                    className="gap-1.5 rounded-lg px-3.5 py-2 normal-case tracking-normal"
                     aria-label="Visual card view"
                  >
                     <LayoutGrid className="w-3.5 h-3.5 text-primary" />
                     <span>Gallery</span>
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant={viewMode === "ledger" ? "secondary" : "ghost"}
+                    size="sm"
                     onClick={() => setViewMode("ledger")}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all",
-                      viewMode === "ledger"
-                        ? "bg-secondary text-primary shadow-sm"
-                        : "text-tertiary hover:text-primary"
-                    )}
+                    className="gap-1.5 rounded-lg px-3.5 py-2 normal-case tracking-normal"
                     aria-label="Print menu ledger view"
                  >
                     <BookOpen className="w-3.5 h-3.5 text-primary" />
                     <span>Print Menu</span>
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -167,19 +160,16 @@ export function MenuClient({
               {categories.map((cat) => {
                 const active = activeCategory === cat;
                 return (
-                  <button
+                  <Button
                     key={cat}
                     type="button"
+                    variant={active ? "primary" : "ghost"}
+                    size="sm"
                     onClick={() => setActiveCategory(cat)}
-                    className={cn(
-                      "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-all",
-                      active
-                        ? "bg-primary text-secondary"
-                        : "bg-secondary text-tertiary hover:text-primary hover:bg-secondary"
-                    )}
+                    className="px-4 py-2 whitespace-nowrap"
                  >
                     {cat}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -195,17 +185,19 @@ export function MenuClient({
               <p className="text-sm text-tertiary font-light mb-5">
                 Try clearing your search or exploring all kitchen categories.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="primary"
+                size="md"
                 onClick={() => {
                   setActiveCategory("All");
                   setSearch("");
                   setFeaturedOnly(false);
                 }}
-                className="text-xs font-semibold text-primary uppercase tracking-[0.18em] underline underline-offset-4"
+                className="rounded-lg"
              >
                 Reset All Filters
-              </button>
+              </Button>
             </div>
           ) : viewMode === "cards" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -338,13 +330,15 @@ export function MenuClient({
                 <span className="italic text-primary">custom banquet menu.</span>
               </h3>
             </div>
-            <Link
+            <LinkButton
+              variant="primary"
+              size="lg"
               href="/contact?type=Table%20Reservation#booking-form"
-              className="inline-flex items-center justify-center gap-3 bg-primary  text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors shrink-0 group"
+              className="shrink-0 gap-3 group"
            >
               <span>Reserve Your Table</span>
               <ArrowRight className="w-4 h-4 text-secondary transition-transform group-hover:translate-x-1" />
-            </Link>
+            </LinkButton>
           </div>
         </div>
       </section>

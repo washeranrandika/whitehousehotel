@@ -4,6 +4,7 @@ import { SlideInLeft, SlideInRight } from "@/components/ui/AnimatedSection";
 import { ArrowRight, Leaf } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 export function AboutPreview() {
   return (
@@ -113,13 +114,15 @@ export function AboutPreview() {
               </div>
 
               <div className="pt-2">
-                <Link
+                <LinkButton
+                  variant="primary"
+                  size="lg"
                   href="/about"
-                  className="inline-flex items-center gap-3 bg-primary  text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-all duration-300 group"
+                  className="gap-3 group"
                 >
                   <span>Read Our Full Story</span>
                   <ArrowRight className="w-4 h-4 text-secondary transition-transform group-hover:translate-x-1" />
-                </Link>
+                </LinkButton>
               </div>
             </div>
           </SlideInRight>

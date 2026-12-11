@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Leaf, ShieldCheck, Users, Check, ArrowRight } from "lucide-react";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -251,13 +252,15 @@ export default function AboutPage() {
                 <span className="italic text-secondary">Continuity.</span>
               </h2>
             </div>
-            <Link
+            <LinkButton
+              variant="outlineInverse"
+              size="sm"
               href="/contact"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-secondary hover:text-secondary transition-colors"
+              className="gap-2"
             >
               <span>Plan Your Visit</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </LinkButton>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

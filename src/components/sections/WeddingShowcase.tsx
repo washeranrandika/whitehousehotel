@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -102,16 +104,13 @@ export function WeddingShowcase() {
                 {weddingTiers.map((tier) => {
                   const isActive = tier.id === selectedId;
                   return (
-                    <button
+                    <Button
                       key={tier.id}
                       type="button"
+                      variant={isActive ? "secondary" : "outlineInverse"}
+                      size="sm"
                       onClick={() => setSelectedId(tier.id)}
-                      className={cn(
-                        "py-3 px-3 rounded-lg text-left transition-all duration-200 focus:outline-none",
-                        isActive
-                          ? "bg-secondary text-primary shadow-md"
-                          : "text-secondary/75 hover:text-secondary hover:bg-secondary/5"
-                      )}
+                      className="w-full justify-start rounded-lg px-3 py-3 text-left normal-case tracking-normal"
                     >
                       <span
                         className={cn(
@@ -124,7 +123,7 @@ export function WeddingShowcase() {
                       <span className="block font-serif text-lg sm:text-xl font-medium leading-tight mt-0.5">
                         {tier.name}
                       </span>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -178,19 +177,23 @@ export function WeddingShowcase() {
 
               
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link
+                <LinkButton
+                  variant="secondary"
+                  size="lg"
                   href={enquiryHref}
-                  className="inline-flex items-center gap-3 bg-secondary hover:bg-tertiary/10 text-primary font-semibold text-xs uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors group"
+                  className="gap-3 group"
                 >
                   <span>Enquire {activeTier.name}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
+                </LinkButton>
+                <LinkButton
+                  variant="outlineInverse"
+                  size="lg"
                   href="/wedding"
-                  className="inline-flex items-center gap-2 border border-secondary/25 hover:border-tertiary text-secondary font-medium text-xs uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors"
+                  className="gap-2 font-medium"
                 >
                   Full Wedding Brochure
-                </Link>
+                </LinkButton>
               </div>
             </div>
           </SlideInLeft>

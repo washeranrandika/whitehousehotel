@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 import { Calendar, ArrowRight } from "lucide-react";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import type { JournalArticle } from "./posts-data";
 
 const categories = ["All", "Celebrations", "Venue Guide", "Kitchen Notes", "Events"];
@@ -27,19 +28,16 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
         {categories.map((cat) => {
           const active = activeCategory === cat;
           return (
-            <button
+            <Button
               key={cat}
               type="button"
+              variant={active ? "primary" : "ghost"}
+              size="sm"
               onClick={() => setActiveCategory(cat)}
-              className={cn(
-                "px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-all",
-                active
-                  ? "bg-primary text-secondary"
-                  : "bg-secondary text-tertiary hover:text-primary hover:bg-secondary"
-              )}
+              className="px-5 py-2.5 whitespace-nowrap"
             >
               {cat}
-            </button>
+            </Button>
           );
         })}
       </div>

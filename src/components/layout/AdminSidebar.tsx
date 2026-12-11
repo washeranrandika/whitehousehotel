@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { Button } from "@/components/ui/Button";
 
 const navGroups = [
   {
@@ -95,13 +96,16 @@ export function AdminSidebar() {
           <Settings className="w-4 h-4" />
           View Website
         </Link>
-        <button
+        <Button
+          type="button"
+          variant="danger"
+          size="md"
           onClick={() => signOut({ callbackUrl: "/admin/login" })}
-          className="admin-nav-link w-full text-left text-red-500 hover:bg-red-50 hover:text-red-600"
+          className="w-full justify-start rounded-lg px-4 py-2 text-left normal-case tracking-normal"
         >
           <LogOut className="w-4 h-4" />
           Sign Out
-        </button>
+        </Button>
       </div>
     </aside>
   );

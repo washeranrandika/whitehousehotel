@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LinkButton } from "@/components/ui/LinkButton";
 import {
   ArrowRight,
   Check,
@@ -197,13 +198,15 @@ export default function ServicesPage() {
       <div className="bg-secondary border-b border-tertiary/10">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
           {services.map((svc) => (
-            <a
+            <LinkButton
               key={svc.id}
+              variant="secondary"
+              size="sm"
               href={`#${svc.id}`}
-              className="px-4 py-2 rounded-full bg-secondary  text-primary hover:text-secondary border border-tertiary/10 text-[11px] font-semibold uppercase tracking-[0.15em] whitespace-nowrap transition-colors"
+              className="px-4 py-2 text-[11px] whitespace-nowrap"
             >
               {svc.index} · {svc.title.split("&")[0].trim()}
-            </a>
+            </LinkButton>
           ))}
         </div>
       </div>
@@ -268,13 +271,15 @@ export default function ServicesPage() {
                   </ul>
 
                   <div className="pt-2">
-                    <Link
+                    <LinkButton
+                      variant="primary"
+                      size="lg"
                       href={svc.ctaHref}
-                      className="inline-flex items-center gap-3 bg-primary  text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors group"
+                      className="gap-3 group"
                     >
                       <span>{svc.ctaLabel}</span>
                       <ArrowRight className="w-4 h-4 text-secondary transition-transform group-hover:translate-x-1" />
-                    </Link>
+                    </LinkButton>
                   </div>
                 </div>
               </div>

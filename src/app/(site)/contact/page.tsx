@@ -118,13 +118,15 @@ function ContactFormSection() {
             Thank you for contacting White House. Our concierge desk will respond
             shortly.
           </p>
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="md"
             onClick={() => setSubmitted(false)}
-            className="mt-6 text-primary font-semibold text-xs uppercase tracking-[0.18em] hover:underline"
+            className="mt-6"
           >
             Send Another Enquiry
-          </button>
+          </Button>
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">

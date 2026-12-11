@@ -8,6 +8,7 @@ import { z } from "zod";
 import { ArrowLeft, Upload } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { slugify } from "@/lib/utils";
 
 const schema = z.object({
@@ -176,9 +177,7 @@ export default function NewMenuItemPage() {
           <Button type="submit" variant="primary" loading={loading}>
             Create Menu Item
           </Button>
-          <Link href="/admin/menu/items">
-            <Button type="button" variant="white">Cancel</Button>
-          </Link>
+          <LinkButton href="/admin/menu/items" variant="secondary">Cancel</LinkButton>
         </div>
       </form>
     </div>

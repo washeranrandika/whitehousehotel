@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, ShieldCheck, Award, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -56,20 +57,24 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <Link
+            <LinkButton
+              variant="secondary"
+              size="lg"
               href="/contact"
-              className="inline-flex items-center gap-2.5 bg-secondary hover:bg-tertiary/10 text-primary font-semibold px-7 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
+              className="gap-2.5"
             >
               <span>Make a Reservation</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
+            </LinkButton>
+            <LinkButton
+              variant="outlineInverse"
+              size="lg"
               href="tel:0716009100"
-              className="inline-flex items-center gap-2 border border-tertiary/25 hover:border-tertiary text-secondary font-medium px-6 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
+              className="gap-2 font-medium"
             >
               <Phone className="w-3.5 h-3.5 text-secondary" />
               <span>071 600 9100</span>
-            </a>
+            </LinkButton>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Plus, Pencil, Trash2 } from "lucide-react";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 export default async function MenuItemsPage() {
   let items: Awaited<ReturnType<typeof prisma.menuItem.findMany>> = [];
@@ -19,12 +20,14 @@ export default async function MenuItemsPage() {
           <h1 className="font-serif text-2xl font-bold text-primary">Menu Items</h1>
           <p className="text-tertiary text-sm mt-0.5">{items.length} items total</p>
         </div>
-        <Link
+        <LinkButton
+          variant="primary"
+          size="sm"
           href="/admin/menu/items/new"
-          className="flex items-center gap-2 bg-primary text-secondary px-5 py-2.5 rounded-lg-lg text-sm font-medium  transition-all"
+          className="rounded-lg px-5 py-2.5 text-sm normal-case tracking-normal"
         >
           <Plus className="w-4 h-4" /> Add Item
-        </Link>
+        </LinkButton>
       </div>
 
       <div className="bg-secondary rounded shadow-sm border border-tertiary overflow-hidden">
@@ -81,12 +84,15 @@ export default async function MenuItemsPage() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 justify-end">
-                      <Link
+                      <LinkButton
+                        variant="ghost"
+                        size="sm"
                         href={`/admin/menu/items/${item.id}`}
-                        className="p-1.5 rounded text-tertiary hover:text-primary hover:bg-tertiary/10 transition-all"
+                        className="rounded p-2"
+                        aria-label="Edit menu item"
                       >
                         <Pencil className="w-4 h-4" />
-                      </Link>
+                      </LinkButton>
                     </div>
                   </td>
                 </tr>

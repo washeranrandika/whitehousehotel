@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Phone, Mail, MapPin, CalendarCheck } from "lucide-react";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 export function ContactCTA() {
   return (
@@ -22,32 +22,38 @@ export function ContactCTA() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
-          <a
+          <LinkButton
+            variant="outlineInverse"
+            size="md"
             href="tel:0716009100"
-            className="flex items-center gap-2.5 border border-tertiary/20 hover:border-tertiary text-secondary rounded-sm px-6 py-3.5 transition-colors"
+            className="gap-2.5 rounded-sm px-6 py-3.5 normal-case tracking-normal"
           >
             <Phone className="w-4 h-4 text-secondary" />
             <span className="text-sm font-medium">071 600 9100</span>
-          </a>
-          <a
+          </LinkButton>
+          <LinkButton
+            variant="outlineInverse"
+            size="md"
             href="mailto:sheranrandika@gmail.com"
-            className="flex items-center gap-2.5 border border-tertiary/20 hover:border-tertiary text-secondary rounded-sm px-6 py-3.5 transition-colors"
+            className="gap-2.5 rounded-sm px-6 py-3.5 normal-case tracking-normal"
           >
             <Mail className="w-4 h-4 text-secondary" />
             <span className="text-sm font-medium">sheranrandika@gmail.com</span>
-          </a>
+          </LinkButton>
           <div className="flex items-center gap-2.5 border border-tertiary/20 text-secondary rounded-sm px-6 py-3.5">
             <MapPin className="w-4 h-4 text-secondary" />
             <span className="text-sm font-medium">White House Hotel, Sri Lanka</span>
           </div>
         </div>
 
-        <Link
+        <LinkButton
+          variant="secondary"
+          size="lg"
           href="/contact"
-          className="inline-flex items-center gap-2 bg-secondary hover:bg-tertiary/10 text-primary font-semibold px-9 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
+          className="gap-2 px-9"
         >
           Book Your Reservation Now
-        </Link>
+        </LinkButton>
       </div>
     </section>
   );

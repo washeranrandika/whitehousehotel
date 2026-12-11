@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import { Badge, SpiceBadge } from "@/components/ui/Badge";
 import { formatPrice } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
+import { LinkButton } from "@/components/ui/LinkButton";
 
 type MenuItemWithRelations = Prisma.MenuItemGetPayload<{
   include: {
@@ -304,20 +305,24 @@ export async function FeaturedMenu() {
             Breakfast · Rice &amp; Curry · Coastal Seafood · Biryanis · Artisanal Desserts
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link
+            <LinkButton
+              variant="outline"
+              size="md"
               href="/contact?type=Table%20Reservation#booking-form"
-              className="inline-flex items-center gap-2.5 border border-tertiary/20 hover:border-tertiary text-primary text-xs font-semibold uppercase tracking-[0.18em] px-6 py-3.5 rounded-full transition-colors"
+              className="gap-2.5"
            >
               <span>Book a Dining Table</span>
-            </Link>
-            <Link
+            </LinkButton>
+            <LinkButton
+              variant="primary"
+              size="md"
               href="/menu"
-              className="inline-flex items-center gap-2.5 bg-primary  text-secondary text-xs font-semibold uppercase tracking-[0.18em] px-7 py-3.5 rounded-full transition-colors group"
+              className="gap-2.5 px-7 group"
            >
               <Utensils className="w-3.5 h-3.5 text-secondary" />
               <span>Full Digital Menu</span>
               <ArrowRight className="w-4 h-4 text-secondary transition-transform group-hover:translate-x-1" />
-            </Link>
+            </LinkButton>
           </div>
         </div>
       </div>
