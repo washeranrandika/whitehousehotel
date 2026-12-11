@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const schema = z.object({
   email: z.string().email("Valid email required"),
@@ -52,9 +53,11 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-gradient-to-br from-cream to-white flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         {/* Brand */}
-        <div className="text-center mb-10">
-          <h1 className="font-serif text-3xl font-bold text-charcoal">White House</h1>
-          <p className="text-gold text-xs uppercase tracking-[0.3em] font-semibold mt-1">Admin Portal</p>
+        <div className="text-center mb-10 flex flex-col items-center">
+          <BrandLogo size="lg" centered />
+          <p className="text-neutral-500 text-xs uppercase tracking-[0.3em] font-semibold mt-3">
+            Admin Portal
+          </p>
         </div>
 
         {/* Card */}

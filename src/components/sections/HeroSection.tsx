@@ -1,386 +1,382 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Star,
-  Award,
-  ShieldCheck,
   ArrowRight,
-  PhoneCall,
-  ChevronDown,
+  Calendar,
+  Users,
+  Utensils,
+  Heart,
+  BedDouble,
+  Sparkles,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const heroScenes = [
+  {
+    id: "mansion",
+    index: "01",
+    label: "The White House",
+    caption: "Sunlit white colonnades, pergola terraces & private courtyard grounds",
+    src: "/images/main-1.PNG",
+    alt: "White House Hotel & Wedding Hall sunlit white architectural facade",
+  },
+  {
+    id: "garden",
+    index: "02",
+    label: "Garden Lawn",
+    caption: "Unhurried al fresco dining beneath bougainvillea & crimson parasols",
+    src: "/images/outdoor-patio.jpg",
+    alt: "Al fresco garden lawn dining at White House Hotel",
+  },
+  {
+    id: "ballroom",
+    index: "03",
+    label: "Grand Ballroom",
+    caption: "Biophilic botanical walls, marble floors & receptions up to 500 guests",
+    src: "/images/IMG_0998.PNG",
+    alt: "White House Grand Celebration & Wedding Ballroom",
+  },
+  {
+    id: "kitchen",
+    index: "04",
+    label: "Natural Kitchen",
+    caption: "200+ Sri Lankan & coastal dishes cooked fresh — 100% Halal, zero additives",
+    src: "/images/food/garlic_butter_prawns_1785926162414.png",
+    alt: "Cast-iron Garlic Butter Prawns from the White House Kitchen",
+  },
+];
+
+type ExperienceKey = "dining" | "wedding" | "stay";
+
+const experienceConfig: Record<
+  ExperienceKey,
+  {
+    label: string;
+    eventType: string;
+    icon: typeof Utensils;
+    guestOptions: string[];
+    ctaLabel: string;
+    secondaryHref: string;
+    secondaryLabel: string;
+  }
+> = {
+  dining: {
+    label: "Table Dining",
+    eventType: "Table Reservation",
+    icon: Utensils,
+    guestOptions: [
+      "2 Guests · Intimate Table",
+      "4 Guests · Family Table",
+      "6–8 Guests · Garden Patio",
+      "10+ Guests · Private Dining",
+    ],
+    ctaLabel: "Reserve a Table",
+    secondaryHref: "/menu",
+    secondaryLabel: "Browse 200+ Dishes",
+  },
+  wedding: {
+    label: "Weddings & Events",
+    eventType: "Wedding",
+    icon: Heart,
+    guestOptions: [
+      "Up to 100 Guests · Pearl Tier",
+      "150–250 Guests · Diamond Tier",
+      "300–500 Guests · Royal Ballroom",
+      "Corporate Gala / Milestone Event",
+    ],
+    ctaLabel: "Book Venue Tour",
+    secondaryHref: "/wedding",
+    secondaryLabel: "View Wedding Packages",
+  },
+  stay: {
+    label: "Boutique Stay",
+    eventType: "Boutique Suite Stay",
+    icon: BedDouble,
+    guestOptions: [
+      "1 Deluxe Room · 2 Adults",
+      "1 Boutique Suite · Family",
+      "2+ Suites · Group Stay",
+      "Bridal & Wedding Party Block",
+    ],
+    ctaLabel: "Enquire Suite Stay",
+    secondaryHref: "/services#hotel",
+    secondaryLabel: "Explore Suites",
+  },
+};
 
 export function HeroSection() {
+  const router = useRouter();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [experience, setExperience] = useState<ExperienceKey>("dining");
+  const [date, setDate] = useState("");
+  const [guests, setGuests] = useState(experienceConfig.dining.guestOptions[0]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % heroScenes.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleExperienceChange = (next: ExperienceKey) => {
+    setExperience(next);
+    setGuests(experienceConfig[next].guestOptions[0]);
+  };
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cfg = experienceConfig[experience];
+    const params = new URLSearchParams({
+      type: cfg.eventType,
+      guests,
+    });
+    if (date) params.set("date", date);
+    router.push(`/contact?${params.toString()}#booking-form`);
+  };
+
+  const activeScene = heroScenes[activeIndex];
+  const currentConfig = experienceConfig[experience];
+
   return (
-    <section className="relative flex items-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/images/main-1.PNG"
-          alt="White House Hotel & Restaurant"
-          className="w-full h-full object-cover object-center"
-          style={{ filter: "brightness(0.92) saturate(1.05)" }}
+    <section className="relative bg-[#081016] text-[#FAF8F5]">
+      {/* Full-Bleed Architectural Visual Stage */}
+      <div className="relative min-h-[88svh] lg:min-h-[92svh] flex flex-col justify-end overflow-hidden pt-36 lg:pt-44 pb-14 lg:pb-32">
+        {/* Seamless Cinema Crossfade Background */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={activeScene.id}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={activeScene.src}
+              alt={activeScene.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Multi-Layered Australian Editorial Scrims for Natural Light + Contrast */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#071016]/90 via-[#071016]/55 to-[#071016]/15"
+          aria-hidden="true"
         />
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(105deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.08) 70%, transparent 100%)",
-          }}
+          className="absolute inset-0 bg-gradient-to-t from-[#071016] via-[#071016]/30 to-transparent"
+          aria-hidden="true"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to left, rgba(0,86,179,0.18) 0%, transparent 50%)",
-          }}
-        />
-      </div>
-      <div
-        className="absolute top-0 inset-x-0 h-[3px] z-20"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #E5A800 30%, #FFD034 60%, #E5A800 80%, transparent)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 inset-x-0 h-[2px] z-20"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #E5A800 40%, transparent)",
-        }}
-      />
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-0 py-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 xl:col-span-7 space-y-4">
-            <div
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded"
-              style={{
-                background: "rgba(0,86,179,0.08)",
-                border: "1px solid rgba(0,86,179,0.25)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3 h-3 fill-gold text-gold" />
-                ))}
+
+        {/* Main Editorial Content Overlay */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+            {/* Left: Sculptural Headline & Story */}
+            <div className="lg:col-span-8 space-y-6">
+              <div className="inline-flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#D4B26E] animate-pulse" />
+                <span className="text-[11px] uppercase tracking-[0.22em] font-medium text-[#FAF8F5]/95">
+                  Est. 2009 · 100% Natural &amp; Halal Certified
+                </span>
               </div>
-              <span
-                className="text-xs font-semibold uppercase tracking-widest"
-                style={{ color: "#0056B3" }}
-              >
-                Sri Lanka&apos;s Premier Hotel &amp; Venue
-              </span>
-            </div>
-            <div>
-              <p
-                className="font-sans text-sm uppercase tracking-[0.3em] font-semibold mb-3"
-                style={{ color: "#0056B3" }}
-              >
-                Welcome to
-              </p>
+
               <h1
-                className="font-serif font-bold leading-[1.05] tracking-tight"
-                style={{
-                  fontSize: "clamp(2.8rem, 5.5vw, 5rem)",
-                  color: "#0A1F38",
-                }}
+                className="font-serif font-normal text-[#FAF8F5] leading-[1.04] tracking-[-0.015em]"
+                style={{ fontSize: "clamp(2.75rem, 5vw, 4.9rem)" }}
               >
-                White House
-                <br />
-                <span
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(135deg, #0056B3 0%, #0066D6 50%, #003875 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  Hotel &amp; Restaurant
+                Where Sunlit Architecture
+                <span className="block mt-1">
+                  Meets{" "}
+                  <span className="italic font-normal text-[#E5C88D]">
+                    Table, Stay &amp; Celebration.
+                  </span>
                 </span>
               </h1>
-              <p
-                className="font-sans text-lg font-light mt-2"
-                style={{ color: "#0056B3", opacity: 0.7 }}
-              >
-                A Legacy of Luxury Since 2009
+
+              <p className="text-[#FAF8F5]/80 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+                A tranquil Sri Lankan hospitality estate guided by Mr. Tikiri Kumara —
+                uniting over 200 additive-free dishes, open-air garden dining, restful
+                boutique suites, and a 500-guest grand ballroom.
               </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <div
-                className="h-px w-16"
-                style={{
-                  background: "linear-gradient(to right, #E5A800, transparent)",
-                }}
-              />
-              <Star className="w-3 h-3 fill-gold text-gold" />
-              <div
-                className="h-px w-10"
-                style={{
-                  background: "linear-gradient(to left, #E5A800, transparent)",
-                }}
-              />
-            </div>
-            <p
-              className="text-base sm:text-lg max-w-lg leading-relaxed font-light"
-              style={{ color: "#334155" }}
-            >
-              Where culinary artistry meets regal celebrations. Experience 15+
-              years of Sri Lankan hospitality, fine dining, and magnificent
-              500-guest wedding halls.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {[
-                {
-                  icon: (
-                    <ShieldCheck
-                      className="w-4 h-4"
-                      style={{ color: "#0056B3" }}
-                    />
-                  ),
-                  label: "100% Halal Certified",
-                },
-                {
-                  icon: (
-                    <Award className="w-4 h-4" style={{ color: "#0056B3" }} />
-                  ),
-                  label: "500-Guest Wedding Hall",
-                },
-                {
-                  icon: <Star className="w-4 h-4 fill-gold text-gold" />,
-                  label: "Luxury Boutique Rooms",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 text-sm px-4 py-2 rounded font-medium"
-                  style={{
-                    background: "rgba(255,255,255,0.85)",
-                    border: "1px solid rgba(0,86,179,0.2)",
-                    color: "#0A1F38",
-                    backdropFilter: "blur(8px)",
-                    boxShadow: "0 2px 12px rgba(0,86,179,0.08)",
-                  }}
+
+              {/* Secondary Quick Discovery Links */}
+              <div className="flex flex-wrap items-center gap-6 pt-1">
+                <Link
+                  href={currentConfig.secondaryHref}
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#E5C88D] hover:text-white transition-colors group"
                 >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              {/* Primary – Gold */}
-              <Link href="/menu">
-                <button
-                  className="group inline-flex items-center gap-2 px-8 py-3.5 rounded text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #E5A800 0%, #FFD034 50%, #C88900 100%)",
-                    boxShadow: "0 4px 20px rgba(229,168,0,0.4)",
-                  }}
-                >
-                  <span>Explore Our Menu</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </Link>
-
-              {/* Secondary – Royal Blue */}
-              <Link href="/wedding">
-                <button
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:opacity-90"
-                  style={{
-                    background: "linear-gradient(135deg, #0056B3, #0066D6)",
-                    boxShadow: "0 4px 20px rgba(0,86,179,0.35)",
-                  }}
-                >
-                  Book Wedding Hall
-                </button>
-              </Link>
-
-              {/* Phone */}
-              <a
-                href="tel:0716009100"
-                className="hidden sm:inline-flex items-center gap-2 text-sm font-medium transition-colors duration-200 px-4 py-3"
-                style={{ color: "#0056B3" }}
-              >
-                <PhoneCall className="w-4 h-4 text-gold" />
-                <span>071 600 9100</span>
-              </a>
-            </div>
-          </div>
-
-          {/* ── Right Column: Premium White Card ── */}
-          <div className="lg:col-span-6 xl:col-span-5 relative hidden lg:flex items-center justify-center">
-            {/* Blue glow halo */}
-            <div
-              className="absolute -inset-8 rounded blur-3xl"
-              style={{
-                background:
-                  "radial-gradient(ellipse, rgba(0,86,179,0.12) 0%, transparent 70%)",
-              }}
-            />
-
-            {/* Main image card */}
-            <div
-              className="relative rounded overflow-hidden w-full"
-              style={{
-                border: "1.5px solid rgba(229,168,0,0.4)",
-                boxShadow:
-                  "0 32px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(255,255,255,0.8), inset 0 1px 0 rgba(255,255,255,0.9)",
-              }}
-            >
-              <div className="aspect-[4/5] relative overflow-hidden">
-                <img
-                  src="/images/IMG_0998.PNG"
-                  alt="White House Hotel Interior"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  style={{ filter: "brightness(0.95) saturate(1.1)" }}
-                />
-                {/* Very light gradient scrim at bottom only */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(0,30,80,0.65) 0%, transparent 50%)",
-                  }}
-                />
-
-                {/* Top badge */}
-                <div
-                  className="absolute top-4 left-4 text-xs font-semibold px-4 py-2 rounded"
-                  style={{
-                    background: "rgba(255,255,255,0.92)",
-                    border: "1px solid rgba(229,168,0,0.5)",
-                    color: "#0056B3",
-                    backdropFilter: "blur(12px)",
-                    boxShadow: "0 2px 12px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  ✦ Official Premises
-                </div>
-
-                {/* Rating chip top-right */}
-                <div
-                  className="absolute top-4 right-4 flex items-center gap-1 text-white text-xs font-bold px-3 py-2 rounded-full"
-                  style={{
-                    background: "linear-gradient(135deg, #E5A800, #FFD034)",
-                    boxShadow: "0 2px 12px rgba(229,168,0,0.5)",
-                  }}
-                >
-                  <Star className="w-3 h-3 fill-white text-white" />
-                  <span>5.0</span>
-                </div>
-
-                {/* Bottom info panel */}
-                <div
-                  className="absolute bottom-4 left-4 right-4 p-5 rounded"
-                  style={{
-                    background: "rgba(255,255,255,0.92)",
-                    border: "1px solid rgba(229,168,0,0.25)",
-                    backdropFilter: "blur(20px)",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <p
-                    className="font-serif text-base font-bold"
-                    style={{ color: "#0A1F38" }}
-                  >
-                    White House Mansion
-                  </p>
-                  <p
-                    className="text-xs font-medium mt-0.5"
-                    style={{ color: "#0056B3" }}
-                  >
-                    Fine Dining · Hotel · Event Venue
-                  </p>
-                  <div className="mt-3 flex items-center gap-1.5">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3 h-3 fill-gold text-gold" />
-                    ))}
-                    <span className="text-xs ml-1" style={{ color: "#64748b" }}>
-                      5.0 · Google Reviews
-                    </span>
-                  </div>
-                </div>
+                  <span>{currentConfig.secondaryLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <span className="text-white/25 hidden sm:inline">|</span>
+                <span className="text-xs text-white/70 tracking-wide">
+                  Open Daily · 6:00 AM – 11:00 PM
+                </span>
               </div>
             </div>
 
-            {/* Floating stat pill */}
-            <div
-              className="absolute -left-6 top-1/3 px-5 py-3 rounded text-center"
-              style={{
-                background: "rgba(255,255,255,0.95)",
-                border: "1.5px solid rgba(229,168,0,0.35)",
-                boxShadow: "0 8px 32px rgba(0,86,179,0.15)",
-                backdropFilter: "blur(16px)",
-              }}
-            >
-              <p
-                className="font-serif text-2xl font-bold"
-                style={{
-                  backgroundImage: "linear-gradient(135deg, #E5A800, #FFD034)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                15+
-              </p>
-              <p
-                className="text-[10px] uppercase tracking-widest mt-0.5"
-                style={{ color: "#0056B3" }}
-              >
-                Yrs Excellence
-              </p>
+            {/* Right: Minimalist Australian Scene Reel Selector */}
+            <div className="lg:col-span-4 lg:pb-1">
+              <div className="bg-[#0B151D]/65 backdrop-blur-md border border-white/15 rounded-xl p-5 space-y-4">
+                <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.22em] text-[#E5C88D]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Sparkles className="w-3 h-3" />
+                    Estate Lookbook
+                  </span>
+                  <span className="tabular-nums text-white/65">
+                    {activeScene.index} / 04
+                  </span>
+                </div>
+
+                <p className="font-serif italic text-xl text-white/95 leading-snug min-h-[3.25rem]">
+                  &ldquo;{activeScene.caption}&rdquo;
+                </p>
+
+                <div className="grid grid-cols-4 gap-2 pt-1">
+                  {heroScenes.map((scene, idx) => {
+                    const active = idx === activeIndex;
+                    return (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className="text-left group focus:outline-none"
+                      >
+                        <div className="h-0.5 w-full bg-white/20 overflow-hidden rounded-full mb-2">
+                          <div
+                            className={cn(
+                              "h-full bg-[#D4B26E] transition-all duration-500",
+                              active ? "w-full" : "w-0 group-hover:w-1/2"
+                            )}
+                          />
+                        </div>
+                        <span
+                          className={cn(
+                            "block text-[10px] uppercase tracking-[0.14em] truncate transition-colors",
+                            active
+                              ? "text-white font-semibold"
+                              : "text-white/50 group-hover:text-white/80"
+                          )}
+                        >
+                          {scene.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* ── Stats Strip ── */}
-        <div
-          className="mt-6 grid grid-cols-2 md:grid-cols-4 max-w-4xl mx-auto rounded overflow-hidden"
-          style={{
-            background: "rgba(255,255,255,0.88)",
-            border: "1.5px solid rgba(229,168,0,0.3)",
-            backdropFilter: "blur(20px)",
-            boxShadow:
-              "0 20px 60px rgba(0,86,179,0.12), 0 0 0 1px rgba(255,255,255,0.5)",
-          }}
-        >
-          {[
-            { value: "15+", label: "Years of Excellence" },
-            { value: "500+", label: "Banquet Capacity" },
-            { value: "200+", label: "Gourmet Dishes" },
-            { value: "5.0★", label: "Customer Rating" },
-          ].map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center justify-center py-6 px-4 hover:bg-blue-50 transition-colors duration-300"
-              style={{
-                borderRight: i < 3 ? "1px solid rgba(0,86,179,0.1)" : undefined,
-              }}
-            >
-              <p
-                className="font-serif text-3xl md:text-4xl font-bold"
-                style={{
-                  backgroundImage: "linear-gradient(135deg, #0056B3, #0066D6)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                {stat.value}
-              </p>
-              <p
-                className="text-xs uppercase tracking-wider mt-1"
-                style={{ color: "#64748b" }}
-              >
-                {stat.label}
+      {/* Floating Australian "Dine · Celebrate · Stay" Concierge Booking Dock */}
+      <div className="relative z-20 bg-[#FAF8F5] text-[#0D171E] px-6 pb-8 lg:pb-0">
+        <div className="max-w-7xl mx-auto lg:-mt-16">
+          <form
+            onSubmit={handleBookingSubmit}
+            className="bg-[#FFFFFF] rounded-2xl shadow-[0_20px_60px_rgba(13,23,30,0.14)] border border-[#0D171E]/10 overflow-hidden"
+          >
+            {/* Top Experience Tabs ("The Grounds / State Buildings" Dual-Intent Switcher) */}
+            <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-3.5 bg-[#F4EFE6] border-b border-[#0D171E]/8">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {(Object.keys(experienceConfig) as ExperienceKey[]).map((key) => {
+                  const item = experienceConfig[key];
+                  const Icon = item.icon;
+                  const isSelected = experience === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handleExperienceChange(key)}
+                      className={cn(
+                        "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-[0.06em] transition-all duration-200",
+                        isSelected
+                          ? "bg-[#0D171E] text-[#FAF8F5] shadow-sm"
+                          : "text-[#4A5560] hover:text-[#0D171E] hover:bg-white/70"
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "w-3.5 h-3.5",
+                          isSelected ? "text-[#D4B26E]" : "text-[#8C6A28]"
+                        )}
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="hidden md:block text-[11px] uppercase tracking-[0.2em] text-[#8C6A28] font-semibold">
+                Direct Concierge Desk · Instant Priority Response
               </p>
             </div>
-          ))}
+
+            {/* Bottom Interactive Fields Row */}
+            <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#0D171E]/8 items-center">
+              {/* Field 1: Preferred Date */}
+              <div className="md:col-span-4 px-6 py-4">
+                <label
+                  htmlFor="hero-booking-date"
+                  className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-[#8C6A28] font-semibold mb-1"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Preferred Date</span>
+                </label>
+                <input
+                  id="hero-booking-date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full bg-transparent text-sm font-medium text-[#0D171E] focus:outline-none cursor-pointer"
+                />
+              </div>
+
+              {/* Field 2: Guests / Scale */}
+              <div className="md:col-span-5 px-6 py-4">
+                <label
+                  htmlFor="hero-booking-guests"
+                  className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-[#8C6A28] font-semibold mb-1"
+                >
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Party Size &amp; Setting</span>
+                </label>
+                <select
+                  id="hero-booking-guests"
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full bg-transparent text-sm font-medium text-[#0D171E] focus:outline-none cursor-pointer"
+                >
+                  {currentConfig.guestOptions.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Field 3: Action Submit */}
+              <div className="md:col-span-3 p-4 sm:px-5">
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#0D171E] hover:bg-[#192D3C] text-[#FAF8F5] font-semibold text-xs uppercase tracking-[0.18em] px-6 py-4 rounded-xl transition-all duration-300 group"
+                >
+                  <span>{currentConfig.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 text-[#D4B26E] transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>

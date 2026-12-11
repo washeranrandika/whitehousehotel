@@ -3,50 +3,48 @@ import { Phone, Mail, MapPin, CalendarCheck } from "lucide-react";
 
 export function ContactCTA() {
   return (
-    <section className="py-24 bg-[#0F2942] relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A192F] via-[#1E3A8A]/50 to-[#0F2942]" />
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-50" />
-
+    <section className="py-24 bg-[#0E1B2A] relative overflow-hidden border-t border-[#C9A45C]/20">
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-lg-lg mb-6 text-gold text-xs font-semibold uppercase tracking-widest">
-          <CalendarCheck className="w-4 h-4 text-gold" />
+        <div className="inline-flex items-center gap-2 border border-[#FAF7F2]/15 px-4 py-1.5 rounded-sm mb-6 text-[#D2AF6C] text-[11px] font-semibold uppercase tracking-[0.24em]">
+          <CalendarCheck className="w-3.5 h-3.5 text-[#D2AF6C]" />
           <span>Reservations &amp; Event Bookings</span>
         </div>
 
-        <h2 className="font-serif text-4xl md:text-6xl text-white font-bold mb-4 drop-shadow-sm">
-          Ready for an Unforgettable Experience?
+        <h2 className="font-serif text-4xl md:text-6xl text-[#FAF7F2] font-normal mb-4">
+          Ready for an{" "}
+          <span className="italic text-[#E4C78D]">
+            Unforgettable Experience?
+          </span>
         </h2>
-        <p className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-          Whether planning your dream wedding, reserving a table for dinner, or arranging a stay, our hospitality team is at your service.
+        <p className="text-[#FAF7F2]/70 text-base sm:text-lg mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+          Whether planning your dream wedding, reserving a table for dinner, or
+          arranging a stay, our hospitality team is at your service.
         </p>
 
-        {/* Contact Info Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
           <a
             href="tel:0716009100"
-            className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md hover:bg-gold/20 border border-white/20 hover:border-gold text-white rounded-lg-lg px-6 py-3.5 transition-all shadow-md"
+            className="flex items-center gap-2.5 border border-[#FAF7F2]/20 hover:border-[#D2AF6C] text-[#FAF7F2] rounded-sm px-6 py-3.5 transition-colors"
           >
-            <Phone className="w-4 h-4 text-gold" />
+            <Phone className="w-4 h-4 text-[#D2AF6C]" />
             <span className="text-sm font-medium">071 600 9100</span>
           </a>
           <a
             href="mailto:sheranrandika@gmail.com"
-            className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md hover:bg-gold/20 border border-white/20 hover:border-gold text-white rounded-lg-lg px-6 py-3.5 transition-all shadow-md"
+            className="flex items-center gap-2.5 border border-[#FAF7F2]/20 hover:border-[#D2AF6C] text-[#FAF7F2] rounded-sm px-6 py-3.5 transition-colors"
           >
-            <Mail className="w-4 h-4 text-gold" />
+            <Mail className="w-4 h-4 text-[#D2AF6C]" />
             <span className="text-sm font-medium">sheranrandika@gmail.com</span>
           </a>
-          <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-lg-lg px-6 py-3.5 shadow-md">
-            <MapPin className="w-4 h-4 text-gold" />
+          <div className="flex items-center gap-2.5 border border-[#FAF7F2]/20 text-[#FAF7F2] rounded-sm px-6 py-3.5">
+            <MapPin className="w-4 h-4 text-[#D2AF6C]" />
             <span className="text-sm font-medium">White House Hotel, Sri Lanka</span>
           </div>
         </div>
 
-        {/* CTA Button */}
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-10 py-5 rounded-lg-lg text-lg transition-all duration-300 shadow-gold hover:scale-105"
+          className="inline-flex items-center gap-2 bg-[#D2AF6C] hover:bg-[#DFC186] text-[#0E1B2A] font-semibold px-9 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
         >
           Book Your Reservation Now
         </Link>

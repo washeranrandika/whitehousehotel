@@ -23,21 +23,25 @@ export function SectionHeader({
     right: "text-right",
   }[align];
 
-  const goldLineClass =
-    align === "left" ? "gold-line-left" : "";
+  const goldLineClass = align === "left" ? "gold-line-left" : "";
 
   return (
     <div className={cn("mb-12", alignClass, className)}>
       {eyebrow && (
-        <p className="text-gold uppercase tracking-[0.2em] text-xs font-semibold mb-3">
+        <p
+          className={cn(
+            "uppercase tracking-[0.26em] text-[11px] font-semibold mb-3",
+            light ? "text-[#D4B26E]" : "text-[#8C6A28]"
+          )}
+        >
           {eyebrow}
         </p>
       )}
       <h2
         className={cn(
-          "font-serif text-4xl md:text-5xl font-bold mb-4 gold-line",
+          "font-serif text-4xl sm:text-5xl font-normal tracking-[-0.015em] leading-[1.04] mb-4 gold-line",
           goldLineClass,
-          light ? "text-white" : "text-charcoal"
+          light ? "text-[#FAF8F5]" : "text-[#0D171E]"
         )}
       >
         {title}
@@ -45,9 +49,9 @@ export function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "text-lg max-w-2xl leading-relaxed mt-6",
+            "text-base md:text-[17px] max-w-2xl leading-relaxed mt-5 font-light",
             align === "center" && "mx-auto",
-            light ? "text-gray-200" : "text-gray-600"
+            light ? "text-[#FAF8F5]/75" : "text-[#4A5560]"
           )}
         >
           {subtitle}

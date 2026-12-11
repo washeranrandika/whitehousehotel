@@ -1,155 +1,449 @@
 import type { Metadata } from "next";
-import { CheckCircle, Users, Music, Camera, Utensils, Wind, Car, Sparkles, Sun } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  Check,
+  Users,
+  Music,
+  Camera,
+  Utensils,
+  Wind,
+  Car,
+  Sparkles,
+  Sun,
+  ArrowRight,
+  Phone,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Wedding Hall",
+  title: "Weddings & Grand Ballroom",
   description:
-    "Host your dream wedding at White House Hotel & Restaurant. Elegant halls, professional coordination, and all-inclusive packages for up to 500 guests.",
+    "Host up to 500 guests at White House Hotel & Restaurant's chandelier & botanical ballroom. Explore transparent wedding packages, Halal banquets, and private tours.",
 };
 
 const facilities = [
-  { icon: Wind, label: "Air Conditioned Hall", desc: "Climate-controlled comfort for all your guests" },
-  { icon: Sparkles, label: "Bridal Suite", desc: "A private, beautifully appointed room for the bride" },
-  { icon: Sun, label: "Stage & Backdrop", desc: "Professionally designed stage with customizable décor" },
-  { icon: Music, label: "Sound System", desc: "State-of-the-art audio for music and ceremonies" },
-  { icon: Camera, label: "Lighting", desc: "Professional LED and ambient lighting setups" },
-  { icon: Car, label: "Ample Parking", desc: "Secure parking for over 200 vehicles" },
-  { icon: Utensils, label: "In-House Catering", desc: "Halal certified kitchen with 200+ menu options" },
-  { icon: Users, label: "Coordinator", desc: "A dedicated wedding coordinator for your day" },
-];
-
-const eventTypes = [
-  { title: "Weddings", desc: "Grand weddings with all-inclusive packages" },
-  { title: "Engagements", desc: "Intimate and elegant engagement ceremonies" },
-  { title: "Birthdays", desc: "Memorable birthday celebrations" },
-  { title: "Corporate Events", desc: "Professional corporate dinners and galas" },
-  { title: "Conferences", desc: "Business conferences and seminars" },
-  { title: "Family Gatherings", desc: "Warm and welcoming family occasions" },
+  {
+    icon: Wind,
+    label: "Climate-Controlled Ballroom",
+    desc: "Whisper-quiet air conditioning engineered for 500 seated guests.",
+  },
+  {
+    icon: Sparkles,
+    label: "Private Bridal Suite",
+    desc: "Sunlit dressing sanctuary reserved exclusively for the bridal party.",
+  },
+  {
+    icon: Sun,
+    label: "Bespoke Stage & Florals",
+    desc: "Custom Poruwa, Nikah, or modern floral backdrop scenography.",
+  },
+  {
+    icon: Music,
+    label: "Concert-Grade Acoustics",
+    desc: "Balanced sound reinforcement for live bands, speeches, and DJs.",
+  },
+  {
+    icon: Camera,
+    label: "Architectural Lighting",
+    desc: "Warm chandelier dimming paired with programmable ambient LED washes.",
+  },
+  {
+    icon: Car,
+    label: "200+ Private Parking Bays",
+    desc: "Gracious white-colonnade porte-cochère arrival and valet support.",
+  },
+  {
+    icon: Utensils,
+    label: "100% Halal Banquet Kitchen",
+    desc: "Over 200 natural Sri Lankan & international dishes with zero additives.",
+  },
+  {
+    icon: Users,
+    label: "Dedicated Wedding Director",
+    desc: "Single point of contact from menu tasting through final send-off.",
+  },
 ];
 
 const packages = [
-  { name: "Pearl Package", price: "Rs. 85,000", capacity: "100 pax", services: ["Buffet dinner", "Floral decoration", "Sound system", "Bridal room", "2 hours hall booking"] },
-  { name: "Diamond Package", price: "Rs. 165,000", capacity: "200 pax", services: ["Premium buffet", "Full decoration", "Sound & lighting", "Bridal room", "Photography support", "3 hours booking", "Parking"] },
-  { name: "Royal Package", price: "Rs. 295,000", capacity: "500 pax", services: ["Grand buffet", "Premium decoration", "Professional sound & lights", "Bridal suite", "Photography team", "Full-day booking", "Valet parking", "Wedding coordinator", "Cake"] },
+  {
+    name: "Pearl Tier",
+    badge: "Intimate Celebrations",
+    price: "Rs. 85,000",
+    capacity: "Up to 100 Guests",
+    featured: false,
+    summary:
+      "Ideal for graceful engagements, Nikah ceremonies, and intimate family receptions.",
+    services: [
+      "Signature 100% Halal Buffet Dinner",
+      "Bespoke Stage & Fresh Floral Styling",
+      "Professional Audio System",
+      "Private Air-Conditioned Bridal Room",
+      "2-Hour Exclusive Hall Booking",
+    ],
+  },
+  {
+    name: "Diamond Tier",
+    badge: "Most Popular",
+    price: "Rs. 165,000",
+    capacity: "Up to 200 Guests",
+    featured: true,
+    summary:
+      "Our signature mid-scale wedding celebration balancing lush floral design with an extended banquet feast.",
+    services: [
+      "Premium Multi-Course Halal Buffet",
+      "Full Ballroom Floral & Ambient Lighting",
+      "Concert Audio & Wireless Microphones",
+      "Private Bridal Suite & Photography Support",
+      "3-Hour Exclusive Ballroom Access",
+      "Complimentary 200-Vehicle Courtyard Parking",
+    ],
+  },
+  {
+    name: "Royal Ballroom",
+    badge: "Flagship Full-Day",
+    price: "Rs. 295,000",
+    capacity: "Up to 500 Guests",
+    featured: false,
+    summary:
+      "Grand full-day estate celebration with dedicated wedding coordination, valet arrival, and custom staging.",
+    services: [
+      "Grand Chef's Feast Buffet & Welcome Drinks",
+      "Bespoke Botanical & Chandelier Scenography",
+      "Full Concert Sound, LED & Pin-Spot Lighting",
+      "Luxury Bridal Suite + Overnight Suite Upgrade",
+      "Full-Day Ballroom Exclusivity & Valet Team",
+      "Dedicated Wedding Coordinator & Ceremonial Cake",
+    ],
+  },
+];
+
+const eventTypes = [
+  {
+    index: "01",
+    title: "Grand Weddings",
+    desc: "Traditional Poruwa, Nikah, and contemporary white-glove receptions up to 500 guests.",
+  },
+  {
+    index: "02",
+    title: "Engagements & Homecomings",
+    desc: "Warm chandelier-lit dinners and garden photo backdrops tailored for 80 to 250 guests.",
+  },
+  {
+    index: "03",
+    title: "Corporate Galas",
+    desc: "Award nights, annual dinners, and executive conferences with full AV production.",
+  },
+  {
+    index: "04",
+    title: "Milestone Anniversaries",
+    desc: "Private banquet halls and garden patio celebrations with bespoke family menus.",
+  },
 ];
 
 export default function WeddingPage() {
   return (
     <>
-      {/* Hero */}
-      <div className="relative min-h-[70vh] flex items-center justify-center text-center overflow-hidden">
-        <img
-          src="/images/buffet-hall.jpg"
-          alt="White House Hotel Wedding Hall"
-          className="absolute inset-0 w-full h-full object-cover filter brightness-75 scale-105"
+      {/* Full-Bleed Architectural Ballroom Hero */}
+      <section className="relative min-h-[78vh] flex items-end bg-[#0D171E] text-[#FAF8F5] overflow-hidden border-b border-[#C5A059]/20 pt-36 pb-20 lg:pt-44 lg:pb-28">
+        <Image
+          src="/images/IMG_0998.PNG"
+          alt="White House Grand Wedding Ballroom with botanical green walls and marble floors"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40" />
-        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20">
-          <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Celebrations</p>
-          <h1 className="font-serif text-5xl md:text-7xl text-white font-bold mb-6">
-            Your Perfect<br />
-            <span className="text-gold">Wedding Day</span>
-          </h1>
-          <p className="text-gray-300 text-lg mb-8">
-            An exquisite setting for the most important day of your life. Timeless elegance meets modern luxury.
-          </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold px-8 py-4 rounded-lg-lg transition-all shadow-gold">
-            Book a Consultation
-          </Link>
-        </div>
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#081016]/92 via-[#081016]/65 to-[#081016]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#081016] via-transparent to-[#081016]/40" />
 
-      {/* Facilities */}
-      <section className="py-24 bg-white">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+          <div className="max-w-3xl space-y-6">
+            <p className="text-[#D4B26E] uppercase tracking-[0.28em] text-[11px] font-semibold">
+              Weddings &amp; Private Receptions · Up to 500 Guests
+            </p>
+            <h1
+              className="font-serif font-normal text-[#FAF8F5] leading-[0.96] tracking-[-0.015em]"
+              style={{ fontSize: "clamp(3rem, 5.8vw, 5.4rem)" }}
+            >
+              Grandly Staged.{" "}
+              <span className="italic text-[#E5C88D] block mt-1">
+                Effortlessly Hosted.
+              </span>
+            </h1>
+            <p className="text-[#FAF8F5]/80 text-base sm:text-lg max-w-xl font-light leading-relaxed">
+              Arrive beneath sunlit white colonnades into a luminous marble and
+              botanical ballroom — backed by an additive-free 100% Halal banquet
+              kitchen and dedicated coordination.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/contact?type=Wedding#booking-form"
+                className="inline-flex items-center gap-3 bg-[#D4B26E] hover:bg-[#E2C383] text-[#0D171E] font-semibold text-xs uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-colors group"
+              >
+                <span>Book a Private Ballroom Tour</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href="tel:0716009100"
+                className="inline-flex items-center gap-2 border border-white/25 hover:border-[#D4B26E] text-[#FAF8F5] font-medium text-xs uppercase tracking-[0.18em] px-6 py-4 rounded-full transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#D4B26E]" />
+                <span>Speak to Events Desk</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Spatial Architecture Showcase: Arrival -> Ballroom -> Buffet Promenade */}
+      <section className="py-24 lg:py-28 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader eyebrow="What We Offer" title="Hall Facilities" subtitle="Everything you need for a flawless celebration under one elegant roof" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {facilities.map(({ icon: Icon, label, desc }) => (
-              <div key={label} className="bg-cream rounded p-6 text-center card-hover">
-                <div className="w-12 h-12 bg-gold/10 rounded flex items-center justify-center mx-auto mb-4">
-                  <Icon className="w-6 h-6 text-gold" />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#0D171E]/10">
+            <div className="max-w-2xl">
+              <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+                01 · Spatial Choreography
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#0D171E] leading-[1.04]">
+                Designed for{" "}
+                <span className="italic text-[#8C6A28]">Seamless Flow.</span>
+              </h2>
+            </div>
+            <p className="text-[#4A5560] text-sm sm:text-base max-w-md font-light leading-relaxed">
+              Every wedding unfolds across three connected architectural zones so
+              arrival, dining, and celebration feel unhurried.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+            {[
+              {
+                step: "Zone I · Arrival",
+                title: "White Colonnade Entrance",
+                desc: "Dedicated glass-enclosed Wedding Hall entrance, manicured courtyard photo lawn, and 200+ private parking bays.",
+                src: "/images/main-1.PNG",
+              },
+              {
+                step: "Zone II · Ceremony & Reception",
+                title: "Botanical Marble Ballroom",
+                desc: "High-ceilinged reception hall framed by lush vertical greenery, recessed architectural lighting, and clear sightlines for 500 guests.",
+                src: "/images/IMG_0998.PNG",
+              },
+              {
+                step: "Zone III · The Feast",
+                title: "Chandelier Buffet Promenade",
+                desc: "Separate silver-service chafing promenade keeping the main ballroom floor serene while guests enjoy over 200 culinary selections.",
+                src: "/images/buffet-hall.jpg",
+              },
+            ].map((zone) => (
+              <div
+                key={zone.step}
+                className="bg-white rounded-2xl overflow-hidden border border-[#0D171E]/8 shadow-[0_6px_28px_rgba(13,23,30,0.04)] flex flex-col"
+              >
+                <div className="relative aspect-[16/11] bg-[#EDE7DC] img-zoom overflow-hidden">
+                  <Image
+                    src={zone.src}
+                    alt={zone.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover"
+                  />
                 </div>
-                <h3 className="font-semibold text-charcoal mb-2">{label}</h3>
-                <p className="text-gray-500 text-sm">{desc}</p>
+                <div className="p-7 flex-1">
+                  <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#8C6A28] font-semibold mb-2">
+                    {zone.step}
+                  </p>
+                  <h3 className="font-serif text-3xl text-[#0D171E] font-normal mb-2.5">
+                    {zone.title}
+                  </h3>
+                  <p className="text-sm text-[#4A5560] font-light leading-relaxed">
+                    {zone.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Packages */}
-      <section className="py-24 bg-cream">
+      {/* Transparent Wedding Packages */}
+      <section className="py-24 lg:py-28 bg-[#F1ECE3] border-y border-[#0D171E]/8">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader eyebrow="Pricing" title="Wedding Packages" subtitle="Thoughtfully crafted packages to suit every vision and budget" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {packages.map((pkg, i) => (
-              <div
-                key={pkg.name}
-                className={`rounded p-8 shadow-luxury card-hover ${
-                  i === 1
-                    ? "bg-charcoal text-white scale-105"
-                    : "bg-white"
-                }`}
-              >
-                {i === 1 && (
-                  <span className="inline-block bg-gold text-white text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-lg-lg mb-4">
-                    Most Popular
-                  </span>
-                )}
-                <h3 className={`font-serif text-2xl font-bold mb-2 ${i === 1 ? "text-white" : "text-charcoal"}`}>
-                  {pkg.name}
-                </h3>
-                <p className={`text-3xl font-bold text-gold mb-1`}>{pkg.price}</p>
-                <p className={`text-sm mb-6 ${i === 1 ? "text-gray-400" : "text-gray-500"}`}>Up to {pkg.capacity}</p>
-                <ul className="space-y-3 mb-8">
-                  {pkg.services.map((s) => (
-                    <li key={s} className="flex items-center gap-2 text-sm">
-                      <CheckCircle className="w-4 h-4 text-gold shrink-0" />
-                      <span className={i === 1 ? "text-gray-300" : "text-gray-600"}>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className={`block text-center py-3 rounded-full font-semibold text-sm transition-all ${
-                    i === 1
-                      ? "bg-gold hover:bg-gold-dark text-white"
-                      : "border-2 border-gold text-gold hover:bg-gold hover:text-white"
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              02 · Celebration Tiers
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#0D171E] leading-[1.04] mb-4">
+              Transparent{" "}
+              <span className="italic text-[#8C6A28]">Wedding Packages.</span>
+            </h2>
+            <p className="text-[#4A5560] text-base font-light leading-relaxed">
+              Every tier can be tailored by our Head of Chef and floral coordinator to
+              honour your family&apos;s traditions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            {packages.map((pkg) => {
+              const enquiryUrl = `/contact?type=Wedding&guests=${encodeURIComponent(
+                `${pkg.capacity} · ${pkg.name}`
+              )}#booking-form`;
+
+              return (
+                <div
+                  key={pkg.name}
+                  className={`rounded-2xl p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
+                    pkg.featured
+                      ? "bg-[#0D171E] text-[#FAF8F5] border border-[#C5A059]/35 shadow-2xl lg:-translate-y-2"
+                      : "bg-white text-[#0D171E] border border-[#0D171E]/10 shadow-[0_6px_28px_rgba(13,23,30,0.04)]"
                   }`}
                 >
-                  Book This Package
-                </Link>
-              </div>
-            ))}
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <span
+                        className={`text-[10px] uppercase tracking-[0.22em] font-semibold px-3 py-1 rounded-full ${
+                          pkg.featured
+                            ? "bg-[#D4B26E] text-[#0D171E]"
+                            : "bg-[#F1ECE3] text-[#8C6A28]"
+                        }`}
+                      >
+                        {pkg.badge}
+                      </span>
+                      <span
+                        className={`text-xs font-medium ${
+                          pkg.featured ? "text-[#FAF8F5]/75" : "text-[#4A5560]"
+                        }`}
+                      >
+                        {pkg.capacity}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-3xl sm:text-4xl font-normal mb-2">
+                      {pkg.name}
+                    </h3>
+
+                    <div className="pb-5 mb-5 border-b border-current/10">
+                      <p
+                        className={`font-serif text-4xl ${
+                          pkg.featured ? "text-[#E5C88D]" : "text-[#8C6A28]"
+                        }`}
+                      >
+                        {pkg.price}
+                      </p>
+                      <p
+                        className={`text-xs mt-2 font-light leading-relaxed ${
+                          pkg.featured ? "text-[#FAF8F5]/70" : "text-[#4A5560]"
+                        }`}
+                      >
+                        {pkg.summary}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-3.5 mb-8">
+                      {pkg.services.map((s) => (
+                        <li key={s} className="flex items-start gap-2.5 text-sm">
+                          <Check
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
+                              pkg.featured ? "text-[#D4B26E]" : "text-[#8C6A28]"
+                            }`}
+                          />
+                          <span
+                            className={
+                              pkg.featured
+                                ? "text-[#FAF8F5]/85 font-light"
+                                : "text-[#4A5560] font-light"
+                            }
+                          >
+                            {s}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={enquiryUrl}
+                    className={`w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
+                      pkg.featured
+                        ? "bg-[#D4B26E] hover:bg-[#E2C383] text-[#0D171E]"
+                        : "bg-[#0D171E] hover:bg-[#192D3C] text-[#FAF8F5]"
+                    }`}
+                  >
+                    <span>Enquire {pkg.name}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Event Types */}
-      <section className="py-24 bg-white">
+      {/* Ballroom Amenities & Occasions */}
+      <section className="py-24 lg:py-28 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader eyebrow="Events" title="We Host It All" />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {eventTypes.map((evt) => (
-              <div key={evt.title} className="bg-cream rounded p-5 text-center card-hover border border-transparent hover:border-gold/30">
-                <h3 className="font-serif font-semibold text-charcoal mb-2">{evt.title}</h3>
-                <p className="text-gray-500 text-xs leading-relaxed">{evt.desc}</p>
+          <div className="max-w-2xl mb-14">
+            <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              03 · Specifications &amp; Production
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#0D171E] leading-[1.04]">
+              Every Detail,{" "}
+              <span className="italic text-[#8C6A28]">In-House.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            {facilities.map(({ icon: Icon, label, desc }) => (
+              <div
+                key={label}
+                className="bg-white rounded-2xl p-6 border border-[#0D171E]/8 shadow-[0_4px_20px_rgba(13,23,30,0.03)]"
+              >
+                <div className="w-10 h-10 bg-[#F1ECE3] rounded-xl flex items-center justify-center mb-4 text-[#8C6A28]">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-serif text-2xl text-[#0D171E] mb-1.5">{label}</h3>
+                <p className="text-[#4A5560] text-xs sm:text-sm font-light leading-relaxed">
+                  {desc}
+                </p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gold text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2 className="font-serif text-4xl text-white font-bold mb-4">Ready to Begin?</h2>
-          <p className="text-white/80 mb-8">Contact our wedding specialists to start planning your perfect day.</p>
-          <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-gold font-bold px-8 py-4 rounded-lg-lg hover:bg-cream transition-all">
-            Contact Our Wedding Team
-          </Link>
+          {/* Occasions Strip */}
+          <div className="bg-[#0D171E] text-[#FAF8F5] rounded-2xl p-8 sm:p-12 border border-[#C5A059]/25">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-white/10">
+              <div>
+                <p className="text-[#D4B26E] uppercase tracking-[0.24em] text-[11px] font-semibold mb-2">
+                  Private Events &amp; Galas
+                </p>
+                <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal">
+                  Beyond Wedding Receptions
+                </h3>
+              </div>
+              <Link
+                href="/contact?type=Corporate%20Event#booking-form"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#E5C88D] hover:text-white transition-colors"
+              >
+                <span>Enquire Custom Event</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {eventTypes.map((evt) => (
+                <div key={evt.title} className="space-y-2">
+                  <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#D4B26E] font-semibold">
+                    {evt.index}
+                  </span>
+                  <h4 className="font-serif text-2xl text-white font-normal">
+                    {evt.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-white/70 font-light leading-relaxed">
+                    {evt.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

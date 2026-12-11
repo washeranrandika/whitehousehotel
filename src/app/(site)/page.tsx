@@ -4,16 +4,14 @@ import { ExperienceFeatures } from "@/components/sections/ExperienceFeatures";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { FeaturedMenu } from "@/components/sections/FeaturedMenu";
 import { WeddingShowcase } from "@/components/sections/WeddingShowcase";
-import { ServicesOverview } from "@/components/sections/ServicesOverview";
-import { LatestBlogs } from "@/components/sections/LatestBlogs";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { GalleryPreview } from "@/components/sections/GalleryPreview";
-import { ContactCTA } from "@/components/sections/ContactCTA";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { LatestBlogs } from "@/components/sections/LatestBlogs";
 
 export const metadata: Metadata = {
-  title: "White House Hotel & Restaurant | Premium Dining & Wedding Venue",
+  title: "White House Hotel & Restaurant | Sunlit Dining, Boutique Stays & Weddings",
   description:
-    "Experience luxury dining, elegant wedding halls, and premium hotel accommodation at White House Hotel & Restaurant — Sri Lanka's premier celebration destination.",
+    "Experience 100% natural Halal dining, sunlit garden tables, a 500-guest grand wedding ballroom, and tranquil boutique suites at White House Hotel & Restaurant.",
 };
 
 export default function HomePage() {
@@ -24,11 +22,9 @@ export default function HomePage() {
       <AboutPreview />
       <FeaturedMenu />
       <WeddingShowcase />
-      <ServicesOverview />
-      <LatestBlogs />
-      <Testimonials />
       <GalleryPreview />
-      {/* <ContactCTA /> */}
+      <Testimonials />
+      <LatestBlogs />
     </>
   );
 }

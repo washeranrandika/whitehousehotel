@@ -4,18 +4,19 @@
 
 /* ─── Base Styles & Custom Variables ─── */
 :root {
-  --background: #FFFFFF;
-  --foreground: #0A1F38;
-  --color-blue: #0056B3;
-  --color-blue-dark: #003875;
-  --color-blue-light: #0066D6;
-  --color-gold: #E5A800;
-  --color-gold-light: #FFD034;
-  --color-gold-dark: #C88900;
-  --color-charcoal: #0A1F38;
-  --color-charcoal-light: #0056B3;
-  --color-cream: #F8FAFC;
-  --color-cream-dark: #F1F5F9;
+  --background: #FAF8F5;
+  --foreground: #0D171E;
+  --color-blue: #142430;
+  --color-blue-dark: #0D171E;
+  --color-blue-light: #203647;
+  --color-gold: #B89146;
+  --color-gold-light: #D4B26E;
+  --color-gold-dark: #8C6A28;
+  --color-charcoal: #0D171E;
+  --color-charcoal-light: #4A5560;
+  --color-cream: #FAF8F5;
+  --color-cream-dark: #F1ECE3;
+  --color-eucalyptus: #3D5245;
   --color-white: #FFFFFF;
 }
 
@@ -30,7 +31,7 @@ html {
 }
 
 body {
-  background: var(--color-white);
+  background: var(--color-cream);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
   -webkit-overflow-scrolling: touch;
@@ -39,21 +40,46 @@ body {
 
 /* ─── Typography Utilities ─── */
 .font-serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-synthesis-weight: none;
 }
 
 .font-sans {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-/* ─── Gold accent line (used in section headings) ─── */
+/* ─── Slow Ken Burns Hero Drift ─── */
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 14s ease-out forwards;
+}
+
+/* ─── Hide Horizontal Scrollbar for Lookbooks ─── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Editorial brass accent hairline ─── */
 .gold-line::after {
   content: "";
   display: block;
-  width: 60px;
-  height: 2px;
+  width: 44px;
+  height: 1px;
   background: var(--color-gold);
-  margin: 0.75rem auto 0;
+  margin: 0.9rem auto 0;
+  opacity: 0.8;
 }
 
 .gold-line-left::after {
@@ -62,12 +88,12 @@ body {
 
 /* ─── Luxury Card Hover ─── */
 .card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 48px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(14,27,42,0.08);
 }
 
 /* ─── Image Zoom Hover ─── */

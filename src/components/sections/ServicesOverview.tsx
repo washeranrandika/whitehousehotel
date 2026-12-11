@@ -2,103 +2,136 @@
 
 import Link from "next/link";
 import { Utensils, Hotel, Heart, ChefHat, PartyPopper, Coffee, ArrowRight } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 
 const services = [
   {
+    index: "01",
     icon: Utensils,
     title: "Restaurant Dining",
-    description: "Savor an exquisite dining experience with our curated menu featuring Sri Lankan and international cuisine.",
+    description:
+      "Elevated dining featuring Sri Lankan Rice & Curry, seafood specialties, and wholesome international plates.",
     href: "/services#dining",
-    color: "from-amber-50 to-orange-50",
-    iconBg: "bg-amber-100",
-    iconColor: "text-amber-700",
   },
   {
+    index: "02",
     icon: Hotel,
     title: "Hotel Accommodation",
-    description: "Rest in our elegantly appointed rooms and suites, designed for the discerning traveler.",
+    description:
+      "Calm, sunlit suites and deluxe rooms tailored for resting travellers, families, and wedding parties.",
     href: "/services#hotel",
-    color: "from-blue-50 to-indigo-50",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-700",
   },
   {
+    index: "03",
     icon: Heart,
     title: "Wedding Hall",
-    description: "Host your dream wedding in our stunning hall, accommodating up to 500 guests in elegance.",
+    description:
+      "Chandelier-lit ballroom welcoming up to 500 guests with custom décor, bridal suite, and full coordination.",
     href: "/wedding",
-    color: "from-rose-50 to-pink-50",
-    iconBg: "bg-rose-100",
-    iconColor: "text-rose-700",
   },
   {
+    index: "04",
     icon: ChefHat,
     title: "Catering Services",
-    description: "Professional catering for all occasions — from intimate gatherings to grand corporate events.",
+    description:
+      "Full-service outdoor and banquet catering prepared by our Head of Chef with zero artificial additives.",
     href: "/services#catering",
-    color: "from-emerald-50 to-teal-50",
-    iconBg: "bg-emerald-100",
-    iconColor: "text-emerald-700",
   },
   {
+    index: "05",
     icon: PartyPopper,
     title: "Events & Functions",
-    description: "Let our events team transform your vision into reality for any corporate or social occasion.",
+    description:
+      "Tailored event production for corporate galas, milestone anniversaries, and formal conferences.",
     href: "/services#events",
-    color: "from-purple-50 to-violet-50",
-    iconBg: "bg-purple-100",
-    iconColor: "text-purple-700",
   },
   {
+    index: "06",
     icon: Coffee,
     title: "Private Dining",
-    description: "Exclusive private dining experiences for intimate celebrations and corporate entertainment.",
+    description:
+      "Intimate private rooms and garden patio tables curated for quiet celebrations and business hosting.",
     href: "/services#private",
-    color: "from-stone-50 to-zinc-50",
-    iconBg: "bg-stone-100",
-    iconColor: "text-stone-700",
   },
 ];
 
 export function ServicesOverview() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 lg:py-28 bg-[#FAF7F2]">
       <div className="max-w-7xl mx-auto px-6">
-        <FadeUp>
-          <SectionHeader
-            eyebrow="What We Offer"
-            title="Our Services"
-            subtitle="A complete hospitality experience under one prestigious roof"
-          />
-        </FadeUp>
-
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12" stagger={0.09} delayChildren={0.1}>
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <StaggerItem key={service.title}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Editorial Anchor */}
+          <FadeUp className="lg:col-span-4 lg:sticky lg:top-28">
+            <div className="space-y-5">
+              <p className="text-[#B88B3B] uppercase tracking-[0.26em] text-[11px] font-semibold">
+                05 · Hospitality Directory
+              </p>
+              <h2 className="font-serif text-4xl md:text-[52px] font-normal text-[#0E1B2A] leading-[1.04] tracking-[-0.015em]">
+                Every Occasion,{" "}
+                <span className="italic text-[#8F6A27]">
+                  Considered
+                </span>
+              </h2>
+              <div className="w-12 h-px bg-[#B88B3B]" />
+              <p className="text-[#475569] text-base leading-relaxed font-light">
+                A complete hospitality estate under one roof — thoughtfully designed to
+                shift seamlessly from intimate dining to grand celebrations.
+              </p>
+              <div className="pt-2">
                 <Link
-                  href={service.href}
-                  className={`group p-7 rounded bg-gradient-to-br ${service.color} border border-gray-100 hover:border-gold/30 hover:shadow-luxury-lg transition-all duration-300 card-hover block h-full`}
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0E1B2A] hover:text-[#8F6A27] transition-colors group"
                 >
-                  <div className={`w-12 h-12 ${service.iconBg} rounded flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
-                    <Icon className={`w-6 h-6 ${service.iconColor}`} />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-charcoal mb-3 group-hover:text-gold transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-4">{service.description}</p>
-                  <span className="inline-flex items-center gap-1.5 text-gold text-sm font-medium group-hover:gap-2.5 transition-all">
-                    Learn More
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <span>Explore All Services</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#B88B3B] transition-transform group-hover:translate-x-1" />
                 </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+              </div>
+            </div>
+          </FadeUp>
+
+          {/* Right: Architectural 2x3 Hairline Grid */}
+          <StaggerContainer
+            className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#0E1B2A]/12"
+            stagger={0.07}
+            delayChildren={0.08}
+          >
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <StaggerItem key={service.title} y={20}>
+                  <Link
+                    href={service.href}
+                    className="group p-8 bg-[#F2EDE4]/55 hover:bg-[#FFFFFF] border-r border-b border-[#0E1B2A]/12 transition-all duration-300 flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-6">
+                        <span className="text-[11px] font-semibold tracking-[0.22em] text-[#B88B3B]">
+                          {service.index}
+                        </span>
+                        <div className="w-9 h-9 rounded-sm border border-[#0E1B2A]/12 group-hover:border-[#B88B3B]/60 flex items-center justify-center text-[#0E1B2A] group-hover:text-[#8F6A27] transition-colors">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                      </div>
+
+                      <h3 className="font-serif text-[26px] font-normal text-[#0E1B2A] group-hover:text-[#8F6A27] transition-colors mb-2.5">
+                        {service.title}
+                      </h3>
+
+                      <p className="text-[#475569] text-sm leading-relaxed font-light mb-6">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E1B2A]/75 group-hover:text-[#8F6A27] transition-colors">
+                      <span>Learn More</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#B88B3B] transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
       </div>
     </section>
   );

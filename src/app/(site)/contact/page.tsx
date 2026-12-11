@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const schema = z.object({
@@ -19,13 +20,60 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-export default function ContactPage() {
+function ContactFormSection() {
+  const searchParams = useSearchParams();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
+  const prefilledType = searchParams.get("type") || "";
+  const prefilledDate = searchParams.get("date") || "";
+  const prefilledGuests = searchParams.get("guests") || "";
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+    reset,
+  } = useForm<FormData>({
     resolver: zodResolver(schema),
+    defaultValues: {
+      eventType: prefilledType,
+      eventDate: prefilledDate,
+      subject: prefilledType
+        ? `${prefilledType}${prefilledGuests ? ` — ${prefilledGuests}` : ""}`
+        : "",
+      message:
+        prefilledType || prefilledGuests
+          ? `Hello White House Concierge, I would like to enquire about ${
+              prefilledType || "a reservation"
+            }${prefilledGuests ? ` for ${prefilledGuests}` : ""}${
+              prefilledDate ? ` on ${prefilledDate}` : ""
+            }.`
+          : "",
+    },
   });
+
+  useEffect(() => {
+    if (prefilledType) setValue("eventType", prefilledType);
+    if (prefilledDate) setValue("eventDate", prefilledDate);
+    if (prefilledType || prefilledGuests) {
+      setValue(
+        "subject",
+        `${prefilledType || "Reservation"}${
+          prefilledGuests ? ` — ${prefilledGuests}` : ""
+        }`
+      );
+      setValue(
+        "message",
+        `Hello White House Concierge, I would like to enquire about ${
+          prefilledType || "a reservation"
+        }${prefilledGuests ? ` for ${prefilledGuests}` : ""}${
+          prefilledDate ? ` on ${prefilledDate}` : ""
+        }.`
+      );
+    }
+  }, [prefilledType, prefilledDate, prefilledGuests, setValue]);
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
@@ -47,37 +95,210 @@ export default function ContactPage() {
   };
 
   return (
+    <div id="booking-form" className="bg-[#F1ECE3] border border-[#0D171E]/10 rounded-2xl p-8 md:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="font-serif text-3xl font-normal text-[#0D171E]">
+          Reservation &amp; Private Enquiry
+        </h2>
+        {prefilledType && (
+          <span className="inline-flex items-center gap-1.5 bg-[#0D171E] text-[#FAF8F5] text-[11px] uppercase tracking-[0.16em] font-semibold px-3.5 py-1.5 rounded-full">
+            <Sparkles className="w-3 h-3 text-[#D4B26E]" />
+            <span>{prefilledType}</span>
+          </span>
+        )}
+      </div>
+
+      {submitted ? (
+        <div className="text-center py-12">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Send className="w-7 h-7 text-green-600" />
+          </div>
+          <h3 className="font-serif text-3xl text-[#0D171E] mb-2">Enquiry Received</h3>
+          <p className="text-[#4A5560]">
+            Thank you for contacting White House. Our concierge desk will respond
+            shortly.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="mt-6 text-[#8C6A28] font-semibold text-xs uppercase tracking-[0.18em] hover:underline"
+          >
+            Send Another Enquiry
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+                Name *
+              </label>
+              <input
+                {...register("name")}
+                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                placeholder="Your full name"
+              />
+              {errors.name && (
+                <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>
+              )}
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+                Email *
+              </label>
+              <input
+                {...register("email")}
+                type="email"
+                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                placeholder="your@email.com"
+              />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div>
+              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+                Phone
+              </label>
+              <input
+                {...register("phone")}
+                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                placeholder="071 600 9100"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+                Experience / Event
+              </label>
+              <select
+                {...register("eventType")}
+                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition text-[#0D171E]"
+              >
+                <option value="">Select experience</option>
+                <option value="Table Reservation">Table Reservation</option>
+                <option value="Wedding">Wedding &amp; Banquet</option>
+                <option value="Boutique Suite Stay">Boutique Suite Stay</option>
+                <option value="Engagement">Engagement</option>
+                <option value="Birthday Party">Birthday Party</option>
+                <option value="Corporate Event">Corporate Event</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+                Preferred Date
+              </label>
+              <input
+                {...register("eventDate")}
+                type="date"
+                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition text-[#0D171E]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              Subject
+            </label>
+            <input
+              {...register("subject")}
+              className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+              placeholder="Party size, wedding package, or suite enquiry"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              Message *
+            </label>
+            <textarea
+              {...register("message")}
+              rows={5}
+              className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition resize-none"
+              placeholder="Tell us about your preferred timing, seating, or celebration details..."
+            />
+            {errors.message && (
+              <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>
+            )}
+          </div>
+
+          <Button type="submit" variant="gold" size="lg" loading={loading} className="w-full">
+            <Send className="w-4 h-4" />
+            Confirm Enquiry
+          </Button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export default function ContactPage() {
+  return (
     <>
-      {/* Hero */}
-      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-28 text-center">
-        <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Get In Touch</p>
-        <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-4">Contact Us</h1>
-        <p className="text-gray-300 text-lg max-w-xl mx-auto">
-          We&apos;d love to hear from you. Reach out for reservations, inquiries, or just to say hello.
+      {/* Editorial Hero */}
+      <div className="bg-[#0D171E] pt-36 pb-20 lg:pt-44 lg:pb-24 text-center border-b border-[#C5A059]/20">
+        <p className="text-[#D4B26E] uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
+          Concierge &amp; Reservations
+        </p>
+        <h1 className="font-serif text-5xl md:text-6xl text-[#FAF8F5] font-normal mb-4">
+          Plan Your <span className="italic text-[#E5C88D]">Visit or Celebration</span>
+        </h1>
+        <p className="text-[#FAF8F5]/70 text-base sm:text-lg max-w-xl mx-auto font-light">
+          Speak directly with our hospitality desk for garden tables, 500-guest
+          ballroom tours, or boutique suite stays.
         </p>
       </div>
 
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Contact Info */}
             <div className="space-y-8">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-charcoal mb-6">Reach Us</h2>
+                <h2 className="font-serif text-3xl font-normal text-[#0D171E] mb-6">
+                  Direct Desk
+                </h2>
                 <div className="space-y-5">
                   {[
-                    { icon: Phone, label: "Phone", value: "071 600 9100", href: "tel:0716009100" },
-                    { icon: Mail, label: "Email", value: "sheranrandika@gmail.com", href: "mailto:sheranrandika@gmail.com" },
-                    { icon: MessageCircle, label: "WhatsApp", value: "071 600 9100", href: "https://wa.me/94716009100" },
-                    { icon: MapPin, label: "Address", value: "White House Hotel, Sri Lanka", href: "https://maps.google.com" },
+                    {
+                      icon: Phone,
+                      label: "Phone",
+                      value: "071 600 9100",
+                      href: "tel:0716009100",
+                    },
+                    {
+                      icon: Mail,
+                      label: "Email",
+                      value: "sheranrandika@gmail.com",
+                      href: "mailto:sheranrandika@gmail.com",
+                    },
+                    {
+                      icon: MessageCircle,
+                      label: "WhatsApp",
+                      value: "071 600 9100",
+                      href: "https://wa.me/94716009100",
+                    },
+                    {
+                      icon: MapPin,
+                      label: "Estate Address",
+                      value: "White House Hotel & Restaurant, Sri Lanka",
+                      href: "https://maps.google.com",
+                    },
                   ].map(({ icon: Icon, label, value, href }) => (
                     <a key={label} href={href} className="flex items-start gap-4 group">
-                      <div className="w-10 h-10 bg-gold/10 rounded flex items-center justify-center shrink-0 group-hover:bg-gold transition-colors">
-                        <Icon className="w-5 h-5 text-gold group-hover:text-white transition-colors" />
+                      <div className="w-10 h-10 bg-[#F1ECE3] border border-[#0D171E]/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-[#0D171E] transition-colors">
+                        <Icon className="w-4 h-4 text-[#8C6A28] group-hover:text-[#D4B26E] transition-colors" />
                       </div>
                       <div>
-                        <p className="text-xs text-gray-400 uppercase tracking-wider">{label}</p>
-                        <p className="text-charcoal text-sm font-medium group-hover:text-gold transition-colors">{value}</p>
+                        <p className="text-[11px] text-[#4A5560] uppercase tracking-wider">
+                          {label}
+                        </p>
+                        <p className="text-[#0D171E] text-sm font-medium group-hover:text-[#8C6A28] transition-colors">
+                          {value}
+                        </p>
                       </div>
                     </a>
                   ))}
@@ -85,98 +306,34 @@ export default function ContactPage() {
               </div>
 
               {/* Business Hours */}
-              <div>
-                <h3 className="font-semibold text-charcoal mb-4 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-gold" /> Business Hours
+              <div className="bg-white rounded-2xl border border-[#0D171E]/8 p-6">
+                <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#8C6A28] mb-4 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#B89146]" /> Opening Hours
                 </h3>
-                <div className="space-y-2 text-sm">
+                <div className="space-y-2.5 text-sm">
                   {[
                     ["Mon – Fri", "6:00 AM – 11:00 PM"],
                     ["Saturday", "6:00 AM – 12:00 AM"],
                     ["Sunday", "7:00 AM – 11:00 PM"],
                   ].map(([day, hours]) => (
                     <div key={day} className="flex justify-between">
-                      <span className="text-gray-500">{day}</span>
-                      <span className="text-charcoal font-medium">{hours}</span>
+                      <span className="text-[#4A5560] font-light">{day}</span>
+                      <span className="text-[#0D171E] font-medium">{hours}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Form */}
+            {/* Form wrapped in Suspense per Next.js 16 useSearchParams guideline */}
             <div className="lg:col-span-2">
-              <div className="bg-cream rounded p-8 md:p-10">
-                <h2 className="font-serif text-2xl font-bold text-charcoal mb-6">Send a Message</h2>
-
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Send className="w-7 h-7 text-green-600" />
-                    </div>
-                    <h3 className="font-serif text-2xl text-charcoal mb-2">Message Sent!</h3>
-                    <p className="text-gray-600">Thank you for reaching out. We&apos;ll get back to you within 24 hours.</p>
-                    <button onClick={() => setSubmitted(false)} className="mt-6 text-gold font-medium hover:underline">
-                      Send Another Message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Name *</label>
-                        <input {...register("name")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Your full name" />
-                        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Email *</label>
-                        <input {...register("email")} type="email" className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="your@email.com" />
-                        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Phone</label>
-                        <input {...register("phone")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="071 600 9100" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Event Type</label>
-                        <select {...register("eventType")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition text-gray-600">
-                          <option value="">Select event type</option>
-                          <option>Table Reservation</option>
-                          <option>Wedding</option>
-                          <option>Engagement</option>
-                          <option>Birthday Party</option>
-                          <option>Corporate Event</option>
-                          <option>General Inquiry</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Subject</label>
-                      <input {...register("subject")} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition" placeholder="Brief subject" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Message *</label>
-                      <textarea {...register("message")} rows={5} className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition resize-none" placeholder="Tell us how we can help..." />
-                      {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
-                    </div>
-                    <Button type="submit" variant="gold" size="lg" loading={loading} className="w-full">
-                      <Send className="w-4 h-4" />
-                      Send Message
-                    </Button>
-                  </form>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Map Placeholder */}
-          <div className="mt-16 rounded overflow-hidden bg-gray-100 aspect-[21/6] flex items-center justify-center border border-gray-200">
-            <div className="text-center">
-              <MapPin className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-              <p className="text-gray-500">Google Map Embed</p>
-              <p className="text-xs text-gray-400 mt-1">Add your Google Maps embed code here</p>
+              <Suspense
+                fallback={
+                  <div className="bg-[#F1ECE3] rounded-2xl p-10 min-h-[420px] animate-pulse" />
+                }
+              >
+                <ContactFormSection />
+              </Suspense>
             </div>
           </div>
         </div>

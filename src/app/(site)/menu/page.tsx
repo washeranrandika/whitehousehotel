@@ -1,9 +1,119 @@
+import type { Metadata } from "next";
+import { Prisma, MenuCategory } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { MenuClient } from "./MenuClient";
+import { MenuClient, type MenuDish } from "./MenuClient";
+
+export const metadata: Metadata = {
+  title: "Dine & Menu",
+  description:
+    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts at White House Hotel & Restaurant.",
+};
+
+type MenuItemWithRelations = Prisma.MenuItemGetPayload<{
+  include: {
+    category: true;
+    images: true;
+    dietaryTags: true;
+  };
+}>;
+
+const fallbackMenuDishes: MenuDish[] = [
+  {
+    id: "wh-1",
+    name: "Cast-Iron Garlic Butter Prawns",
+    category: "Coastal Seafood",
+    description:
+      "Plump coastal lagoon prawns pan-seared in cast iron with roasted garlic, cultured butter, flat-leaf parsley, and charred lemon.",
+    basePrice: 1800,
+    prepTime: 18,
+    spiceLevel: "MILD",
+    isFeatured: true,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/garlic_butter_prawns_1785926162414.png",
+  },
+  {
+    id: "wh-2",
+    name: "Saffron Chicken Dum Biryani",
+    category: "Rice & Biryani",
+    description:
+      "Slow-braised spiced chicken layered with aged saffron basmati, crisp caramelised shallots, fresh mint chutney, and cooling raita.",
+    basePrice: 1600,
+    prepTime: 25,
+    spiceLevel: "MEDIUM",
+    isFeatured: true,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/chicken_biryani_1785926200420.png",
+  },
+  {
+    id: "wh-3",
+    name: "Sri Lankan Lagoon Seafood Fried Rice",
+    category: "Rice & Biryani",
+    description:
+      "Fragrant wok-tossed basmati rice with fresh prawns, tender calamari, crisp curry leaves, and whole roasted island spices.",
+    basePrice: 1500,
+    prepTime: 20,
+    spiceLevel: "MEDIUM",
+    isFeatured: true,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/seafood_fried_rice_1785926143125.png",
+  },
+  {
+    id: "wh-4",
+    name: "Earthenware Roasted Beef Curry",
+    category: "Clay-Pot Curries",
+    description:
+      "Slow-simmered dark roasted Ceylon spice beef curry cooked in clay pots with aromatic pandan, ginger, and toasted curry leaves.",
+    basePrice: 1400,
+    prepTime: 30,
+    spiceLevel: "HOT",
+    isFeatured: true,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/beef_curry_1785926171528.png",
+  },
+  {
+    id: "wh-5",
+    name: "Wok-Glazed Devilled Chicken",
+    category: "Island Signatures",
+    description:
+      "Crisp chicken tossed over high flame with sweet bell peppers, caramelised red onions, green chillies, and pure natural spice glaze.",
+    basePrice: 1200,
+    prepTime: 20,
+    spiceLevel: "HOT",
+    isFeatured: false,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/devilled_chicken_1785926153812.png",
+  },
+  {
+    id: "wh-6",
+    name: "Lacy Egg Hoppers & Lunu Miris",
+    category: "Morning & High Tea",
+    description:
+      "Crisp fermented rice-flour bowl hoppers cooked to order and served warm alongside stone-ground red chilli & lime sambol.",
+    basePrice: 400,
+    prepTime: 12,
+    spiceLevel: "MEDIUM",
+    isFeatured: false,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/hoppers_1785926180683.png",
+  },
+  {
+    id: "wh-7",
+    name: "Spiced Kitul Jaggery Watalappam",
+    category: "Artisanal Desserts",
+    description:
+      "Silky baked coconut milk custard sweetened with pure kithul jaggery, green cardamom, nutmeg, and roasted Sri Lankan cashews.",
+    basePrice: 650,
+    prepTime: 10,
+    spiceLevel: "NONE",
+    isFeatured: true,
+    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    image: "/images/food/watalappam_1785926189768.png",
+  },
+];
 
 export default async function MenuPage() {
-  let dbItems: any[] = [];
-  let dbCategories: any[] = [];
+  let dbItems: MenuItemWithRelations[] = [];
+  let dbCategories: MenuCategory[] = [];
   try {
     [dbItems, dbCategories] = await Promise.all([
       prisma.menuItem.findMany({
@@ -18,27 +128,39 @@ export default async function MenuPage() {
       prisma.menuCategory.findMany({
         where: { isActive: true },
         orderBy: { sortOrder: "asc" },
-      })
+      }),
     ]);
   } catch (error) {
     console.error("Failed to fetch menu items:", error);
   }
 
-  const menuItems = dbItems.map(item => ({
+  const mappedItems: MenuDish[] = dbItems.map((item) => ({
     id: item.id,
     name: item.name,
-    category: item.category?.name || "Uncategorized",
+    category: item.category?.name || "Chef's Selection",
     description: item.description || "",
-    basePrice: item.basePrice?.toNumber ? item.basePrice.toNumber() : Number(item.basePrice),
+    basePrice: item.basePrice?.toNumber
+      ? item.basePrice.toNumber()
+      : Number(item.basePrice),
     prepTime: item.prepTime,
     spiceLevel: item.spiceLevel,
     isFeatured: item.isFeatured,
-    dietaryTags: item.dietaryTags,
-    image: item.images?.[0]?.secureUrl || "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+    dietaryTags: item.dietaryTags.map((t) => ({ name: t.name, color: t.color })),
+    image:
+      item.images?.[0]?.secureUrl ||
+      "/images/food/garlic_butter_prawns_1785926162414.png",
   }));
 
-  const categories = ["All", ...dbCategories.map(c => c.name)];
+  const useFallback = mappedItems.length === 0;
+  const menuItems = useFallback ? fallbackMenuDishes : mappedItems;
+
+  const uniqueCategories = useFallback
+    ? Array.from(new Set(fallbackMenuDishes.map((d) => d.category)))
+    : dbCategories.length > 0
+    ? dbCategories.map((c) => c.name)
+    : Array.from(new Set(mappedItems.map((d) => d.category)));
+
+  const categories = ["All", ...uniqueCategories];
 
   return <MenuClient categories={categories} menuItems={menuItems} />;
 }
-

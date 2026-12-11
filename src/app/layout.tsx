@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -72,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable}`}
+      className={`${cormorant.variable} ${plusJakarta.variable}`}
     >
       <head>
         {/* Structured data — LocalBusiness / Restaurant */}
@@ -99,7 +103,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-charcoal font-sans">
+      <body className={`${plusJakarta.className} min-h-screen flex flex-col bg-[#FAF8F5] text-[#0D171E] font-sans antialiased selection:bg-[#C5A059]/25 selection:text-[#0D171E]`}>
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>

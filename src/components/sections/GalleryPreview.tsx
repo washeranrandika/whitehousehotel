@@ -1,66 +1,113 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeUp, ScaleFadeIn } from "@/components/ui/AnimatedSection";
 
-const galleryImages = [
-  { id: "1", category: "Hotel Exterior", label: "White House Premises", src: "/images/exterior-building.jpg" },
-  { id: "2", category: "Event & Catering", label: "Buffet Banquet Hall", src: "/images/buffet-hall.jpg" },
-  { id: "3", category: "Dining Area", label: "Main Event Hall Entrance", src: "/images/interior-dining.jpg" },
-  { id: "4", category: "Outdoor Garden", label: "Garden Dining & Patio", src: "/images/outdoor-patio.jpg" },
-  { id: "5", category: "Entrance & Brand", label: "Official Hotel Signboard", src: "/images/logo-signboard.jpg" },
+const lookbookFrames = [
+  {
+    id: "facade",
+    category: "Architecture",
+    label: "Sunlit White Colonnades & Wedding Entrance",
+    src: "/images/main-1.PNG",
+    span: "md:col-span-7",
+    aspect: "aspect-[16/11]",
+  },
+  {
+    id: "patio",
+    category: "Al Fresco Lawn",
+    label: "Bougainvillea & Parasol Garden Dining",
+    src: "/images/outdoor-patio.jpg",
+    span: "md:col-span-5",
+    aspect: "aspect-[4/3] md:aspect-auto md:h-full",
+  },
+  {
+    id: "banquet",
+    category: "Banquet Craft",
+    label: "Chandelier Buffet & Silver Service",
+    src: "/images/buffet-hall.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    id: "culinary",
+    category: "Natural Kitchen",
+    label: "Saffron Dum Biryani in Brass Vessels",
+    src: "/images/food/chicken_biryani_1785926200420.png",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
+  },
+  {
+    id: "entrance",
+    category: "Celebration Hall",
+    label: "Warm Chandelier Reception Doors",
+    src: "/images/interior-dining.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
+  },
 ];
 
 export function GalleryPreview() {
   return (
-    <section className="py-24 bg-cream">
+    <section className="py-24 lg:py-28 bg-[#F1ECE3] border-b border-[#0D171E]/8">
       <div className="max-w-7xl mx-auto px-6">
         <FadeUp>
-          <SectionHeader
-            eyebrow="Our Gallery"
-            title="Moments of Excellence"
-            subtitle="A glimpse into the beauty, elegance, and memories created at White House"
-          />
-        </FadeUp>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0D171E]/10">
+            <div>
+              <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+                05 · Visual Lookbook
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#0D171E] tracking-[-0.015em] leading-[1.03]">
+                Light, Stone &amp;{" "}
+                <span className="italic text-[#8C6A28]">Atmosphere.</span>
+              </h2>
+            </div>
 
-        {/* Masonry-style grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-12">
-          {galleryImages.map((img, i) => (
-            <ScaleFadeIn key={img.id} delay={i * 0.08} className={i === 0 ? "row-span-2" : ""}>
-              <div
-                className={`img-zoom rounded overflow-hidden shadow-luxury group cursor-pointer bg-stone-200 relative ${
-                  i === 0 ? "min-h-[400px] h-full" : "aspect-[4/3]"
-                }`}
-              >
-                <img
-                  src={img.src}
-                  alt={img.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
-                  <span className="text-gold text-xs font-semibold uppercase tracking-wider block">
-                    {img.category}
-                  </span>
-                  <span className="text-white text-sm font-medium">{img.label}</span>
-                </div>
-              </div>
-            </ScaleFadeIn>
-          ))}
-        </div>
-
-        <FadeUp delay={0.3}>
-          <div className="text-center mt-10">
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-white font-medium px-8 py-4 rounded-lg transition-all duration-200 hover:gap-3"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0D171E] hover:text-[#8C6A28] transition-colors group shrink-0"
             >
-              View Full Gallery
-              <ArrowRight className="w-4 h-4" />
+              <span>Open Full Lookbook</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#B89146] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </FadeUp>
+
+        {/* Asymmetric Editorial Bento Lookbook */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mt-12">
+          {lookbookFrames.map((frame, i) => (
+            <ScaleFadeIn key={frame.id} delay={i * 0.05} className={frame.span}>
+              <Link
+                href="/gallery"
+                className={`block img-zoom rounded-2xl overflow-hidden border border-[#0D171E]/10 bg-[#E5DEC9] group relative min-h-[250px] ${frame.aspect}`}
+              >
+                <Image
+                  src={frame.src}
+                  alt={frame.label}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081016]/80 via-[#081016]/15 to-transparent flex flex-col justify-end p-5 sm:p-6">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <span className="text-[#E5C88D] text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
+                        {frame.category}
+                      </span>
+                      <span className="font-serif text-xl sm:text-2xl text-[#FAF8F5] font-normal leading-tight block">
+                        {frame.label}
+                      </span>
+                    </div>
+                    <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 group-hover:bg-[#D4B26E] group-hover:text-[#0D171E] transition-all">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </ScaleFadeIn>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -17,6 +17,7 @@ import {
   Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const navGroups = [
   {
@@ -52,9 +53,11 @@ export function AdminSidebar() {
     <aside className="w-64 shrink-0 bg-white border-r border-gray-100 min-h-screen flex flex-col">
       {/* Logo */}
       <div className="px-6 py-5 border-b border-gray-100">
-        <Link href="/admin" className="flex flex-col">
-          <span className="font-serif text-lg font-bold text-charcoal">White House</span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Admin Panel</span>
+        <Link href="/admin" className="flex flex-col items-start gap-2">
+          <BrandLogo size="sm" />
+          <span className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 font-semibold">
+            Admin Panel
+          </span>
         </Link>
       </div>
 

@@ -1,98 +1,128 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Award } from "lucide-react";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SlideInLeft, SlideInRight, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
-
-const features = [
-  "100% Natural Healthy Foods (Zero Artificial Taste)",
-  "Led by Head of Chef & Expert Team",
-  "Grand Banquet Hall for up to 500 Guests",
-  "Boutique Hotel Accommodation",
-  "Dedicated Wedding Event Planners",
-  "100% Authentic Halal Certified Kitchen",
-];
+import Image from "next/image";
+import { ArrowRight, Leaf } from "lucide-react";
+import { SlideInLeft, SlideInRight } from "@/components/ui/AnimatedSection";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="py-24 bg-[#F8FAFC]">
+    <section id="about" className="py-24 lg:py-32 bg-[#F1ECE3] border-y border-[#0D171E]/8 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+          {/* Left: "The Calile / Lake House" Asymmetric Magazine Spread (Zero broken AI facade!) */}
+          <SlideInLeft className="lg:col-span-6">
+            <div className="relative pb-12 sm:pb-16">
+              {/* Primary Sensory Study: Earthenware Hoppers & Morning Light */}
+              <div className="relative w-[86%] aspect-[4/5] overflow-hidden rounded-2xl border border-[#0D171E]/10 bg-[#E5DEC9] shadow-[0_20px_50px_rgba(13,23,30,0.10)] img-zoom">
+                <Image
+                  src="/images/food/hoppers_1785926180683.png"
+                  alt="Traditional Sri Lankan Egg Hoppers & Sambol prepared with 100% natural ingredients"
+                  fill
+                  sizes="(max-width: 1024px) 86vw, 44vw"
+                  className="object-cover"
+                />
+              </div>
 
-          {/* Dual Overlapping Image Side — slides in from left */}
-          <SlideInLeft>
-            <div className="relative">
-              {/* Main larger image */}
-              <div className="relative rounded overflow-hidden aspect-[4/5] shadow-luxury-lg img-zoom max-w-[85%] border-4 border-white">
-                <img
-                  src="/images/outdoor-patio.jpg"
-                  alt="White House Hotel Garden & Outdoor Patio"
-                  className="w-full h-full object-cover"
+              {/* Overlapping Dessert / Craft Inset */}
+              <div className="hidden sm:block absolute bottom-0 right-0 w-[50%] aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-[#F1ECE3] shadow-2xl bg-[#E5DEC9] img-zoom">
+                <Image
+                  src="/images/food/watalappam_1785926189768.png"
+                  alt="Artisanal Sri Lankan Watalappam spiced with pure jaggery and roasted cashews"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 24vw"
+                  className="object-cover"
                 />
               </div>
-              {/* Secondary overlapping image */}
-              <div className="absolute top-1/3 right-0 w-3/5 aspect-[4/3] rounded overflow-hidden shadow-2xl border-4 border-white img-zoom hidden sm:block">
-                <img
-                  src="/images/interior-dining.jpg"
-                  alt="White House Event Hall Entrance"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {/* Floating accent badge */}
-              <div className="absolute -bottom-6 left-6 bg-[#0F2942] text-white rounded p-5 shadow-2xl border border-gold/30 flex items-center gap-4">
-                <div className="w-12 h-12 rounded bg-gold/20 flex items-center justify-center text-gold">
-                  <Award className="w-7 h-7" />
+
+              {/* Botanical Provenance Badge */}
+              <div className="absolute top-5 right-2 sm:right-6 bg-[#29392F] text-[#FAF8F5] px-4 py-3 rounded-xl shadow-xl border border-white/10 max-w-[195px]">
+                <div className="flex items-center gap-2 text-[#D4B26E] text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
+                  <Leaf className="w-3.5 h-3.5" />
+                  <span>Kitchen Ethos</span>
                 </div>
-                <div>
-                  <p className="font-serif text-3xl font-bold text-gold">15+</p>
-                  <p className="text-[11px] uppercase tracking-wider text-gray-300">
-                    Years of Hospitality Excellence
-                  </p>
-                </div>
+                <p className="font-serif italic text-base leading-snug text-[#FAF8F5]">
+                  Zero artificial taste enhancers. Ever.
+                </p>
               </div>
             </div>
           </SlideInLeft>
 
-          {/* Content Side — slides in from right */}
-          <SlideInRight delay={0.15}>
-            <div className="lg:pl-4">
-              <SectionHeader
-                eyebrow="Our Legacy"
-                title="A Symbol of Elegance & Heritage"
-                align="left"
-              />
-              <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
+          {/* Right: Editorial Narrative & Founder Quote */}
+          <SlideInRight delay={0.1} className="lg:col-span-6">
+            <div className="space-y-7">
+              <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold">
+                02 · Heritage &amp; Culinary Philosophy
+              </p>
+
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#0D171E] leading-[1.03] tracking-[-0.015em]">
+                Honest Produce.{" "}
+                <span className="italic text-[#8C6A28]">Gracious Sri Lankan</span>{" "}
+                Warmth.
+              </h2>
+
+              <div className="space-y-4 text-[#4A5560] text-base leading-[1.75] font-light">
                 <p>
-                  Nestled in Sri Lanka, White House Hotel &amp; Restaurant — owned by Mr. Tikiri Kumara — is a landmark of refined elegance and culinary mastery. Under the leadership of our Head of Chef, we use 100% natural, healthy foods without any artificial taste items.
+                  Founded in 2009 and personally guided by{" "}
+                  <strong className="font-medium text-[#0D171E]">
+                    Mr. Tikiri Kumara
+                  </strong>
+                  , White House Hotel &amp; Restaurant was conceived as a calm sanctuary
+                  where families, travellers, and wedding guests dine without compromise.
                 </p>
                 <p>
-                  Whether you are joining us for an intimate gourmet dinner, relaxing in our boutique hotel suites, or celebrating your dream wedding in our grand hall, every moment is crafted to perfection.
+                  Under our Head of Chef, every curry, biryani, and coastal seafood dish
+                  is prepared from scratch using whole roasted spices, fresh catch, and
+                  100% Halal-certified ingredients — strictly free from MSG or artificial
+                  flavourings.
                 </p>
               </div>
 
-              {/* Staggered checkmark features */}
-              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10" stagger={0.07} delayChildren={0.05}>
-                {features.map((feature) => (
-                  <StaggerItem key={feature} y={20}>
-                    <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
-                      <span className="text-sm font-medium text-[#0F2942]">{feature}</span>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
+              {/* Editorial Pull-Quote Box */}
+              <blockquote className="bg-[#FAF8F5] border-l-2 border-[#B89146] rounded-r-xl p-5 sm:p-6 shadow-sm">
+                <p className="font-serif italic text-xl sm:text-2xl text-[#0D171E] leading-snug">
+                  &ldquo;When guests gather under our roof — whether for a quiet morning
+                  hopper or a 500-guest wedding feast — the food should feel as pure and
+                  generous as home.&rdquo;
+                </p>
+                <footer className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#8C6A28] font-semibold">
+                  — Mr. Tikiri Kumara · Founder &amp; Proprietor
+                </footer>
+              </blockquote>
 
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 bg-[#0F2942] hover:bg-[#1E3A8A] text-white font-semibold px-8 py-4 rounded-lg transition-all shadow-luxury hover:gap-3"
-              >
-                Read Our Full Story
-                <ArrowRight className="w-4 h-4 text-gold" />
-              </Link>
+              {/* Clean Architectural Provenance Figures */}
+              <div className="grid grid-cols-3 gap-6 pt-3 border-t border-[#0D171E]/12">
+                <div>
+                  <p className="font-serif text-3xl sm:text-4xl text-[#0D171E]">200+</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#4A5560] mt-1">
+                    Natural Dishes
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif text-3xl sm:text-4xl text-[#0D171E]">100%</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#4A5560] mt-1">
+                    Halal Certified
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif text-3xl sm:text-4xl text-[#0D171E]">Est. &apos;09</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#4A5560] mt-1">
+                    Family Heritage
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-3 bg-[#0D171E] hover:bg-[#192D3C] text-[#FAF8F5] text-xs font-semibold uppercase tracking-[0.18em] px-7 py-4 rounded-full transition-all duration-300 group"
+                >
+                  <span>Read Our Full Story</span>
+                  <ArrowRight className="w-4 h-4 text-[#D4B26E] transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
           </SlideInRight>
-
         </div>
       </div>
     </section>

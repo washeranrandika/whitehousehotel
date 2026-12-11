@@ -1,162 +1,113 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { Star, ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { FadeUp } from "@/components/ui/AnimatedSection";
+import Image from "next/image";
+import { Star, Quote } from "lucide-react";
+import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 
 const testimonials = [
   {
     id: "1",
     author: "Priya Jayawardena",
     role: "Wedding Bride",
-    content: "Our wedding at White House was absolutely magical. From the stunning banquet hall décor to the exquisite buffet, every detail exceeded our dreams!",
+    event: "500-Pax Wedding Reception",
+    content:
+      "Our wedding at White House was effortlessly magical. From the botanical ballroom staging to the natural Halal banquet, our guests still talk about the warmth and food.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-    event: "Grand Banquet Hall",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
   },
   {
     id: "2",
     author: "Chamara Perera",
-    role: "Regular Gourmet Diner",
-    content: "The dining experience here is unmatched in Sri Lanka. The grilled lobster and pepper crab are extraordinary, and the service is truly regal.",
+    role: "Regular Diner",
+    event: "Restaurant & Garden Lawn",
+    content:
+      "The cast-iron garlic prawns and clay-pot curries taste pure, balanced, and deeply memorable. Knowing everything is cooked without artificial enhancers makes it our weekly ritual.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-    event: "Fine Dining",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
   },
   {
     id: "3",
     author: "Amara Silva",
-    role: "Corporate Executive",
-    content: "White House handled our annual corporate gala flawlessly. Professional staff, outstanding food quality, and the private dining hall setup was world class.",
+    role: "Corporate Director",
+    event: "Annual Executive Gala",
+    content:
+      "White House orchestrated our annual gala and overnight executive stays flawlessly. Attentive coordinators, effortless parking, and genuine Sri Lankan grace.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
-    event: "Corporate Gala",
+    avatar:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
   },
 ];
 
 export function Testimonials() {
-  const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [direction, setDirection] = useState(1);
-
-  const go = useCallback((index: number) => {
-    setDirection(index > current ? 1 : -1);
-    setCurrent(index);
-  }, [current]);
-
-  const next = useCallback(() => {
-    setDirection(1);
-    setCurrent((c) => (c + 1) % testimonials.length);
-  }, []);
-
-  const prev = useCallback(() => {
-    setDirection(-1);
-    setCurrent((c) => (c - 1 + testimonials.length) % testimonials.length);
-  }, []);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(next, 4500);
-    return () => clearInterval(timer);
-  }, [paused, next]);
-
   return (
-    <section className="py-24 bg-[#F8FAFC]">
-      <div className="max-w-5xl mx-auto px-6">
+    <section className="py-24 lg:py-28 bg-[#FAF8F5]">
+      <div className="max-w-7xl mx-auto px-6">
         <FadeUp>
-          <SectionHeader
-            eyebrow="Guest Reviews"
-            title="Loved by Guests & Couples"
-            subtitle="Real stories from families, couples, and corporate guests who celebrated at White House"
-          />
-        </FadeUp>
-
-        <FadeUp delay={0.15}>
-          <div
-            className="relative mt-14"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            {/* Single card carousel */}
-            <div className="overflow-hidden rounded-2xl">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={current}
-                  initial={{ opacity: 0, x: direction * 60 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction * -60 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="bg-white border border-gray-100 shadow-luxury rounded-2xl p-10"
-                >
-                  {/* Stars + tag */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex gap-1">
-                      {[...Array(testimonials[current].rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-gold text-gold" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-semibold text-blue bg-blue/10 px-3 py-1 rounded-full">
-                      {testimonials[current].event}
-                    </span>
-                  </div>
-
-                  {/* Quote */}
-                  <p className="text-gray-600 text-lg leading-relaxed italic mb-8">
-                    &ldquo;{testimonials[current].content}&rdquo;
-                  </p>
-
-                  {/* Author */}
-                  <div className="flex items-center gap-4 pt-6 border-t border-gray-100">
-                    <img
-                      src={testimonials[current].avatar}
-                      alt={testimonials[current].author}
-                      className="w-12 h-12 rounded-full object-cover border-2 border-gold/30"
-                    />
-                    <div>
-                      <p className="font-serif font-bold text-charcoal">{testimonials[current].author}</p>
-                      <p className="text-xs text-gray-400">{testimonials[current].role}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#0D171E]/10">
+            <div>
+              <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+                06 · Guest Reflections
+              </p>
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#0D171E] tracking-[-0.015em] leading-[1.03]">
+                Words from{" "}
+                <span className="italic text-[#8C6A28]">Our Table &amp; Ballroom.</span>
+              </h2>
             </div>
 
-            {/* Controls */}
-            <div className="flex items-center justify-center gap-5 mt-8">
-              <button
-                onClick={prev}
-                className="w-9 h-9 rounded-full border border-gray-200 bg-white text-charcoal hover:border-blue hover:text-blue transition-colors flex items-center justify-center shadow-sm"
-                aria-label="Previous"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              {/* Dots */}
-              <div className="flex gap-2">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => go(i)}
-                    className={`rounded-full transition-all duration-300 ${
-                      i === current ? "w-6 h-2.5 bg-gold" : "w-2.5 h-2.5 bg-gray-300 hover:bg-gray-400"
-                    }`}
-                    aria-label={`Go to ${i + 1}`}
-                  />
+            <div className="inline-flex items-center gap-3 bg-[#F1ECE3] border border-[#0D171E]/8 rounded-full px-5 py-2.5 self-start md:self-auto">
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, idx) => (
+                  <Star key={idx} className="w-3.5 h-3.5 fill-[#B89146] text-[#B89146]" />
                 ))}
               </div>
-
-              <button
-                onClick={next}
-                className="w-9 h-9 rounded-full border border-gray-200 bg-white text-charcoal hover:border-blue hover:text-blue transition-colors flex items-center justify-center shadow-sm"
-                aria-label="Next"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              <span className="text-xs font-semibold text-[#0D171E]">4.9 / 5</span>
+              <span className="text-xs text-[#4A5560]">Verified Guests</span>
             </div>
           </div>
         </FadeUp>
+
+        <StaggerContainer
+          className="grid grid-cols-1 lg:grid-cols-3 gap-7 mt-12"
+          stagger={0.09}
+          delayChildren={0.06}
+        >
+          {testimonials.map((item) => (
+            <StaggerItem key={item.id} y={24}>
+              <article className="h-full bg-white rounded-2xl border border-[#0D171E]/8 p-7 sm:p-8 shadow-[0_6px_28px_rgba(13,23,30,0.04)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#8C6A28] bg-[#F1ECE3] px-3 py-1 rounded-full">
+                      {item.event}
+                    </span>
+                    <Quote className="w-5 h-5 text-[#D4B26E]/60" />
+                  </div>
+
+                  <blockquote className="font-serif text-2xl text-[#0D171E] leading-[1.38] font-normal mb-8">
+                    &ldquo;{item.content}&rdquo;
+                  </blockquote>
+                </div>
+
+                <div className="flex items-center gap-3.5 pt-5 border-t border-[#0D171E]/8">
+                  <Image
+                    src={item.avatar}
+                    alt={item.author}
+                    width={44}
+                    height={44}
+                    className="w-11 h-11 rounded-full object-cover border border-[#B89146]/35"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-[#0D171E]">{item.author}</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#4A5560]">
+                      {item.role}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
       </div>
     </section>
   );

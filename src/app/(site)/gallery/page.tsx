@@ -1,56 +1,126 @@
 import type { Metadata } from "next";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import Image from "next/image";
+import { GalleryClient, type LookbookItem } from "./GalleryClient";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Browse our gallery of restaurant dining, wedding halls, food, events, and hotel rooms at White House Hotel & Restaurant.",
+  title: "Visual Lookbook & Gallery",
+  description:
+    "Explore the sunlit architecture, garden patio, 500-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Restaurant.",
 };
 
-const galleryImages = [
-  { id: "1", category: "Hotel Premises", label: "White House Hotel Exterior Mansion", src: "/images/exterior-building.jpg" },
-  { id: "2", category: "Buffet & Catering", label: "Luxury Buffet Chafing Dishes & Banquet Setup", src: "/images/buffet-hall.jpg" },
-  { id: "3", category: "Dining Entrance", label: "Glass Door Entrance to Main Event Hall", src: "/images/interior-dining.jpg" },
-  { id: "4", category: "Garden & Lawn", label: "Patio Dining & Red Umbrella Garden Seating", src: "/images/outdoor-patio.jpg" },
-  { id: "5", category: "Signboard & Logo", label: "Official White House Hotel Signboard", src: "/images/logo-signboard.jpg" },
-  { id: "6", category: "Hotel Premises", label: "Balcony & Columns Architectural View", src: "/images/exterior-building.jpg" },
-  { id: "7", category: "Event Hall", label: "Banquet Hall & Table Setup", src: "/images/buffet-hall.jpg" },
-  { id: "8", category: "Outdoor Garden", label: "Lawn & Patio Dining Area", src: "/images/outdoor-patio.jpg" },
+const lookbookItems: LookbookItem[] = [
+  {
+    id: "1",
+    category: "Architecture & Lawn",
+    label: "Sunlit White Colonnades & Pergola",
+    caption: "The main architectural facade and dedicated Wedding Hall entrance.",
+    src: "/images/main-1.PNG",
+  },
+  {
+    id: "2",
+    category: "Architecture & Lawn",
+    label: "Bougainvillea & Parasol Garden Lawn",
+    caption: "Unhurried open-air lunches and high-tea tables beneath tropical palms.",
+    src: "/images/outdoor-patio.jpg",
+  },
+  {
+    id: "3",
+    category: "Grand Ballroom",
+    label: "Botanical & Marble Grand Ballroom",
+    caption: "Biophilic vertical greenery and recessed lighting hosting up to 500 guests.",
+    src: "/images/IMG_0998.PNG",
+  },
+  {
+    id: "4",
+    category: "Grand Ballroom",
+    label: "Chandelier Buffet Promenade",
+    caption: "Warm crystal chandeliers illuminating our silver chafing banquet service.",
+    src: "/images/buffet-hall.jpg",
+  },
+  {
+    id: "5",
+    category: "Grand Ballroom",
+    label: "Glass Reception Hall Doors",
+    caption: "Welcoming celebratory guests into the main chandelier banquet hall.",
+    src: "/images/interior-dining.jpg",
+  },
+  {
+    id: "6",
+    category: "Natural Kitchen",
+    label: "Cast-Iron Garlic Butter Prawns",
+    caption: "Coastal lagoon prawns seared with cultured butter, garlic, and charred lemon.",
+    src: "/images/food/garlic_butter_prawns_1785926162414.png",
+  },
+  {
+    id: "7",
+    category: "Natural Kitchen",
+    label: "Saffron Chicken Dum Biryani",
+    caption: "Slow-braised chicken and aged saffron basmati served in traditional brass.",
+    src: "/images/food/chicken_biryani_1785926200420.png",
+  },
+  {
+    id: "8",
+    category: "Natural Kitchen",
+    label: "Lacy Egg Hoppers & Lunu Miris",
+    caption: "Morning fermented rice-flour hoppers paired with stone-ground chilli sambol.",
+    src: "/images/food/hoppers_1785926180683.png",
+  },
+  {
+    id: "9",
+    category: "Natural Kitchen",
+    label: "Earthenware Roasted Beef Curry",
+    caption: "Dark roasted Ceylon spices simmered slowly in traditional clay pots.",
+    src: "/images/food/beef_curry_1785926171528.png",
+  },
+  {
+    id: "10",
+    category: "Natural Kitchen",
+    label: "Sri Lankan Lagoon Seafood Fried Rice",
+    caption: "Wok-tossed basmati with fresh prawns, calamari, and crisp curry leaves.",
+    src: "/images/food/seafood_fried_rice_1785926143125.png",
+  },
+  {
+    id: "11",
+    category: "Natural Kitchen",
+    label: "Spiced Kitul Jaggery Watalappam",
+    caption: "Baked coconut custard infused with pure kithul jaggery and roasted cashews.",
+    src: "/images/food/watalappam_1785926189768.png",
+  },
 ];
 
 export default function GalleryPage() {
   return (
     <>
-      {/* Hero */}
-      <div className="bg-gradient-to-r from-[#0F2942] via-[#1E3A8A] to-[#0A192F] py-28 text-center">
-        <p className="text-gold uppercase tracking-[0.3em] text-xs mb-4">Visual Stories</p>
-        <h1 className="font-serif text-5xl md:text-6xl text-white font-bold mb-4">Our Gallery</h1>
-        <p className="text-gray-300 text-lg max-w-xl mx-auto">
-          A window into the beauty, elegance, and unforgettable moments at White House
-        </p>
-      </div>
+      {/* Lookbook Hero */}
+      <section className="relative bg-[#0D171E] text-[#FAF8F5] pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-[#C5A059]/20">
+        <Image
+          src="/images/outdoor-patio.jpg"
+          alt="White House Hotel & Restaurant Visual Lookbook"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D171E] via-[#0D171E]/80 to-[#0D171E]/50" />
 
-      <section className="py-16 bg-white">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
+          <p className="text-[#D4B26E] uppercase tracking-[0.28em] text-[11px] font-semibold">
+            Visual Archive &amp; Atmosphere
+          </p>
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-[#FAF8F5] leading-[0.98] tracking-[-0.015em]">
+            The Estate{" "}
+            <span className="italic text-[#E5C88D]">Lookbook.</span>
+          </h1>
+          <p className="text-[#FAF8F5]/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+            Click any frame to inspect our sunlit white colonnades, manicured garden
+            lawn, 500-guest ballroom, and natural Halal dishes in full detail.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {galleryImages.map((img) => (
-              <div
-                key={img.id}
-                className="img-zoom rounded overflow-hidden shadow-luxury group cursor-pointer bg-stone-100 relative aspect-[4/3]"
-              >
-                <img
-                  src={img.src}
-                  alt={img.label}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <div>
-                    <span className="text-gold text-xs font-semibold uppercase tracking-wider block">{img.category}</span>
-                    <span className="text-white text-sm font-medium">{img.label}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <GalleryClient items={lookbookItems} />
         </div>
       </section>
     </>
