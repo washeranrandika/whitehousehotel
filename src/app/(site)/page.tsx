@@ -9,9 +9,10 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { LatestBlogs } from "@/components/sections/LatestBlogs";
 
 export const metadata: Metadata = {
-  title: "White House Hotel & Restaurant | Sunlit Dining, Boutique Stays & Weddings",
+  alternates: { canonical: "/" },
+  title: "Dining, Boutique Stays & Weddings",
   description:
-    "Experience 100% natural Halal dining, sunlit garden tables, a 500-guest grand wedding ballroom, and tranquil boutique suites at White House Hotel & Restaurant.",
+    "Experience 100% natural Halal dining, sunlit garden tables, a 250-guest grand wedding ballroom, and tranquil boutique suites at White House Hotel & Restaurant.",
 };
 
 export default function HomePage() {

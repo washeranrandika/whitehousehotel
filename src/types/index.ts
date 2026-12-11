@@ -1,5 +1,3 @@
-// Shared TypeScript types across the project
-
 export interface CloudinaryImage {
   publicId: string;
   secureUrl: string;

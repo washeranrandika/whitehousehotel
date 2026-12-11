@@ -7,7 +7,6 @@ datasource db {
   // Connection URL is configured in prisma.config.ts (Prisma 7+)
 }
 
-// ─── Auth ───────────────────────────────────────────────────
 
 model User {
   id        String   @id @default(cuid())
@@ -26,7 +25,6 @@ enum Role {
   SUPER_ADMIN
 }
 
-// ─── Menu ───────────────────────────────────────────────────
 
 model MenuCategory {
   id          String     @id @default(cuid())
@@ -109,7 +107,6 @@ model DietaryTag {
   menuItems MenuItem[]
 }
 
-// ─── Blog ───────────────────────────────────────────────────
 
 model BlogCategory {
   id        String     @id @default(cuid())
@@ -155,7 +152,6 @@ model BlogTag {
   @@index([slug])
 }
 
-// ─── Wedding ─────────────────────────────────────────────────
 
 model WeddingPackage {
   id               String               @id @default(cuid())
@@ -189,7 +185,6 @@ model WeddingPackageImage {
   @@index([packageId])
 }
 
-// ─── Services ────────────────────────────────────────────────
 
 model Service {
   id          String   @id @default(cuid())
@@ -209,7 +204,6 @@ model Service {
   @@index([slug])
 }
 
-// ─── Gallery ─────────────────────────────────────────────────
 
 model GalleryImage {
   id         String          @id @default(cuid())
@@ -233,7 +227,6 @@ enum GalleryCategory {
   HOTEL
 }
 
-// ─── Contact ─────────────────────────────────────────────────
 
 model ContactSubmission {
   id        String   @id @default(cuid())
@@ -251,7 +244,6 @@ model ContactSubmission {
   @@index([createdAt])
 }
 
-// ─── Testimonials ─────────────────────────────────────────────
 
 model Testimonial {
   id        String   @id @default(cuid())

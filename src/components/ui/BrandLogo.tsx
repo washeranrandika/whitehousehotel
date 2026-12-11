@@ -19,7 +19,7 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   const heightClass = compact
-    ? "h-9 sm:h-10"
+    ? "h-10 sm:h-12"
     : size === "lg"
     ? "h-14 sm:h-16"
     : size === "sm"
@@ -37,8 +37,8 @@ export function BrandLogo({
       <Image
         src={light ? "/logo-white.png" : "/logo-black.png"}
         alt="White Hotel Family Restaurant"
-        width={997}
-        height={538}
+        width={1200}
+        height={700}
         priority={priority}
         className={cn(
           heightClass,

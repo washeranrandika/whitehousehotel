@@ -62,85 +62,85 @@ export default function NewMenuItemPage() {
 
   return (
     <div className="max-w-2xl">
-      <Link href="/admin/menu/items" className="inline-flex items-center gap-2 text-gray-500 hover:text-gold text-sm mb-6">
+      <Link href="/admin/menu/items" className="inline-flex items-center gap-2 text-tertiary hover:text-primary text-sm mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Menu Items
       </Link>
 
-      <h1 className="font-serif text-2xl font-bold text-charcoal mb-8">Add New Menu Item</h1>
+      <h1 className="font-serif text-2xl font-bold text-primary mb-8">Add New Menu Item</h1>
 
       {error && (
         <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">{error}</div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded shadow-sm border border-gray-100 p-8 space-y-6">
-        {/* Name */}
+      <form onSubmit={handleSubmit(onSubmit)} className="bg-secondary rounded shadow-sm border border-tertiary p-8 space-y-6">
+        
         <div>
-          <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Name *</label>
+          <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Name *</label>
           <input
             {...register("name")}
             onChange={(e) => {
               register("name").onChange(e);
               setValue("slug", slugify(e.target.value));
             }}
-            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+            className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition"
             placeholder="e.g. Grilled Lobster"
           />
           {errors.name && <p className="text-red-500 text-xs mt-1">{String(errors.name.message)}</p>}
         </div>
 
-        {/* Slug */}
+        
         <div>
-          <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Slug *</label>
+          <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Slug *</label>
           <input
             {...register("slug")}
-            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition bg-gray-50"
+            className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition bg-secondary"
             placeholder="auto-generated-slug"
           />
           {errors.slug && <p className="text-red-500 text-xs mt-1">{String(errors.slug.message)}</p>}
         </div>
 
-        {/* Description */}
+        
         <div>
-          <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Description</label>
+          <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Description</label>
           <textarea
             {...register("description")}
             rows={3}
-            className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition resize-none"
+            className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition resize-none"
             placeholder="Brief description..."
           />
         </div>
 
-        {/* Category + Price */}
+        
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Category ID *</label>
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Category ID *</label>
             <input
               {...register("categoryId")}
-              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition"
               placeholder="Category ID from DB"
             />
             {errors.categoryId && <p className="text-red-500 text-xs mt-1">{String(errors.categoryId.message)}</p>}
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Base Price (Rs.) *</label>
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Base Price (Rs.) *</label>
             <input
               {...register("basePrice")}
               type="number"
               step="0.01"
-              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition"
               placeholder="e.g. 1200"
             />
             {errors.basePrice && <p className="text-red-500 text-xs mt-1">{String(errors.basePrice.message)}</p>}
           </div>
         </div>
 
-        {/* Spice + Prep Time */}
+        
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Spice Level</label>
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Spice Level</label>
             <select
               {...register("spiceLevel")}
-              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition"
             >
               <option value="NONE">No Spice</option>
               <option value="MILD">Mild</option>
@@ -150,30 +150,30 @@ export default function NewMenuItemPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Prep Time (min)</label>
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">Prep Time (min)</label>
             <input
               {...register("prepTime")}
               type="number"
-              className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-gold transition"
+              className="w-full px-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary transition"
               placeholder="e.g. 20"
             />
           </div>
         </div>
 
-        {/* Toggles */}
+        
         <div className="flex gap-8">
           <label className="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" {...register("isAvailable")} className="w-4 h-4 accent-" />
-            <span className="text-sm text-gray-700">Available</span>
+            <span className="text-sm text-primary">Available</span>
           </label>
           <label className="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" {...register("isFeatured")} className="w-4 h-4 accent-" />
-            <span className="text-sm text-gray-700">Featured (Chef&apos;s Pick)</span>
+            <span className="text-sm text-primary">Featured (Chef&apos;s Pick)</span>
           </label>
         </div>
 
         <div className="flex gap-3 pt-2">
-          <Button type="submit" variant="gold" loading={loading}>
+          <Button type="submit" variant="primary" loading={loading}>
             Create Menu Item
           </Button>
           <Link href="/admin/menu/items">

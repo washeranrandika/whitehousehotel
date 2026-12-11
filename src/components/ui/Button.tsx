@@ -3,7 +3,7 @@
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "gold" | "white" | "outline" | "ghost" | "dark";
+type ButtonVariant = "primary" | "white" | "outline" | "ghost" | "dark";
 type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -14,13 +14,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  gold: "bg-[#0D171E] hover:bg-[#192D3C] text-[#FAF8F5] shadow-sm",
+  primary: "bg-primary  text-secondary shadow-sm",
   white:
-    "bg-white hover:bg-[#F1ECE3] text-[#0D171E] shadow-sm border border-[#0D171E]/12",
+    "bg-secondary hover:bg-secondary text-primary shadow-sm border border-tertiary/12",
   outline:
-    "border border-[#0D171E]/25 text-[#0D171E] hover:border-[#0D171E] hover:bg-[#0D171E] hover:text-[#FAF8F5]",
-  ghost: "text-[#0D171E] hover:bg-[#F1ECE3]",
-  dark: "bg-[#D4B26E] hover:bg-[#E2C383] text-[#0D171E]",
+    "border border-tertiary/25 text-primary hover:border-tertiary  hover:text-secondary",
+  ghost: "text-primary hover:bg-secondary",
+  dark: "bg-secondary hover:bg-tertiary/10 text-primary",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -33,7 +33,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = "gold",
+      variant = "primary",
       size = "md",
       loading,
       className,
@@ -48,7 +48,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          "inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#B89146] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+          "inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
           variantStyles[variant],
           sizeStyles[size],
           className

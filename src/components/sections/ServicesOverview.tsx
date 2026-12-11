@@ -26,7 +26,7 @@ const services = [
     icon: Heart,
     title: "Wedding Hall",
     description:
-      "Chandelier-lit ballroom welcoming up to 500 guests with custom décor, bridal suite, and full coordination.",
+      "Chandelier-lit ballroom welcoming up to 250 guests with custom décor, bridal suite, and full coordination.",
     href: "/wedding",
   },
   {
@@ -57,41 +57,41 @@ const services = [
 
 export function ServicesOverview() {
   return (
-    <section className="py-24 lg:py-28 bg-[#FAF7F2]">
+    <section className="py-24 lg:py-28 bg-secondary">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Sticky Editorial Anchor */}
+          
           <FadeUp className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="space-y-5">
-              <p className="text-[#B88B3B] uppercase tracking-[0.26em] text-[11px] font-semibold">
+              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
                 05 · Hospitality Directory
               </p>
-              <h2 className="font-serif text-4xl md:text-[52px] font-normal text-[#0E1B2A] leading-[1.04] tracking-[-0.015em]">
+              <h2 className="font-serif text-4xl md:text-[52px] font-normal text-primary leading-[1.04] tracking-[-0.015em]">
                 Every Occasion,{" "}
-                <span className="italic text-[#8F6A27]">
+                <span className="italic text-primary">
                   Considered
                 </span>
               </h2>
-              <div className="w-12 h-px bg-[#B88B3B]" />
-              <p className="text-[#475569] text-base leading-relaxed font-light">
+              <div className="w-12 h-px bg-secondary" />
+              <p className="text-tertiary text-base leading-relaxed font-light">
                 A complete hospitality estate under one roof — thoughtfully designed to
                 shift seamlessly from intimate dining to grand celebrations.
               </p>
               <div className="pt-2">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0E1B2A] hover:text-[#8F6A27] transition-colors group"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary hover:text-primary transition-colors group"
                 >
                   <span>Explore All Services</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#B88B3B] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
           </FadeUp>
 
-          {/* Right: Architectural 2x3 Hairline Grid */}
+          
           <StaggerContainer
-            className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#0E1B2A]/12"
+            className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 border-t border-l border-tertiary/12"
             stagger={0.07}
             delayChildren={0.08}
           >
@@ -101,30 +101,30 @@ export function ServicesOverview() {
                 <StaggerItem key={service.title} y={20}>
                   <Link
                     href={service.href}
-                    className="group p-8 bg-[#F2EDE4]/55 hover:bg-[#FFFFFF] border-r border-b border-[#0E1B2A]/12 transition-all duration-300 flex flex-col justify-between h-full"
+                    className="group p-8 bg-secondary/55 hover:bg-tertiary/10 border-r border-b border-tertiary/12 transition-all duration-300 flex flex-col justify-between h-full"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-6">
-                        <span className="text-[11px] font-semibold tracking-[0.22em] text-[#B88B3B]">
+                        <span className="text-[11px] font-semibold tracking-[0.22em] text-primary">
                           {service.index}
                         </span>
-                        <div className="w-9 h-9 rounded-sm border border-[#0E1B2A]/12 group-hover:border-[#B88B3B]/60 flex items-center justify-center text-[#0E1B2A] group-hover:text-[#8F6A27] transition-colors">
+                        <div className="w-9 h-9 rounded-sm border border-tertiary/12 group-hover:border-tertiary/60 flex items-center justify-center text-primary group-hover:text-primary transition-colors">
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
 
-                      <h3 className="font-serif text-[26px] font-normal text-[#0E1B2A] group-hover:text-[#8F6A27] transition-colors mb-2.5">
+                      <h3 className="font-serif text-[26px] font-normal text-primary group-hover:text-primary transition-colors mb-2.5">
                         {service.title}
                       </h3>
 
-                      <p className="text-[#475569] text-sm leading-relaxed font-light mb-6">
+                      <p className="text-tertiary text-sm leading-relaxed font-light mb-6">
                         {service.description}
                       </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E1B2A]/75 group-hover:text-[#8F6A27] transition-colors">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/75 group-hover:text-primary transition-colors">
                       <span>Learn More</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#B88B3B] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
                     </span>
                   </Link>
                 </StaggerItem>

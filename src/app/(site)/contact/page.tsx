@@ -95,14 +95,14 @@ function ContactFormSection() {
   };
 
   return (
-    <div id="booking-form" className="bg-[#F1ECE3] border border-[#0D171E]/10 rounded-2xl p-8 md:p-10">
+    <div id="booking-form" className="bg-secondary border border-tertiary/10 rounded-2xl p-8 md:p-10">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h2 className="font-serif text-3xl font-normal text-[#0D171E]">
+        <h2 className="font-serif text-3xl font-normal text-primary">
           Reservation &amp; Private Enquiry
         </h2>
         {prefilledType && (
-          <span className="inline-flex items-center gap-1.5 bg-[#0D171E] text-[#FAF8F5] text-[11px] uppercase tracking-[0.16em] font-semibold px-3.5 py-1.5 rounded-full">
-            <Sparkles className="w-3 h-3 text-[#D4B26E]" />
+          <span className="inline-flex items-center gap-1.5 bg-primary text-secondary text-[11px] uppercase tracking-[0.16em] font-semibold px-3.5 py-1.5 rounded-full">
+            <Sparkles className="w-3 h-3 text-secondary" />
             <span>{prefilledType}</span>
           </span>
         )}
@@ -110,18 +110,18 @@ function ContactFormSection() {
 
       {submitted ? (
         <div className="text-center py-12">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Send className="w-7 h-7 text-green-600" />
+          <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+            <Send className="w-7 h-7 text-tertiary" />
           </div>
-          <h3 className="font-serif text-3xl text-[#0D171E] mb-2">Enquiry Received</h3>
-          <p className="text-[#4A5560]">
+          <h3 className="font-serif text-3xl text-primary mb-2">Enquiry Received</h3>
+          <p className="text-tertiary">
             Thank you for contacting White House. Our concierge desk will respond
             shortly.
           </p>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="mt-6 text-[#8C6A28] font-semibold text-xs uppercase tracking-[0.18em] hover:underline"
+            className="mt-6 text-primary font-semibold text-xs uppercase tracking-[0.18em] hover:underline"
           >
             Send Another Enquiry
           </button>
@@ -130,12 +130,12 @@ function ContactFormSection() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Name *
               </label>
               <input
                 {...register("name")}
-                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition"
                 placeholder="Your full name"
               />
               {errors.name && (
@@ -143,13 +143,13 @@ function ContactFormSection() {
               )}
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Email *
               </label>
               <input
                 {...register("email")}
                 type="email"
-                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition"
                 placeholder="your@email.com"
               />
               {errors.email && (
@@ -160,22 +160,22 @@ function ContactFormSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Phone
               </label>
               <input
                 {...register("phone")}
-                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+                className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition"
                 placeholder="071 600 9100"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Experience / Event
               </label>
               <select
                 {...register("eventType")}
-                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition text-[#0D171E]"
+                className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition text-primary"
               >
                 <option value="">Select experience</option>
                 <option value="Table Reservation">Table Reservation</option>
@@ -188,36 +188,36 @@ function ContactFormSection() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Preferred Date
               </label>
               <input
                 {...register("eventDate")}
                 type="date"
-                className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition text-[#0D171E]"
+                className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition text-primary"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
               Subject
             </label>
             <input
               {...register("subject")}
-              className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition"
+              className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition"
               placeholder="Party size, wedding package, or suite enquiry"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#4A5560] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
               Message *
             </label>
             <textarea
               {...register("message")}
               rows={5}
-              className="w-full px-4 py-3 rounded-xl border border-[#0D171E]/12 bg-white text-sm focus:outline-none focus:border-[#B89146] focus:ring-2 focus:ring-[#B89146]/20 transition resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-tertiary/12 bg-secondary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary/20 transition resize-none"
               placeholder="Tell us about your preferred timing, seating, or celebration details..."
             />
             {errors.message && (
@@ -225,7 +225,7 @@ function ContactFormSection() {
             )}
           </div>
 
-          <Button type="submit" variant="gold" size="lg" loading={loading} className="w-full">
+          <Button type="submit" variant="primary" size="lg" loading={loading} className="w-full">
             <Send className="w-4 h-4" />
             Confirm Enquiry
           </Button>
@@ -238,27 +238,27 @@ function ContactFormSection() {
 export default function ContactPage() {
   return (
     <>
-      {/* Editorial Hero */}
-      <div className="bg-[#0D171E] pt-36 pb-20 lg:pt-44 lg:pb-24 text-center border-b border-[#C5A059]/20">
-        <p className="text-[#D4B26E] uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
+      
+      <div className="bg-primary pt-36 pb-20 lg:pt-44 lg:pb-24 text-center border-b border-tertiary/20">
+        <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
           Concierge &amp; Reservations
         </p>
-        <h1 className="font-serif text-5xl md:text-6xl text-[#FAF8F5] font-normal mb-4">
-          Plan Your <span className="italic text-[#E5C88D]">Visit or Celebration</span>
+        <h1 className="font-serif text-5xl md:text-6xl text-secondary font-normal mb-4">
+          Plan Your <span className="italic text-secondary">Visit or Celebration</span>
         </h1>
-        <p className="text-[#FAF8F5]/70 text-base sm:text-lg max-w-xl mx-auto font-light">
-          Speak directly with our hospitality desk for garden tables, 500-guest
+        <p className="text-secondary/70 text-base sm:text-lg max-w-xl mx-auto font-light">
+          Speak directly with our hospitality desk for garden tables, 250-guest
           ballroom tours, or boutique suite stays.
         </p>
       </div>
 
-      <section className="py-20 bg-[#FAF8F5]">
+      <section className="py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
+            
             <div className="space-y-8">
               <div>
-                <h2 className="font-serif text-3xl font-normal text-[#0D171E] mb-6">
+                <h2 className="font-serif text-3xl font-normal text-primary mb-6">
                   Direct Desk
                 </h2>
                 <div className="space-y-5">
@@ -289,14 +289,14 @@ export default function ContactPage() {
                     },
                   ].map(({ icon: Icon, label, value, href }) => (
                     <a key={label} href={href} className="flex items-start gap-4 group">
-                      <div className="w-10 h-10 bg-[#F1ECE3] border border-[#0D171E]/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-[#0D171E] transition-colors">
-                        <Icon className="w-4 h-4 text-[#8C6A28] group-hover:text-[#D4B26E] transition-colors" />
+                      <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center shrink-0 group- transition-colors">
+                        <Icon className="w-4 h-4 text-primary group-hover:text-secondary transition-colors" />
                       </div>
                       <div>
-                        <p className="text-[11px] text-[#4A5560] uppercase tracking-wider">
+                        <p className="text-[11px] text-tertiary uppercase tracking-wider">
                           {label}
                         </p>
-                        <p className="text-[#0D171E] text-sm font-medium group-hover:text-[#8C6A28] transition-colors">
+                        <p className="text-primary text-sm font-medium group-hover:text-primary transition-colors">
                           {value}
                         </p>
                       </div>
@@ -305,10 +305,10 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Business Hours */}
-              <div className="bg-white rounded-2xl border border-[#0D171E]/8 p-6">
-                <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#8C6A28] mb-4 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#B89146]" /> Opening Hours
+              
+              <div className="bg-secondary rounded-2xl border border-tertiary/8 p-6">
+                <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-4 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-primary" /> Opening Hours
                 </h3>
                 <div className="space-y-2.5 text-sm">
                   {[
@@ -317,19 +317,19 @@ export default function ContactPage() {
                     ["Sunday", "7:00 AM – 11:00 PM"],
                   ].map(([day, hours]) => (
                     <div key={day} className="flex justify-between">
-                      <span className="text-[#4A5560] font-light">{day}</span>
-                      <span className="text-[#0D171E] font-medium">{hours}</span>
+                      <span className="text-tertiary font-light">{day}</span>
+                      <span className="text-primary font-medium">{hours}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Form wrapped in Suspense per Next.js 16 useSearchParams guideline */}
+            
             <div className="lg:col-span-2">
               <Suspense
                 fallback={
-                  <div className="bg-[#F1ECE3] rounded-2xl p-10 min-h-[420px] animate-pulse" />
+                  <div className="bg-secondary rounded-2xl p-10 min-h-[420px] animate-pulse" />
                 }
               >
                 <ContactFormSection />

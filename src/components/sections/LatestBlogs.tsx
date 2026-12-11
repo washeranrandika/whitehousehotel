@@ -22,7 +22,7 @@ const latestPosts = [
   {
     id: "2",
     index: "02",
-    title: "Choreographing a 500-Guest Ballroom Reception",
+    title: "Choreographing a 250-Guest Ballroom Reception",
     excerpt:
       "From guest arrival under white colonnades to warm chandelier lighting, our events team shares timeless spatial planning notes.",
     coverImage: "/images/IMG_0998.PNG",
@@ -45,26 +45,26 @@ const latestPosts = [
 
 export function LatestBlogs() {
   return (
-    <section className="py-24 lg:py-28 bg-[#F1ECE3] border-t border-[#0D171E]/8">
+    <section className="py-24 lg:py-28 bg-secondary border-t border-tertiary/8">
       <div className="max-w-7xl mx-auto px-6">
         <FadeUp>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0D171E]/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-tertiary/10">
             <div>
-              <p className="text-[#8C6A28] uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 07 · The Journal
               </p>
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-[#0D171E] tracking-[-0.015em] leading-[1.03]">
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
                 Stories &amp;{" "}
-                <span className="italic text-[#8C6A28]">Kitchen Dispatches.</span>
+                <span className="italic text-primary">Kitchen Dispatches.</span>
               </h2>
             </div>
 
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0D171E] hover:text-[#8C6A28] transition-colors group shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary hover:text-primary transition-colors group shrink-0"
             >
               <span>Read All Dispatches</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B89146] transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </FadeUp>
@@ -77,7 +77,7 @@ export function LatestBlogs() {
           {latestPosts.map((post) => (
             <StaggerItem key={post.id} y={24}>
               <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#E5DEC9] border border-[#0D171E]/10 img-zoom">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-secondary border border-tertiary/10 img-zoom">
                   <Image
                     src={post.coverImage}
                     alt={post.title}
@@ -85,35 +85,35 @@ export function LatestBlogs() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute top-3.5 left-3.5 bg-[#FAF8F5]/92 backdrop-blur-md text-[#0D171E] text-[10px] font-semibold uppercase tracking-[0.2em] px-3 py-1 rounded-full">
+                  <span className="absolute top-3.5 left-3.5 bg-secondary/92 backdrop-blur-md text-primary text-[10px] font-semibold uppercase tracking-[0.2em] px-3 py-1 rounded-full">
                     {post.category}
                   </span>
                 </div>
 
                 <div className="pt-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#4A5560] mb-2.5">
-                      <span className="font-serif italic text-sm text-[#8C6A28] normal-case tracking-normal">
+                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-tertiary mb-2.5">
+                      <span className="font-serif italic text-sm text-primary normal-case tracking-normal">
                         Issue {post.index}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3 h-3 text-[#B89146]" />
+                        <Calendar className="w-3 h-3 text-primary" />
                         {formatDate(post.publishedAt)}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-[28px] font-normal text-[#0D171E] mb-2.5 group-hover:text-[#8C6A28] transition-colors line-clamp-2 leading-tight">
+                    <h3 className="font-serif text-[28px] font-normal text-primary mb-2.5 group-hover:text-primary transition-colors line-clamp-2 leading-tight">
                       {post.title}
                     </h3>
 
-                    <p className="text-[#4A5560] text-sm leading-relaxed font-light line-clamp-2 mb-4">
+                    <p className="text-tertiary text-sm leading-relaxed font-light line-clamp-2 mb-4">
                       {post.excerpt}
                     </p>
                   </div>
 
-                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0D171E] group-hover:text-[#8C6A28] transition-colors pt-2">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary group-hover:text-primary transition-colors pt-2">
                     <span>Read Article</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#B89146] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>

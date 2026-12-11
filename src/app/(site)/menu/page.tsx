@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { MenuClient, type MenuDish } from "./MenuClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/menu" },
   title: "Dine & Menu",
   description:
     "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts at White House Hotel & Restaurant.",
@@ -28,7 +29,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 18,
     spiceLevel: "MILD",
     isFeatured: true,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/garlic_butter_prawns_1785926162414.png",
   },
   {
@@ -41,7 +42,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 25,
     spiceLevel: "MEDIUM",
     isFeatured: true,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/chicken_biryani_1785926200420.png",
   },
   {
@@ -54,7 +55,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 20,
     spiceLevel: "MEDIUM",
     isFeatured: true,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/seafood_fried_rice_1785926143125.png",
   },
   {
@@ -67,7 +68,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 30,
     spiceLevel: "HOT",
     isFeatured: true,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/beef_curry_1785926171528.png",
   },
   {
@@ -80,7 +81,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 20,
     spiceLevel: "HOT",
     isFeatured: false,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/devilled_chicken_1785926153812.png",
   },
   {
@@ -93,7 +94,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 12,
     spiceLevel: "MEDIUM",
     isFeatured: false,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/hoppers_1785926180683.png",
   },
   {
@@ -106,7 +107,7 @@ const fallbackMenuDishes: MenuDish[] = [
     prepTime: 10,
     spiceLevel: "NONE",
     isFeatured: true,
-    dietaryTags: [{ name: "100% Halal", color: "#3D5245" }],
+    dietaryTags: [{ name: "100% Halal" }],
     image: "/images/food/watalappam_1785926189768.png",
   },
 ];
@@ -145,7 +146,7 @@ export default async function MenuPage() {
     prepTime: item.prepTime,
     spiceLevel: item.spiceLevel,
     isFeatured: item.isFeatured,
-    dietaryTags: item.dietaryTags.map((t) => ({ name: t.name, color: t.color })),
+    dietaryTags: item.dietaryTags.map((t) => ({ name: t.name })),
     image:
       item.images?.[0]?.secureUrl ||
       "/images/food/garlic_butter_prawns_1785926162414.png",

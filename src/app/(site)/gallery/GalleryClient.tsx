@@ -57,7 +57,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
 
   return (
     <>
-      {/* Filter Pills */}
+      
       <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
         {categories.map((cat) => {
           const active = activeCategory === cat;
@@ -72,8 +72,8 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               className={cn(
                 "px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-all",
                 active
-                  ? "bg-[#0D171E] text-[#FAF8F5] shadow-sm"
-                  : "bg-[#F1ECE3] text-[#4A5560] hover:text-[#0D171E] hover:bg-[#E7E0D3]"
+                  ? "bg-primary text-secondary shadow-sm"
+                  : "bg-secondary text-tertiary hover:text-primary hover:bg-secondary"
               )}
             >
               {cat}
@@ -82,14 +82,14 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
         })}
       </div>
 
-      {/* Editorial Lookbook Grid */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setLightboxIndex(idx)}
-            className="text-left group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#0D171E]/10 bg-[#EDE7DC] shadow-[0_6px_28px_rgba(13,23,30,0.04)] focus:outline-none focus:ring-2 focus:ring-[#B89146]"
+            className="text-left group relative aspect-[4/3] rounded-2xl overflow-hidden border border-tertiary/10 bg-secondary shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <Image
               src={item.src}
@@ -98,17 +98,17 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#081016]/85 via-[#081016]/20 to-transparent flex flex-col justify-end p-5">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent flex flex-col justify-end p-5">
               <div className="flex items-end justify-between gap-3">
                 <div>
-                  <span className="text-[#E5C88D] text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
+                  <span className="text-secondary text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
                     {item.category}
                   </span>
-                  <span className="font-serif text-2xl text-[#FAF8F5] font-normal leading-tight block">
+                  <span className="font-serif text-2xl text-secondary font-normal leading-tight block">
                     {item.label}
                   </span>
                 </div>
-                <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white flex items-center justify-center shrink-0 group-hover:bg-[#D4B26E] group-hover:text-[#0D171E] transition-colors">
+                <span className="w-8 h-8 rounded-full bg-secondary/15 backdrop-blur-md text-secondary flex items-center justify-center shrink-0 group-hover:bg-tertiary/10 group-hover:text-primary transition-colors">
                   <Maximize2 className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -117,16 +117,16 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
         ))}
       </div>
 
-      {/* Full-Screen Lightbox Modal */}
+      
       {currentItem && (
         <div
-          className="fixed inset-0 z-50 bg-[#081016]/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-primary/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
           onClick={closeLightbox}
         >
           <button
             type="button"
             onClick={closeLightbox}
-            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition-colors"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-secondary/10 hover:bg-secondary/20 text-secondary flex items-center justify-center border border-secondary/15 transition-colors"
             aria-label="Close lookbook viewer"
           >
             <X className="w-5 h-5" />
@@ -138,7 +138,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               e.stopPropagation();
               showPrev();
             }}
-            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-[#D4B26E] text-white hover:text-[#0D171E] flex items-center justify-center border border-white/15 transition-colors z-10"
+            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-secondary/10 hover:bg-tertiary/10 text-secondary hover:text-primary flex items-center justify-center border border-secondary/15 transition-colors z-10"
             aria-label="Previous photograph"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -148,7 +148,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
             className="max-w-5xl w-full space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#0D171E]">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-secondary/15 bg-primary">
               <Image
                 src={currentItem.src}
                 alt={currentItem.label}
@@ -158,19 +158,19 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[#FAF8F5] px-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-secondary px-1">
               <div>
-                <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#D4B26E] font-semibold">
+                <p className="text-[10.5px] uppercase tracking-[0.22em] text-secondary font-semibold">
                   {currentItem.category}
                 </p>
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal">
                   {currentItem.label}
                 </h3>
-                <p className="text-xs sm:text-sm text-white/70 font-light">
+                <p className="text-xs sm:text-sm text-secondary/70 font-light">
                   {currentItem.caption}
                 </p>
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] text-white/50 tabular-nums shrink-0">
+              <span className="text-xs uppercase tracking-[0.2em] text-secondary/50 tabular-nums shrink-0">
                 {(lightboxIndex ?? 0) + 1} / {filtered.length}
               </span>
             </div>
@@ -182,7 +182,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               e.stopPropagation();
               showNext();
             }}
-            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-[#D4B26E] text-white hover:text-[#0D171E] flex items-center justify-center border border-white/15 transition-colors z-10"
+            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-secondary/10 hover:bg-tertiary/10 text-secondary hover:text-primary flex items-center justify-center border border-secondary/15 transition-colors z-10"
             aria-label="Next photograph"
           >
             <ChevronRight className="w-5 h-5" />

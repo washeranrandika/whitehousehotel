@@ -2,22 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Styles & Custom Variables ─── */
+
 :root {
-  --background: #FAF8F5;
-  --foreground: #0D171E;
-  --color-blue: #142430;
-  --color-blue-dark: #0D171E;
-  --color-blue-light: #203647;
-  --color-gold: #B89146;
-  --color-gold-light: #D4B26E;
-  --color-gold-dark: #8C6A28;
-  --color-charcoal: #0D171E;
-  --color-charcoal-light: #4A5560;
-  --color-cream: #FAF8F5;
-  --color-cream-dark: #F1ECE3;
-  --color-eucalyptus: #3D5245;
-  --color-white: #FFFFFF;
+  --color-primary: 0 0 0;
+  --color-secondary: 255 255 255;
+  --color-tertiary: 85 85 85;
+  --background: rgb(var(--color-secondary));
+  --foreground: rgb(var(--color-primary));
 }
 
 * {
@@ -31,14 +22,14 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-charcoal);
+  background: rgb(var(--color-secondary));
+  color: rgb(var(--color-primary));
   font-family: var(--font-sans);
   -webkit-overflow-scrolling: touch;
   overflow-x: hidden;
 }
 
-/* ─── Typography Utilities ─── */
+
 .font-serif {
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-synthesis-weight: none;
@@ -48,7 +39,7 @@ body {
   font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-/* ─── Slow Ken Burns Hero Drift ─── */
+
 @keyframes slowKenBurns {
   0% {
     transform: scale(1.01);
@@ -62,7 +53,7 @@ body {
   animation: slowKenBurns 14s ease-out forwards;
 }
 
-/* ─── Hide Horizontal Scrollbar for Lookbooks ─── */
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -71,32 +62,32 @@ body {
   scrollbar-width: none;
 }
 
-/* ─── Editorial brass accent hairline ─── */
-.gold-line::after {
+
+.accent-line::after {
   content: "";
   display: block;
   width: 44px;
   height: 1px;
-  background: var(--color-gold);
+  background: rgb(var(--color-tertiary));
   margin: 0.9rem auto 0;
   opacity: 0.8;
 }
 
-.gold-line-left::after {
+.accent-line-left::after {
   margin-left: 0;
 }
 
-/* ─── Luxury Card Hover ─── */
+
 .card-hover {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .card-hover:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 36px rgba(14,27,42,0.08);
+  box-shadow: 0 12px 36px rgb(var(--color-primary) / 0.08);
 }
 
-/* ─── Image Zoom Hover ─── */
+
 .img-zoom {
   overflow: hidden;
 }
@@ -109,7 +100,7 @@ body {
   transform: scale(1.05);
 }
 
-/* ─── Scroll Reveal Base ─── */
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -121,31 +112,31 @@ body {
   transform: translateY(0);
 }
 
-/* ─── Scrollbar Styling ─── */
+
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0ede7;
+  background: rgb(var(--color-secondary));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: rgb(var(--color-tertiary));
   border-radius: 3px;
 }
 
-/* ─── Prose Overrides for Blog Content ─── */
+
 .prose h1, .prose h2, .prose h3, .prose h4 {
   font-family: var(--font-serif);
-  color: var(--color-charcoal);
+  color: rgb(var(--color-primary));
 }
 
 .prose a {
-  color: var(--color-gold-dark);
+  color: rgb(var(--color-primary));
 }
 
-/* ─── Admin Sidebar ─── */
+
 .admin-nav-link {
   display: flex;
   align-items: center;
@@ -154,23 +145,23 @@ body {
   border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #6b7280;
+  color: rgb(var(--color-tertiary));
   transition: all 0.15s ease;
 }
 
 .admin-nav-link:hover,
 .admin-nav-link.active {
-  background: #faf8f5;
-  color: var(--color-charcoal);
+  background: rgb(var(--color-secondary));
+  color: rgb(var(--color-primary));
 }
 
 .admin-nav-link.active {
-  background: linear-gradient(135deg, rgba(200,169,106,0.15), rgba(200,169,106,0.05));
-  color: var(--color-gold-dark);
-  border-left: 3px solid var(--color-gold);
+  background: linear-gradient(135deg, rgba(0,0,0,0.08), rgba(0,0,0,0.03));
+  color: rgb(var(--color-primary));
+  border-left: 3px solid rgb(var(--color-primary));
 }
 
-/* ─── Reveal Card (CSS animation for server components) ─── */
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;

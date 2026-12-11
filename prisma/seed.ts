@@ -11,7 +11,6 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Seeding White House Hotel database...");
 
-  // ─── Admin User ────────────────────────────────────────────────────────────
   const passwordHash = await bcrypt.hash("Admin@2025!", 12);
   const admin = await prisma.user.upsert({
     where: { email: "admin@whitehousehotel.lk" },
@@ -25,7 +24,6 @@ async function main() {
   });
   console.log("✅ Admin user:", admin.email);
 
-  // ─── Menu Categories ───────────────────────────────────────────────────────
   const categoryData = [
     { name: "Rice", slug: "rice", sortOrder: 1 },
     { name: "Seafood", slug: "seafood", sortOrder: 2 },
@@ -46,7 +44,6 @@ async function main() {
   }
   console.log("✅ Menu categories seeded");
 
-  // ─── Dietary Tags ──────────────────────────────────────────────────────────
   const tags = [
     { name: "Halal", slug: "halal", color: "#10B981" },
     { name: "Vegetarian", slug: "vegetarian", color: "#8B5CF6" },
@@ -63,7 +60,6 @@ async function main() {
   }
   console.log("✅ Dietary tags seeded");
 
-  // ─── Wedding Packages ──────────────────────────────────────────────────────
   const weddingPackages = [
     {
       name: "Pearl Package",
@@ -89,7 +85,7 @@ async function main() {
       slug: "royal-package",
       description: "The ultimate luxury wedding experience for grand celebrations.",
       price: 295000,
-      capacity: 500,
+      capacity: 250,
       includedServices: ["Grand buffet", "Premium decoration", "Professional sound & lights", "Bridal suite", "Photography team", "Full-day booking", "Valet parking", "Wedding coordinator", "Cake"],
       sortOrder: 3,
     },
@@ -98,13 +94,12 @@ async function main() {
   for (const pkg of weddingPackages) {
     await prisma.weddingPackage.upsert({
       where: { slug: pkg.slug },
-      update: {},
+      update: { capacity: pkg.capacity },
       create: pkg,
     });
   }
   console.log("✅ Wedding packages seeded");
 
-  // ─── Testimonials ──────────────────────────────────────────────────────────
   const testimonials = [
     { author: "Priya Jayawardena", role: "Wedding Client", content: "Our wedding at White House was absolutely magical. Every detail was perfection!", rating: 5, sortOrder: 1 },
     { author: "Chamara Perera", role: "Regular Diner", content: "The dining experience here is unmatched. The seafood platter is extraordinary.", rating: 5, sortOrder: 2 },
@@ -116,11 +111,10 @@ async function main() {
   }
   console.log("✅ Testimonials seeded");
 
-  // ─── Services ──────────────────────────────────────────────────────────────
   const services = [
     { name: "Restaurant Dining", slug: "restaurant-dining", description: "Elevated dining with 200+ menu items.", features: ["200+ menu items", "Private dining rooms", "Halal certified", "Kids menu"], ctaLabel: "View Menu", ctaHref: "/menu", sortOrder: 1 },
     { name: "Hotel Accommodation", slug: "hotel-accommodation", description: "Luxuriously appointed rooms and suites.", features: ["Deluxe and suite rooms", "Room service 24/7", "High-speed Wi-Fi", "Concierge"], ctaLabel: "Book a Room", ctaHref: "/contact", sortOrder: 2 },
-    { name: "Wedding Hall", slug: "wedding-hall", description: "Breathtaking halls for up to 500 guests.", features: ["Hall for 500 guests", "Dedicated coordinator", "Custom décor", "In-house catering"], ctaLabel: "Explore", ctaHref: "/wedding", sortOrder: 3 },
+    { name: "Wedding Hall", slug: "wedding-hall", description: "Breathtaking halls for up to 250 guests.", features: ["Hall for 250 guests", "Dedicated coordinator", "Custom décor", "In-house catering"], ctaLabel: "Explore", ctaHref: "/wedding", sortOrder: 3 },
   ];
 
   for (const svc of services) {
@@ -132,7 +126,6 @@ async function main() {
   }
   console.log("✅ Services seeded");
 
-  // ─── Menu Items ────────────────────────────────────────────────────────────
   const categories = await prisma.menuCategory.findMany();
   const getCatId = (slug: string) => categories.find(c => c.slug === slug)?.id;
 

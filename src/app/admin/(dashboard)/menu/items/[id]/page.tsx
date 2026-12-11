@@ -20,20 +20,20 @@ export default async function EditMenuItemPage({
 
   return (
     <div className="max-w-2xl">
-      <Link href="/admin/menu/items" className="inline-flex items-center gap-2 text-gray-500 hover:text-gold text-sm mb-6">
+      <Link href="/admin/menu/items" className="inline-flex items-center gap-2 text-tertiary hover:text-primary text-sm mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Menu Items
       </Link>
 
-      <h1 className="font-serif text-2xl font-bold text-charcoal mb-8">Edit Menu Item: {item.name}</h1>
+      <h1 className="font-serif text-2xl font-bold text-primary mb-8">Edit Menu Item: {item.name}</h1>
 
-      <div className="bg-white rounded shadow-sm border border-gray-100 p-8 space-y-6">
-        <p className="text-gray-500 text-sm">
+      <div className="bg-secondary rounded shadow-sm border border-tertiary p-8 space-y-6">
+        <p className="text-tertiary text-sm">
           Editing functionality is currently being implemented. 
-          The item ID is: <span className="font-mono text-charcoal">{item.id}</span>
+          The item ID is: <span className="font-mono text-primary">{item.id}</span>
         </p>
         
-        {/* We would place a Client Component form here, passing the initial 'item' data */}
-        <div className="p-4 bg-gray-50 rounded border border-gray-100">
+        
+        <div className="p-4 bg-secondary rounded border border-tertiary">
            <pre className="text-xs overflow-auto">{JSON.stringify(item, null, 2)}</pre>
         </div>
       </div>

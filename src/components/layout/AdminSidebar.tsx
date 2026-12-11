@@ -50,22 +50,22 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 shrink-0 bg-white border-r border-gray-100 min-h-screen flex flex-col">
-      {/* Logo */}
-      <div className="px-6 py-5 border-b border-gray-100">
+    <aside className="w-64 shrink-0 bg-secondary border-r border-tertiary min-h-screen flex flex-col">
+      
+      <div className="px-6 py-5 border-b border-tertiary">
         <Link href="/admin" className="flex flex-col items-start gap-2">
           <BrandLogo size="sm" />
-          <span className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 font-semibold">
+          <span className="text-[10px] uppercase tracking-[0.22em] text-tertiary font-semibold">
             Admin Panel
           </span>
         </Link>
       </div>
 
-      {/* Navigation */}
+      
       <nav className="flex-1 px-3 py-4 overflow-y-auto">
         {navGroups.map((group) => (
           <div key={group.label} className="mb-6">
-            <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-tertiary">
               {group.label}
             </p>
             {group.items.map((item) => {
@@ -89,8 +89,8 @@ export function AdminSidebar() {
         ))}
       </nav>
 
-      {/* Footer */}
-      <div className="px-3 py-4 border-t border-gray-100 space-y-1">
+      
+      <div className="px-3 py-4 border-t border-tertiary space-y-1">
         <Link href="/" className="admin-nav-link">
           <Settings className="w-4 h-4" />
           View Website

@@ -32,7 +32,7 @@ const precinctChapters = [
   {
     href: "/wedding",
     shortLabel: "Weddings",
-    title: "The 500-Guest Ballroom",
+    title: "The 250-Guest Ballroom",
     subtitle: "Botanical & chandelier wedding receptions",
     index: "02",
     image: "/images/IMG_0998.PNG",
@@ -107,7 +107,7 @@ export function Navbar() {
 
   return (
     <>
-      {/* Floating Monochrome Black & White Luxury Hotel Masthead */}
+      
       <div
         className={cn(
           "fixed inset-x-0 z-50 px-3 sm:px-6 transition-all duration-300 pointer-events-none",
@@ -116,15 +116,15 @@ export function Navbar() {
       >
         <header
           className={cn(
-            "pointer-events-auto max-w-7xl mx-auto transition-all duration-300 bg-[#0A0D10]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_55px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)]",
+            "pointer-events-auto max-w-7xl mx-auto transition-all duration-300 bg-primary/95 backdrop-blur-2xl border border-secondary/15 shadow-lg",
             isScrolled && !drawerOpen
-              ? "rounded-full px-4 sm:px-6 py-2"
+              ? "rounded-xl px-4 sm:px-6 py-2"
               : "rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3"
           )}
         >
-          {/* 3-Column Non-Overlapping Architectural Grid */}
+          
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
-            {/* LEFT WING: Interactive Explore Trigger + Core Precinct Trio */}
+            
             <div className="flex items-center justify-self-start gap-3.5 xl:gap-5">
               <button
                 type="button"
@@ -134,16 +134,16 @@ export function Navbar() {
                 className={cn(
                   "group inline-flex items-center gap-2 rounded-full border px-3 sm:px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-all duration-300 shrink-0",
                   drawerOpen
-                    ? "bg-white border-white text-[#0A0D10]"
-                    : "bg-white/5 hover:bg-white/12 border-white/20 text-white"
+                    ? "bg-secondary border-secondary text-primary"
+                    : "bg-secondary/5 hover:bg-secondary/12 border-secondary/20 text-secondary"
                 )}
               >
                 {drawerOpen ? (
                   <X className="w-3.5 h-3.5" />
                 ) : (
                   <span className="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
-                    <span className="h-[1.5px] w-full bg-white rounded-full transition-all group-hover:w-2.5" />
-                    <span className="h-[1.5px] w-2.5 bg-white/70 rounded-full transition-all group-hover:w-full" />
+                    <span className="h-[1.5px] w-full bg-secondary rounded-full transition-all group-hover:w-2.5" />
+                    <span className="h-[1.5px] w-2.5 bg-secondary/70 rounded-full transition-all group-hover:w-full" />
                   </span>
                 )}
                 <span className="hidden sm:inline">
@@ -164,13 +164,13 @@ export function Navbar() {
                       onClick={() => setDrawerOpenPath(null)}
                       className={cn(
                         "relative py-1 text-[11px] uppercase tracking-[0.18em] font-medium whitespace-nowrap transition-colors duration-200 group",
-                        active ? "text-white" : "text-white/70 hover:text-white"
+                        active ? "text-secondary" : "text-secondary/70 hover:text-secondary"
                       )}
                     >
                       {link.shortLabel}
                       <span
                         className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-px bg-white transition-transform duration-300 origin-center",
+                          "absolute inset-x-0 -bottom-0.5 h-px bg-secondary transition-transform duration-300 origin-center",
                           active
                             ? "scale-x-100"
                             : "scale-x-0 group-hover:scale-x-100"
@@ -182,12 +182,12 @@ export function Navbar() {
               </nav>
             </div>
 
-            {/* CENTERPIECE: Monochrome White Official Logo */}
+            
             <Link
               href="/"
               onClick={() => setDrawerOpenPath(null)}
               aria-label="White House Hotel & Family Restaurant Home"
-              className="justify-self-center shrink-0 px-4 sm:px-7 xl:px-9 lg:border-x lg:border-white/15 transition-opacity duration-200 hover:opacity-90"
+              className="justify-self-center shrink-0 px-4 sm:px-7 xl:px-9 transition-opacity duration-200 hover:opacity-90"
             >
               <BrandLogo
                 light
@@ -197,7 +197,7 @@ export function Navbar() {
               />
             </Link>
 
-            {/* RIGHT WING: Editorial Links (xl+) + Direct Phone + Crisp Monochrome White Reserve Capsule */}
+            
             <div className="flex items-center justify-self-end gap-2.5 sm:gap-3.5 xl:gap-5">
               <nav
                 className="hidden xl:flex items-center gap-5"
@@ -214,13 +214,13 @@ export function Navbar() {
                       onClick={() => setDrawerOpenPath(null)}
                       className={cn(
                         "relative py-1 text-[11px] uppercase tracking-[0.18em] font-medium whitespace-nowrap transition-colors duration-200 group",
-                        active ? "text-white" : "text-white/70 hover:text-white"
+                        active ? "text-secondary" : "text-secondary/70 hover:text-secondary"
                       )}
                     >
                       {link.shortLabel}
                       <span
                         className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-px bg-white transition-transform duration-300 origin-center",
+                          "absolute inset-x-0 -bottom-0.5 h-px bg-secondary transition-transform duration-300 origin-center",
                           active
                             ? "scale-x-100"
                             : "scale-x-0 group-hover:scale-x-100"
@@ -235,7 +235,7 @@ export function Navbar() {
                 href="tel:0716009100"
                 title="Concierge Desk: 071 600 9100"
                 aria-label="Call Concierge Desk 071 600 9100"
-                className="hidden md:inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/12 text-white px-3 py-2 text-[11px] font-medium tracking-wide whitespace-nowrap transition-colors shrink-0"
+                className="hidden md:inline-flex items-center gap-2 rounded-full border border-secondary/20 bg-secondary/5 hover:bg-secondary/12 text-secondary px-3 py-2 text-[11px] font-medium tracking-wide whitespace-nowrap transition-colors shrink-0"
               >
                 <Phone className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden lg:inline xl:hidden">071 600 9100</span>
@@ -244,7 +244,7 @@ export function Navbar() {
               <Link
                 href="/contact#booking-form"
                 onClick={() => setDrawerOpenPath(null)}
-                className="inline-flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-neutral-200 text-[#0A0D10] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 sm:px-5 py-2.5 rounded-full whitespace-nowrap shadow-[0_6px_20px_rgba(255,255,255,0.14)] transition-all duration-300 shrink-0 group"
+                className="inline-flex items-center gap-1.5 sm:gap-2 bg-secondary hover:bg-tertiary/10 text-primary text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] px-3.5 sm:px-5 py-2.5 rounded-full whitespace-nowrap shadow-lg transition-all duration-300 shrink-0 group"
               >
                 <span>Reserve</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -252,7 +252,7 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Interactive Australian Luxury Hotel Mega-Curtain */}
+          
           <AnimatePresence>
             {drawerOpen && (
               <motion.div
@@ -262,13 +262,13 @@ export function Navbar() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="pt-6 mt-4 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-3 max-h-[78vh] overflow-y-auto no-scrollbar">
-                  {/* Left: Editorial Numbered Chapter Index */}
+                <div className="pt-6 mt-4 border-t border-secondary/15 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-3 max-h-[78vh] overflow-y-auto no-scrollbar">
+                  
                   <div className="lg:col-span-7 space-y-1">
-                    <p className="text-[10px] uppercase tracking-[0.28em] text-white/55 font-semibold mb-3">
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-secondary/55 font-semibold mb-3">
                       The Precinct Directory
                     </p>
-                    <div className="divide-y divide-white/10">
+                    <div className="divide-y divide-secondary/10">
                       {[
                         ...precinctChapters,
                         {
@@ -291,7 +291,7 @@ export function Navbar() {
                             className="group py-3 flex items-center justify-between gap-4 transition-colors"
                           >
                             <div className="flex items-baseline gap-4 min-w-0">
-                              <span className="text-[10.5px] font-semibold tracking-[0.2em] text-white/45 tabular-nums shrink-0">
+                              <span className="text-[10.5px] font-semibold tracking-[0.2em] text-secondary/45 tabular-nums shrink-0">
                                 {chapter.index}
                               </span>
                               <div className="min-w-0">
@@ -299,18 +299,18 @@ export function Navbar() {
                                   className={cn(
                                     "font-serif text-2xl sm:text-3xl leading-tight transition-colors truncate",
                                     active
-                                      ? "italic text-white"
-                                      : "text-white/85 group-hover:text-white"
+                                      ? "italic text-secondary"
+                                      : "text-secondary/85 group-hover:text-secondary"
                                   )}
                                 >
                                   {chapter.title}
                                 </p>
-                                <p className="text-xs text-white/50 font-light truncate hidden sm:block">
+                                <p className="text-xs text-secondary/50 font-light truncate hidden sm:block">
                                   {chapter.subtitle}
                                 </p>
                               </div>
                             </div>
-                            <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/60 group-hover:border-white group-hover:bg-white group-hover:text-[#0A0D10] transition-all shrink-0">
+                            <span className="w-8 h-8 rounded-full border border-secondary/15 flex items-center justify-center text-secondary/60 group-hover:border-secondary group-hover:bg-secondary group-hover:text-primary transition-all shrink-0">
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </span>
                           </Link>
@@ -319,9 +319,9 @@ export function Navbar() {
                     </div>
                   </div>
 
-                  {/* Right: Live Hover Photo Preview & Concierge Card */}
+                  
                   <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                    <div className="hidden lg:block relative aspect-[16/10] rounded-xl overflow-hidden border border-white/15 bg-[#141A20]">
+                    <div className="hidden lg:block relative aspect-[16/10] rounded-xl overflow-hidden border border-secondary/15 bg-primary">
                       <AnimatePresence mode="sync">
                         <motion.div
                           key={hoveredChapter.href}
@@ -340,24 +340,24 @@ export function Navbar() {
                           />
                         </motion.div>
                       </AnimatePresence>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D10]/90 via-[#0A0D10]/20 to-transparent p-4 flex flex-col justify-end">
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-white/70 font-semibold">
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent p-4 flex flex-col justify-end">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-secondary/70 font-semibold">
                           Chapter {hoveredChapter.index} · Preview
                         </span>
-                        <p className="font-serif italic text-xl text-white">
+                        <p className="font-serif italic text-xl text-secondary">
                           {hoveredChapter.title}
                         </p>
                       </div>
                     </div>
 
-                    {/* Concierge Credentials Box */}
-                    <div className="rounded-xl bg-white/5 border border-white/10 p-4 sm:p-5 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] uppercase tracking-[0.18em] text-white/85 font-semibold">
+                    
+                    <div className="rounded-xl bg-secondary/5 border border-secondary/10 p-4 sm:p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] uppercase tracking-[0.18em] text-secondary/85 font-semibold">
                         <span className="inline-flex items-center gap-1.5">
                           <ShieldCheck className="w-3.5 h-3.5" />
                           100% Halal &amp; Natural
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-white/65">
+                        <span className="inline-flex items-center gap-1.5 text-secondary/65">
                           <Clock className="w-3.5 h-3.5" />
                           6 AM – 11 PM
                         </span>
@@ -366,7 +366,7 @@ export function Navbar() {
                       <div className="grid grid-cols-2 gap-2.5 pt-1">
                         <a
                           href="tel:0716009100"
-                          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 hover:border-white py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold text-white transition-colors"
+                          className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary/20 hover:border-secondary py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold text-secondary transition-colors"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>071 600 9100</span>
@@ -374,10 +374,10 @@ export function Navbar() {
                         <Link
                           href="/wedding"
                           onClick={() => setDrawerOpenPath(null)}
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#0A0D10] hover:bg-neutral-200 py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold transition-colors"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-primary hover:bg-tertiary/10 py-2.5 px-3 text-[11px] uppercase tracking-[0.15em] font-semibold transition-colors"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
-                          <span>500-Pax Hall</span>
+                          <span>250-Pax Hall</span>
                         </Link>
                       </div>
                     </div>
@@ -389,26 +389,26 @@ export function Navbar() {
         </header>
       </div>
 
-      {/* Persistent Mobile Thumb-Zone Action Bar (Monochrome B&W) */}
+      
       <div className="md:hidden fixed bottom-3 inset-x-4 z-40">
-        <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/20 rounded-full shadow-2xl grid grid-cols-3 divide-x divide-white/10 overflow-hidden">
+        <div className="bg-primary/95 backdrop-blur-xl border border-secondary/20 rounded-full shadow-2xl grid grid-cols-3 divide-x divide-secondary/10 overflow-hidden">
           <Link
             href="/menu"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-white/90 hover:text-white"
+            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-secondary/90 hover:text-secondary"
           >
-            <Utensils className="w-3.5 h-3.5 text-white/75" />
+            <Utensils className="w-3.5 h-3.5 text-secondary/75" />
             <span>Dine</span>
           </Link>
           <Link
             href="/wedding"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-white/90 hover:text-white"
+            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-secondary/90 hover:text-secondary"
           >
-            <Heart className="w-3.5 h-3.5 text-white/75" />
+            <Heart className="w-3.5 h-3.5 text-secondary/75" />
             <span>Weddings</span>
           </Link>
           <Link
             href="/contact#booking-form"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-semibold bg-white text-[#0A0D10]"
+            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-semibold bg-secondary text-primary"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Reserve</span>

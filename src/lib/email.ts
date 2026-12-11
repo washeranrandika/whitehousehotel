@@ -1,5 +1,11 @@
 import nodemailer from "nodemailer";
 
+const emailColors = {
+  primary: "#000000",
+  secondary: "#FFFFFF",
+  tertiary: "#555555",
+};
+
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -37,19 +43,19 @@ export async function sendThankYouEmail(data: ContactData) {
       <meta charset="utf-8">
       <title>Thank you for contacting White House Hotel</title>
       <style>
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f7f7f7; margin: 0; padding: 20px; color: #333333; }
-        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-        .header { background-color: #1a1a1a; color: #d4af37; text-align: center; padding: 30px 20px; }
-        .header h1 { margin: 0; font-size: 24px; letter-spacing: 1px; font-weight: 700; color: #d4af37; }
-        .header p { margin: 5px 0 0 0; font-size: 13px; color: #cccccc; text-transform: uppercase; tracking: 2px; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: ${emailColors.secondary}; margin: 0; padding: 20px; color: ${emailColors.tertiary}; }
+        .container { max-width: 600px; margin: 0 auto; background: ${emailColors.secondary}; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid ${emailColors.secondary}; }
+        .header { background-color: ${emailColors.primary}; color: ${emailColors.secondary}; text-align: center; padding: 30px 20px; }
+        .header h1 { margin: 0; font-size: 24px; letter-spacing: 1px; font-weight: 700; color: ${emailColors.secondary}; }
+        .header p { margin: 5px 0 0 0; font-size: 13px; color: ${emailColors.secondary}; text-transform: uppercase; tracking: 2px; }
         .content { padding: 30px 25px; line-height: 1.6; }
-        .greeting { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 15px; }
-        .message-box { background: #fafafa; border-left: 4px solid #d4af37; padding: 15px; margin: 20px 0; border-radius: 4px; font-style: italic; color: #555; }
+        .greeting { font-size: 18px; font-weight: 600; color: ${emailColors.primary}; margin-bottom: 15px; }
+        .message-box { background: ${emailColors.secondary}; border-left: 4px solid ${emailColors.tertiary}; padding: 15px; margin: 20px 0; border-radius: 4px; font-style: italic; color: ${emailColors.tertiary}; }
         .details-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        .details-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
-        .details-table tr td:first-child { font-weight: 600; color: #555; width: 35%; }
-        .footer { background: #1a1a1a; color: #999999; text-align: center; padding: 20px; font-size: 12px; }
-        .footer a { color: #d4af37; text-decoration: none; }
+        .details-table td { padding: 10px; border-bottom: 1px solid ${emailColors.secondary}; font-size: 14px; }
+        .details-table tr td:first-child { font-weight: 600; color: ${emailColors.tertiary}; width: 35%; }
+        .footer { background: ${emailColors.primary}; color: ${emailColors.secondary}; text-align: center; padding: 20px; font-size: 12px; }
+        .footer a { color: ${emailColors.secondary}; text-decoration: none; }
       </style>
     </head>
     <body>
@@ -119,12 +125,12 @@ export async function sendAdminNotificationEmail(data: ContactData) {
     <head>
       <meta charset="utf-8">
       <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
-        .card { background: white; padding: 25px; border-radius: 8px; border-top: 4px solid #d4af37; max-width: 600px; margin: 0 auto; }
-        h2 { margin-top: 0; color: #333; }
+        body { font-family: Arial, sans-serif; background-color: ${emailColors.secondary}; padding: 20px; }
+        .card { background: ${emailColors.secondary}; padding: 25px; border-radius: 8px; border-top: 4px solid ${emailColors.tertiary}; max-width: 600px; margin: 0 auto; }
+        h2 { margin-top: 0; color: ${emailColors.tertiary}; }
         .field { margin-bottom: 12px; }
-        .label { font-weight: bold; color: #555; display: inline-block; width: 120px; }
-        .message { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-top: 15px; border: 1px solid #e9ecef; white-space: pre-wrap; }
+        .label { font-weight: bold; color: ${emailColors.tertiary}; display: inline-block; width: 120px; }
+        .message { background: ${emailColors.secondary}; padding: 15px; border-radius: 6px; margin-top: 15px; border: 1px solid ${emailColors.secondary}; white-space: pre-wrap; }
       </style>
     </head>
     <body>

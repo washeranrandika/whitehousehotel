@@ -3,9 +3,10 @@ import Image from "next/image";
 import { GalleryClient, type LookbookItem } from "./GalleryClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Visual Lookbook & Gallery",
   description:
-    "Explore the sunlit architecture, garden patio, 500-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Restaurant.",
+    "Explore the sunlit architecture, garden patio, 250-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Restaurant.",
 };
 
 const lookbookItems: LookbookItem[] = [
@@ -27,7 +28,7 @@ const lookbookItems: LookbookItem[] = [
     id: "3",
     category: "Grand Ballroom",
     label: "Botanical & Marble Grand Ballroom",
-    caption: "Biophilic vertical greenery and recessed lighting hosting up to 500 guests.",
+    caption: "Biophilic vertical greenery and recessed lighting hosting up to 250 guests.",
     src: "/images/IMG_0998.PNG",
   },
   {
@@ -91,8 +92,8 @@ const lookbookItems: LookbookItem[] = [
 export default function GalleryPage() {
   return (
     <>
-      {/* Lookbook Hero */}
-      <section className="relative bg-[#0D171E] text-[#FAF8F5] pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-[#C5A059]/20">
+      
+      <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/outdoor-patio.jpg"
           alt="White House Hotel & Restaurant Visual Lookbook"
@@ -101,24 +102,24 @@ export default function GalleryPage() {
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D171E] via-[#0D171E]/80 to-[#0D171E]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/50" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
-          <p className="text-[#D4B26E] uppercase tracking-[0.28em] text-[11px] font-semibold">
+          <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
             Visual Archive &amp; Atmosphere
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-[#FAF8F5] leading-[0.98] tracking-[-0.015em]">
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-secondary leading-[0.98] tracking-[-0.015em]">
             The Estate{" "}
-            <span className="italic text-[#E5C88D]">Lookbook.</span>
+            <span className="italic text-secondary">Lookbook.</span>
           </h1>
-          <p className="text-[#FAF8F5]/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
             Click any frame to inspect our sunlit white colonnades, manicured garden
-            lawn, 500-guest ballroom, and natural Halal dishes in full detail.
+            lawn, 250-guest ballroom, and natural Halal dishes in full detail.
           </p>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F5]">
+      <section className="py-16 lg:py-24 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <GalleryClient items={lookbookItems} />
         </div>

@@ -38,64 +38,60 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0D171E] text-[#FAF8F5]/80 border-t border-[#C5A059]/20 pb-20 md:pb-0">
-      {/* Architectural Reservation Invitation */}
-      <div className="border-b border-[#FAF7F2]/10">
+    <footer className="bg-primary text-secondary/80 border-t border-tertiary/15 pb-20 md:pb-0">
+      <div className="border-b border-tertiary/10">
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
           <div className="space-y-4 max-w-2xl">
-            <p className="text-[#D2AF6C] text-[11px] font-semibold uppercase tracking-[0.28em]">
+            <p className="text-secondary text-[11px] font-semibold uppercase tracking-[0.28em]">
               Reservations &amp; Private Enquiries
             </p>
-            <h3 className="font-serif text-4xl md:text-5xl font-normal text-[#FAF7F2] leading-[1.06]">
+            <h3 className="font-serif text-4xl md:text-5xl font-normal text-secondary leading-[1.06]">
               Plan your table, stay, or{" "}
-              <span className="italic text-[#E4C78D]">grand celebration</span>.
+              <span className="italic text-secondary">grand celebration</span>.
             </h3>
-            <p className="text-[#FAF7F2]/65 text-base font-light leading-relaxed">
+            <p className="text-secondary/65 text-base font-light leading-relaxed">
               Speak directly with our hospitality desk to book a dining table, tour the
-              500-guest ballroom, or reserve a boutique suite.
+              250-guest ballroom, or reserve a boutique suite.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 bg-[#D2AF6C] hover:bg-[#DFC186] text-[#0E1B2A] font-semibold px-7 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
+              className="inline-flex items-center gap-2.5 bg-secondary hover:bg-tertiary/10 text-primary font-semibold px-7 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
             >
               <span>Make a Reservation</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="tel:0716009100"
-              className="inline-flex items-center gap-2 border border-[#FAF7F2]/25 hover:border-[#D2AF6C] text-[#FAF7F2] font-medium px-6 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
+              className="inline-flex items-center gap-2 border border-tertiary/25 hover:border-tertiary text-secondary font-medium px-6 py-4 rounded-full text-xs uppercase tracking-[0.18em] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#D2AF6C]" />
+              <Phone className="w-3.5 h-3.5 text-secondary" />
               <span>071 600 9100</span>
             </a>
           </div>
         </div>
       </div>
-
-      {/* Directory Columns */}
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
-          {/* Col 1: Brand Identity */}
           <div className="lg:col-span-4 space-y-6">
             <Link href="/" className="inline-block">
               <BrandLogo light size="lg" />
             </Link>
 
-            <p className="text-[#FAF7F2]/65 text-sm leading-relaxed font-light max-w-sm">
-              Sri Lanka&apos;s landmark destination for wholesome fine dining, 500-guest
+            <p className="text-secondary/65 text-sm leading-relaxed font-light max-w-sm">
+              Sri Lanka&apos;s landmark destination for wholesome fine dining, 250-guest
               wedding celebrations, and boutique hotel stays. Owned &amp; guided by Mr.
               Tikiri Kumara since 2009.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 border border-[#FAF7F2]/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-[#D2AF6C]">
+              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-secondary">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 100% Halal Certified
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-[#FAF7F2]/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-[#D2AF6C]">
+              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-secondary">
                 <Award className="w-3.5 h-3.5" />
                 Est. 2009
               </span>
@@ -111,17 +107,15 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-sm border border-[#FAF7F2]/15 hover:border-[#D2AF6C] hover:bg-[#D2AF6C] text-[#FAF7F2]/70 hover:text-[#0E1B2A] flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-sm border border-tertiary/15 hover:border-tertiary hover:bg-tertiary/10 text-secondary/70 hover:text-primary flex items-center justify-center transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
           </div>
-
-          {/* Col 2: Navigation */}
           <div className="lg:col-span-3 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#D2AF6C] pb-3 border-b border-[#FAF7F2]/10">
+            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Explore
             </h4>
             <ul className="space-y-3">
@@ -129,71 +123,67 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#FAF7F2]/70 hover:text-[#FAF7F2] transition-colors inline-flex items-center gap-2 group"
+                    className="text-sm text-secondary/70 hover:text-secondary transition-colors inline-flex items-center gap-2 group"
                   >
-                    <span className="w-3 h-px bg-[#D2AF6C]/50 group-hover:w-5 group-hover:bg-[#D2AF6C] transition-all" />
+                    <span className="w-3 h-px bg-secondary/50 group-hover:w-5 group-hover:bg-tertiary/10 transition-all" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Col 3: Opening Hours */}
           <div className="lg:col-span-2 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#D2AF6C] pb-3 border-b border-[#FAF7F2]/10">
+            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Hours
             </h4>
             <dl className="space-y-4 text-xs">
-              <div className="pb-3 border-b border-[#FAF7F2]/8">
-                <dt className="text-[#FAF7F2]/50 uppercase tracking-[0.14em] mb-1">
+              <div className="pb-3 border-b border-tertiary/8">
+                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
                   Mon – Fri
                 </dt>
-                <dd className="text-[#FAF7F2] font-medium">6:00 AM – 11:00 PM</dd>
+                <dd className="text-secondary font-medium">6:00 AM – 11:00 PM</dd>
               </div>
-              <div className="pb-3 border-b border-[#FAF7F2]/8">
-                <dt className="text-[#FAF7F2]/50 uppercase tracking-[0.14em] mb-1">
+              <div className="pb-3 border-b border-tertiary/8">
+                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
                   Saturday
                 </dt>
-                <dd className="text-[#FAF7F2] font-medium">6:00 AM – 12:00 AM</dd>
+                <dd className="text-secondary font-medium">6:00 AM – 12:00 AM</dd>
               </div>
               <div>
-                <dt className="text-[#FAF7F2]/50 uppercase tracking-[0.14em] mb-1">
+                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
                   Sunday
                 </dt>
-                <dd className="text-[#FAF7F2] font-medium">7:00 AM – 11:00 PM</dd>
+                <dd className="text-secondary font-medium">7:00 AM – 11:00 PM</dd>
               </div>
             </dl>
           </div>
-
-          {/* Col 4: Contact */}
           <div className="lg:col-span-3 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#D2AF6C] pb-3 border-b border-[#FAF7F2]/10">
+            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Visit &amp; Contact
             </h4>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#D2AF6C] mt-0.5 shrink-0" />
-                <span className="text-[#FAF7F2]/75 leading-relaxed text-xs">
+                <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
+                <span className="text-secondary/75 leading-relaxed text-xs">
                   White House Hotel &amp; Restaurant
                   <br />
                   Main Street, Sri Lanka
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#D2AF6C] shrink-0" />
+                <Phone className="w-4 h-4 text-secondary shrink-0" />
                 <a
                   href="tel:0716009100"
-                  className="text-xs text-[#FAF7F2]/80 hover:text-[#D2AF6C] font-medium transition-colors"
+                  className="text-xs text-secondary/80 hover:text-secondary font-medium transition-colors"
                 >
                   071 600 9100
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#D2AF6C] shrink-0" />
+                <Mail className="w-4 h-4 text-secondary shrink-0" />
                 <a
                   href="mailto:sheranrandika@gmail.com"
-                  className="text-xs text-[#FAF7F2]/80 hover:text-[#D2AF6C] font-medium transition-colors"
+                  className="text-xs text-secondary/80 hover:text-secondary font-medium transition-colors"
                 >
                   sheranrandika@gmail.com
                 </a>
@@ -202,19 +192,17 @@ export function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Legal Strip */}
-      <div className="border-t border-[#FAF7F2]/10 bg-[#081016]">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] tracking-[0.12em] uppercase text-[#FAF7F2]/50">
+      <div className="border-t border-tertiary/10 bg-primary">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] tracking-[0.12em] uppercase text-secondary/50">
           <p>
             &copy; {new Date().getFullYear()} White House Hotel &amp; Restaurant. All
             rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-[#D2AF6C] transition-colors">
+            <Link href="/privacy" className="hover:text-secondary transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-[#D2AF6C] transition-colors">
+            <Link href="/terms" className="hover:text-secondary transition-colors">
               Terms of Service
             </Link>
           </div>

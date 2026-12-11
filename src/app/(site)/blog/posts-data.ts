@@ -29,7 +29,7 @@ export const JOURNAL_POSTS: JournalArticle[] = [
   {
     id: "2",
     slug: "planning-perfect-wedding-hall",
-    title: "Choreographing a 500-Guest Ballroom Reception",
+    title: "Choreographing a 250-Guest Ballroom Reception",
     excerpt:
       "From guest arrival under white colonnades to warm chandelier lighting, our events team shares timeless spatial planning notes.",
     category: "Venue Guide",
@@ -37,7 +37,7 @@ export const JOURNAL_POSTS: JournalArticle[] = [
     author: "White House Events Team",
     isFeatured: false,
     coverImage: "/images/IMG_0998.PNG",
-    content: `<p>Hosting 300 to 500 guests requires far more than floor area — it demands intuitive spatial flow so elders, families, and the bridal party feel comfortable at every moment.</p><h2>1. Separate Arrival, Reception &amp; Buffet Zones</h2><p>At White House, guests step from our 200-car courtyard beneath sunlit white colonnades directly into the dedicated Wedding Hall entrance. Keeping the silver-service buffet in our adjacent chandelier promenade ensures the main marble ballroom stays serene and uncluttered for photographs.</p><h2>2. Sightlines &amp; Acoustic Warmth</h2><p>Arrange round banquet tables with generous 1.8-metre aisles radiating toward the floral stage, allowing effortless service and unobstructed views during Poruwa, Nikah, or toast ceremonies.</p><h2>3. Lighting Transitions</h2><p>Begin with bright architectural daylight washes for the grand entrance, then dim chandeliers to a warm amber glow as dinner opens.</p>`,
+    content: `<p>Hosting 150 to 250 guests requires thoughtful spatial flow so elders, families, and the bridal party feel comfortable at every moment.</p><h2>1. Separate Arrival, Reception &amp; Buffet Zones</h2><p>At White House, guests step from our 200-car courtyard beneath sunlit white colonnades directly into the dedicated Wedding Hall entrance. Keeping the silver-service buffet in our adjacent chandelier promenade ensures the main marble ballroom stays serene and uncluttered for photographs.</p><h2>2. Sightlines &amp; Acoustic Warmth</h2><p>Arrange round banquet tables with generous 1.8-metre aisles radiating toward the floral stage, allowing effortless service and unobstructed views during Poruwa, Nikah, or toast ceremonies.</p><h2>3. Lighting Transitions</h2><p>Begin with bright architectural daylight washes for the grand entrance, then dim chandeliers to a warm amber glow as dinner opens.</p>`,
   },
   {
     id: "3",
@@ -63,7 +63,7 @@ export const JOURNAL_POSTS: JournalArticle[] = [
     author: "White House Concierge",
     isFeatured: false,
     coverImage: "/images/outdoor-patio.jpg",
-    content: `<p>Not every celebration calls for a 500-seat ballroom. Milestone anniversaries, homecomings, and engagement dinners shine brightest in spaces scaled for conversation.</p><h2>Golden Hour on the Garden Lawn</h2><p>Our bougainvillea-framed garden lawn accommodates private family tables beneath crimson parasols — ideal for late-afternoon high tea transitioning into a bespoke sharing dinner.</p><h2>Tailored Family Sharing Menus</h2><p>Work directly with our concierge desk to pre-select signature platters of saffron biryani, garlic butter prawns, and clay-pot curries served family-style at the table.</p>`,
+    content: `<p>Not every celebration calls for a 250-seat ballroom. Milestone anniversaries, homecomings, and engagement dinners shine brightest in spaces scaled for conversation.</p><h2>Golden Hour on the Garden Lawn</h2><p>Our bougainvillea-framed garden lawn accommodates private family tables beneath crimson parasols — ideal for late-afternoon high tea transitioning into a bespoke sharing dinner.</p><h2>Tailored Family Sharing Menus</h2><p>Work directly with our concierge desk to pre-select signature platters of saffron biryani, garlic butter prawns, and clay-pot curries served family-style at the table.</p>`,
   },
   {
     id: "5",
