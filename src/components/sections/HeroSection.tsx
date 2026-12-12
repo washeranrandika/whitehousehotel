@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   BedDouble,
@@ -11,21 +11,36 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
+import heroMansion from "../../../public/images/hero/mansion.jpg";
+import heroGarden from "../../../public/images/hero/garden.jpg";
+import heroBallroom from "../../../public/images/hero/ballroom.jpg";
+import heroKitchen from "../../../public/images/hero/kitchen.jpg";
 
-const heroScenes = [
+interface HeroScene {
+  id: string;
+  index: string;
+  label: string;
+  caption: string;
+  src: StaticImageData;
+  alt: string;
+  objectPosition: string;
+}
+
+const heroScenes: HeroScene[] = [
   {
     id: "mansion",
     index: "01",
     label: "The White House",
     caption:
       "Sunlit white colonnades, pergola terraces & private courtyard grounds",
-    src: "/images/main-1.PNG",
+    src: heroMansion,
     alt: "White House Hotel & Wedding Hall sunlit white architectural facade",
+    objectPosition: "object-[52%_45%] sm:object-center",
   },
   {
     id: "garden",
@@ -33,8 +48,9 @@ const heroScenes = [
     label: "Garden Lawn",
     caption:
       "Unhurried al fresco dining beneath bougainvillea & crimson parasols",
-    src: "/images/outdoor-patio.jpg",
+    src: heroGarden,
     alt: "Al fresco garden lawn dining at White House Hotel",
+    objectPosition: "object-[50%_55%] sm:object-center",
   },
   {
     id: "ballroom",
@@ -42,8 +58,9 @@ const heroScenes = [
     label: "Grand Ballroom",
     caption:
       "Biophilic botanical walls, marble floors & receptions up to 250 guests",
-    src: "/images/IMG_0998.PNG",
+    src: heroBallroom,
     alt: "White House Grand Celebration & Wedding Ballroom",
+    objectPosition: "object-center",
   },
   {
     id: "kitchen",
@@ -51,8 +68,9 @@ const heroScenes = [
     label: "Natural Kitchen",
     caption:
       "200+ Sri Lankan & coastal dishes cooked fresh - 100% Halal, zero additives",
-    src: "/images/food/garlic_butter_prawns_1785926162414.png",
+    src: heroKitchen,
     alt: "Cast-iron Garlic Butter Prawns from the White House Kitchen",
+    objectPosition: "object-[66%_52%] sm:object-center",
   },
 ];
 
@@ -150,43 +168,59 @@ export function HeroSection() {
   return (
     <section className="relative bg-primary text-secondary">
       
-      <div className="relative min-h-[88svh] lg:min-h-[92svh] flex flex-col justify-end overflow-hidden pt-36 lg:pt-44 pb-14 lg:pb-32">
+      <div className="relative min-h-[82svh] sm:min-h-[88svh] lg:min-h-[92svh] flex flex-col justify-end overflow-hidden pt-24 sm:pt-36 lg:pt-44 pb-8 sm:pb-14 lg:pb-32">
         
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={activeScene.id}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={activeScene.src}
-              alt={activeScene.alt}
-              fill
-              priority
-              className="object-cover object-center"
-            />
-          </motion.div>
-        </AnimatePresence>
+        {heroScenes.map((scene, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <motion.div
+              key={scene.id}
+              initial={false}
+              animate={{
+                opacity: isActive ? 1 : 0,
+                scale: isActive ? 1 : 1.015,
+              }}
+              transition={{
+                opacity: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+              }}
+              aria-hidden={!isActive}
+              className={cn(
+                "absolute inset-0 will-change-[opacity,transform]",
+                isActive ? "z-[1]" : "z-0 pointer-events-none",
+              )}
+            >
+              <Image
+                src={scene.src}
+                alt={scene.alt}
+                fill
+                sizes="100vw"
+                quality={95}
+                placeholder="blur"
+                preload={idx === 0}
+                loading={idx === 0 ? undefined : "eager"}
+                className={cn("object-cover", scene.objectPosition)}
+              />
+            </motion.div>
+          );
+        })}
 
         
         <div
-          className="absolute inset-0 bg-gradient-to-r from-primary/50 via-primary/25 to-primary/15"
+          className="absolute inset-0 z-[2] bg-gradient-to-r from-primary/50 via-primary/25 to-primary/15"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent"
+          className="absolute inset-0 z-[2] bg-gradient-to-t from-primary via-primary/30 to-transparent"
           aria-hidden="true"
         />
 
         
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-end">
             
-            <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-3 px-4 py-1.5">
+            <div className="lg:col-span-8 space-y-4 sm:space-y-6">
+              <div className="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 sm:py-1.5">
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                 <span className="text-[11px] uppercase tracking-[0.22em] font-medium text-secondary/95">
                   Est. 2009 · 100% Natural &amp; Halal Certified
@@ -213,7 +247,7 @@ export function HeroSection() {
               </p>
 
               
-              <div className="flex flex-wrap items-center gap-6 pt-1">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-6 pt-0.5 sm:pt-1">
                 <LinkButton
                   variant="outlineInverse"
                   size="md"
@@ -232,7 +266,7 @@ export function HeroSection() {
 
             
             <div className="lg:col-span-4 lg:pb-1">
-              <div className="bg-primary/65 backdrop-blur-md border border-secondary/15 rounded-xl p-5 space-y-4">
+              <div className="bg-primary/65 backdrop-blur-md border border-secondary/15 rounded-xl p-4 sm:p-5 space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.22em] text-secondary">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
                     <Sparkles className="w-3 h-3" />
@@ -286,14 +320,14 @@ export function HeroSection() {
       </div>
 
       
-      <div className="relative z-20 bg-secondary text-primary px-6 pb-8 lg:pb-0">
+      <div className="relative z-20 bg-secondary text-primary px-4 sm:px-6 pt-4 sm:pt-0 pb-6 sm:pb-8 lg:pb-0">
         <div className="max-w-7xl mx-auto lg:-mt-16">
           <form
             onSubmit={handleBookingSubmit}
             className="bg-secondary rounded-2xl shadow-lg border border-tertiary/10 overflow-hidden"
           >
             
-            <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-3.5 bg-secondary border-b border-tertiary/8">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 px-3.5 sm:px-7 py-2.5 sm:py-3.5 bg-secondary border-b border-tertiary/8">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {(Object.keys(experienceConfig) as ExperienceKey[]).map(
                   (key) => {
@@ -307,7 +341,7 @@ export function HeroSection() {
                         variant={isSelected ? "primary" : "ghost"}
                         size="sm"
                         onClick={() => handleExperienceChange(key)}
-                        className="gap-2 px-4 py-2 normal-case tracking-[0.06em]"
+                        className="gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 normal-case tracking-[0.06em]"
                       >
                         <Icon
                           className={cn(
@@ -330,7 +364,7 @@ export function HeroSection() {
             
             <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-primary/8 items-center">
               
-              <div className="md:col-span-4 px-6 py-4">
+              <div className="md:col-span-4 px-4 sm:px-6 py-3 sm:py-4">
                 <label
                   htmlFor="hero-booking-date"
                   className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-primary font-semibold mb-1"
@@ -348,7 +382,7 @@ export function HeroSection() {
               </div>
 
               
-              <div className="md:col-span-5 px-6 py-4">
+              <div className="md:col-span-5 px-4 sm:px-6 py-3 sm:py-4">
                 <label
                   htmlFor="hero-booking-guests"
                   className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-primary font-semibold mb-1"
@@ -371,7 +405,7 @@ export function HeroSection() {
               </div>
 
               
-              <div className="md:col-span-3 p-4 sm:px-5">
+              <div className="md:col-span-3 p-3.5 sm:p-4 sm:px-5">
                 <Button
                   type="submit"
                   variant="secondary"

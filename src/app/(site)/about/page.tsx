@@ -85,7 +85,7 @@ const hallmarks = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/main-1.PNG"
           alt="White House Hotel & Restaurant sunlit white colonnades"
@@ -96,7 +96,7 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/50" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
           <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
             Est. 2009 · Our Story &amp; Stewardship
           </p>
@@ -112,10 +112,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center mb-24">
-            <div className="lg:col-span-6 space-y-6">
+      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center mb-12 sm:mb-20 lg:mb-24">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
                 01 · Leadership &amp; Kitchen Ethos
               </p>
@@ -153,7 +153,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
               {[
                 {
                   icon: Award,
@@ -178,7 +178,7 @@ export default function AboutPage() {
               ].map(({ icon: Icon, title, desc }) => (
                 <div
                   key={title}
-                  className="bg-secondary rounded-2xl p-7 border border-tertiary/8 shadow-lg"
+                  className="bg-secondary rounded-2xl p-4 sm:p-7 border border-tertiary/8 shadow-lg"
                 >
                   <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary mb-4">
                     <Icon className="w-5 h-5" />
@@ -194,7 +194,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-24">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-12 sm:mb-20 lg:mb-24">
             {[
               {
                 src: "/images/main-1.PNG",
@@ -233,8 +233,8 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="bg-secondary rounded-2xl border border-tertiary/8 p-8 sm:p-14">
-            <div className="max-w-2xl mb-10">
+          <div className="bg-secondary rounded-2xl border border-tertiary/8 p-5 sm:p-14">
+            <div className="max-w-2xl mb-6 sm:mb-10">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 02 · Our Standards
               </p>
@@ -261,9 +261,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28 bg-primary text-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 mb-12 border-b border-secondary/10">
+      <section className="py-12 sm:py-20 lg:py-28 bg-primary text-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 mb-7 sm:mb-12 border-b border-secondary/10">
             <div>
               <p className="text-secondary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 03 · Milestones
@@ -284,11 +284,11 @@ export default function AboutPage() {
             </LinkButton>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {milestones.map((m) => (
               <div
                 key={m.year}
-                className="bg-primary border border-secondary/10 rounded-2xl p-7 flex flex-col justify-between"
+                className="bg-primary border border-secondary/10 rounded-2xl p-5 sm:p-7 flex flex-col justify-between"
               >
                 <div>
                   <span className="font-serif italic text-4xl text-secondary block mb-3">

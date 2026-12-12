@@ -10,12 +10,12 @@ export function AboutPreview() {
   return (
     <section
       id="about"
-      className="py-24 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden"
+      className="py-12 sm:py-20 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           <SlideInLeft className="lg:col-span-6">
-            <div className="relative pb-12 sm:pb-16">
+            <div className="relative pb-4 sm:pb-16">
               <div className="relative w-[86%] aspect-[4/5] overflow-hidden rounded-2xl border border-tertiary/10 bg-secondary shadow-lg img-zoom">
                 <Image
                   src="/images/food/hoppers_1785926180683.png"
@@ -49,7 +49,7 @@ export function AboutPreview() {
           </SlideInLeft>
 
           <SlideInRight delay={0.1} className="lg:col-span-6">
-            <div className="space-y-7">
+            <div className="space-y-4 sm:space-y-7">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
                 02 · Heritage &amp; Culinary Philosophy
               </p>
@@ -78,7 +78,7 @@ export function AboutPreview() {
                 </p>
               </div>
 
-              <blockquote className="bg-secondary border-l-2 border-tertiary rounded-r-xl p-5 sm:p-6 shadow-sm">
+              <blockquote className="bg-secondary border-l-2 border-tertiary rounded-r-xl p-4 sm:p-6 shadow-sm">
                 <p className="font-serif italic text-xl sm:text-2xl text-primary leading-snug">
                   &ldquo;When guests gather under our roof - whether for a quiet
                   morning hopper or a 250-guest wedding feast - the food should
@@ -89,7 +89,7 @@ export function AboutPreview() {
                 </footer>
               </blockquote>
 
-              <div className="grid grid-cols-3 gap-6 pt-3 border-t border-tertiary/12">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-3 border-t border-tertiary/12">
                 <div>
                   <p className="font-serif text-3xl sm:text-4xl text-primary">
                     200+

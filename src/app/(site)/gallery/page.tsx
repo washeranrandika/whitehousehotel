@@ -107,7 +107,7 @@ export default function GalleryPage() {
   return (
     <>
       
-      <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/outdoor-patio.jpg"
           alt="White House Hotel & Restaurant Visual Lookbook"
@@ -118,7 +118,7 @@ export default function GalleryPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/50" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
           <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
             Visual Archive &amp; Atmosphere
           </p>
@@ -133,8 +133,8 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-10 sm:py-16 lg:py-24 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <GalleryClient items={lookbookItems} />
         </div>
       </section>

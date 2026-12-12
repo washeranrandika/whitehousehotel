@@ -105,9 +105,9 @@ function ContactFormSection() {
   return (
     <div
       id="booking-form"
-      className="bg-secondary border border-tertiary/10 rounded-2xl p-8 md:p-10"
+      className="bg-secondary border border-tertiary/10 rounded-2xl p-5 sm:p-8 md:p-10"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
         <h2 className="font-serif text-3xl font-normal text-primary">
           Reservation &amp; Private Enquiry
         </h2>
@@ -142,8 +142,8 @@ function ContactFormSection() {
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Name *
@@ -177,7 +177,7 @@ function ContactFormSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             <div>
               <label className="block text-xs font-semibold text-tertiary uppercase tracking-wider mb-1.5">
                 Phone
@@ -265,7 +265,7 @@ function ContactFormSection() {
 export default function ContactPage() {
   return (
     <>
-      <div className="bg-primary pt-36 pb-20 lg:pt-44 lg:pb-24 text-center border-b border-tertiary/20">
+      <div className="bg-primary px-4 sm:px-6 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 text-center border-b border-tertiary/20">
         <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
           Concierge &amp; Reservations
         </p>
@@ -279,15 +279,15 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <section className="py-20 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="space-y-8">
+      <section className="py-10 sm:py-20 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12">
+            <div className="space-y-6 sm:space-y-8">
               <div>
-                <h2 className="font-serif text-3xl font-normal text-primary mb-6">
+                <h2 className="font-serif text-3xl font-normal text-primary mb-4 sm:mb-6">
                   Direct Desk
                 </h2>
-                <div className="space-y-5">
+                <div className="space-y-4 sm:space-y-5">
                   {[
                     {
                       icon: Phone,
@@ -335,7 +335,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-secondary rounded-2xl border border-tertiary/8 p-6">
+              <div className="bg-secondary rounded-2xl border border-tertiary/8 p-4 sm:p-6">
                 <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-4 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" /> Opening Hours
                 </h3>

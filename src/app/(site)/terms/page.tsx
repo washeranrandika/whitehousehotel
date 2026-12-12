@@ -84,8 +84,8 @@ export default function TermsOfServicePage() {
   return (
     <>
       {/* Monochrome Editorial Header */}
-      <section className="bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-24 border-b border-tertiary/20">
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-5">
+      <section className="bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 border-b border-tertiary/20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
           <div className="inline-flex items-center gap-2 border border-secondary/20 bg-secondary/5 rounded-full px-4 py-1.5 text-[10.5px] uppercase tracking-[0.24em] text-secondary/85 font-semibold">
             <FileText className="w-3.5 h-3.5" />
             <span>Hospitality &amp; Booking Terms</span>
@@ -105,12 +105,12 @@ export default function TermsOfServicePage() {
       </section>
 
       {/* Two-Column Editorial Terms Body */}
-      <section className="py-16 lg:py-24 bg-secondary text-primary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section className="py-10 sm:py-16 lg:py-24 bg-secondary text-primary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
             {/* Sticky Left Index */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              <div className="rounded-2xl border border-tertiary/15 p-6 sm:p-7 bg-secondary">
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4 sm:space-y-6">
+              <div className="rounded-2xl border border-tertiary/15 p-4 sm:p-7 bg-secondary">
                 <p className="text-[10.5px] uppercase tracking-[0.24em] font-semibold text-tertiary mb-4 pb-3 border-b border-tertiary/15">
                   Clause Index
                 </p>
@@ -132,7 +132,7 @@ export default function TermsOfServicePage() {
                 </nav>
               </div>
 
-              <div className="rounded-2xl bg-primary text-secondary p-6 sm:p-7 space-y-4">
+              <div className="rounded-2xl bg-primary text-secondary p-4 sm:p-7 space-y-3 sm:space-y-4">
                 <p className="text-[10.5px] uppercase tracking-[0.24em] text-secondary/65 font-semibold">
                   Concierge &amp; Events Desk
                 </p>
@@ -159,12 +159,12 @@ export default function TermsOfServicePage() {
             </aside>
 
             {/* Right Main Terms Clauses */}
-            <div className="lg:col-span-8 space-y-12">
+            <div className="lg:col-span-8 space-y-7 sm:space-y-12">
               {clauses.map((clause) => (
                 <article
                   key={clause.id}
                   id={clause.id}
-                  className="scroll-mt-28 pb-10 border-b border-tertiary/15 last:border-b-0"
+                  className="scroll-mt-28 pb-6 sm:pb-10 border-b border-tertiary/15 last:border-b-0"
                 >
                   <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-tertiary mb-2">
                     Clause {clause.index}
@@ -181,7 +181,7 @@ export default function TermsOfServicePage() {
               ))}
 
               {/* Cross-Link Footer Box */}
-              <div className="rounded-2xl border border-tertiary/15 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="rounded-2xl border border-tertiary/15 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
                 <div>
                   <p className="text-[10.5px] uppercase tracking-[0.22em] text-tertiary font-semibold mb-1">
                     Data Protection

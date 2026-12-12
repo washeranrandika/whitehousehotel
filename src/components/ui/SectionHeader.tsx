@@ -26,7 +26,7 @@ export function SectionHeader({
   const accentLineClass = align === "left" ? "accent-line-left" : "";
 
   return (
-    <div className={cn("mb-12", alignClass, className)}>
+    <div className={cn("mb-7 sm:mb-12", alignClass, className)}>
       {eyebrow && (
         <p
           className={cn(

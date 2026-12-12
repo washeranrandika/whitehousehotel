@@ -24,7 +24,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
   return (
     <>
       
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-12 no-scrollbar">
+      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-3 sm:pb-4 mb-6 sm:mb-12 no-scrollbar">
         {categories.map((cat) => {
           const active = activeCategory === cat;
           return (
@@ -44,7 +44,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
 
       
       {featured && (
-        <Link href={`/blog/${featured.slug}`} className="group block mb-16">
+        <Link href={`/blog/${featured.slug}`} className="group block mb-8 sm:mb-16">
           <article className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-secondary border border-tertiary/10 shadow-lg">
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[400px] bg-secondary img-zoom overflow-hidden">
               <Image
@@ -56,20 +56,20 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
               />
             </div>
 
-            <div className="lg:col-span-5 p-8 sm:p-12 bg-secondary flex flex-col justify-between">
+            <div className="lg:col-span-5 p-5 sm:p-12 bg-secondary flex flex-col justify-between">
               <div>
-                <span className="inline-block bg-primary text-secondary text-[10px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full mb-5">
+                <span className="inline-block bg-primary text-secondary text-[10px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full mb-3.5 sm:mb-5">
                   Lead Dispatch · {featured.category}
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-primary mb-4 group-hover:text-primary transition-colors leading-[1.08]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-primary mb-3 sm:mb-4 group-hover:text-primary transition-colors leading-[1.08]">
                   {featured.title}
                 </h2>
-                <p className="text-tertiary text-sm sm:text-base font-light leading-relaxed mb-6">
+                <p className="text-tertiary text-sm sm:text-base font-light leading-relaxed mb-4 sm:mb-6">
                   {featured.excerpt}
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-tertiary/10 flex items-center justify-between text-xs">
+              <div className="pt-4 sm:pt-5 border-t border-tertiary/10 flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 text-tertiary">
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   {formatDate(featured.publishedAt)}
@@ -86,7 +86,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
 
       
       {rest.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {rest.map((post) => (
             <Link
               key={post.id}
@@ -107,7 +107,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
                   </span>
                 </div>
 
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <h3 className="font-serif text-2xl sm:text-[26px] font-normal text-primary mb-2.5 group-hover:text-primary transition-colors leading-snug line-clamp-2">
                     {post.title}
                   </h3>
@@ -117,7 +117,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-4 border-t border-tertiary/8 flex items-center justify-between text-xs">
+              <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-3 sm:pt-4 border-t border-tertiary/8 flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 text-tertiary">
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   {formatDate(post.publishedAt)}

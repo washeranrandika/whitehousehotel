@@ -182,7 +182,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/main-1.PNG"
           alt="White House Hotel & Restaurant architectural precinct"
@@ -193,7 +193,7 @@ export default function ServicesPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/55" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
           <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
             The Complete Hospitality Estate
           </p>
@@ -209,7 +209,7 @@ export default function ServicesPage() {
       </section>
 
       <div className="bg-secondary border-b border-tertiary/10">
-        <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
           {services.map((svc) => (
             <LinkButton
               key={svc.id}
@@ -224,8 +224,8 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <section className="py-20 lg:py-28 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6 space-y-24 lg:space-y-28">
+      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-20 lg:space-y-28">
           {services.map((svc, i) => {
             const Icon = svc.icon;
             const isEven = i % 2 === 0;
@@ -233,7 +233,7 @@ export default function ServicesPage() {
               <div
                 key={svc.id}
                 id={svc.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center scroll-mt-28"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-16 items-center scroll-mt-28"
               >
                 <div className={`lg:col-span-6 ${!isEven ? "lg:order-2" : ""}`}>
                   <div className="aspect-[16/11] rounded-2xl overflow-hidden img-zoom border border-tertiary/10 shadow-lg relative bg-secondary">
@@ -251,7 +251,7 @@ export default function ServicesPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-6 space-y-6 ${!isEven ? "lg:order-1" : ""}`}
+                  className={`lg:col-span-6 space-y-4 sm:space-y-6 ${!isEven ? "lg:order-1" : ""}`}
                 >
                   <div className="inline-flex items-center gap-3">
                     <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center text-primary">

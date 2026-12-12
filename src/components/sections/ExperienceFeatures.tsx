@@ -85,10 +85,10 @@ const estateAmenities = [
 
 export function ExperienceFeatures() {
   return (
-    <section className="py-20 lg:py-28 bg-secondary">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div className="max-w-2xl">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 01 · The Precinct
@@ -109,7 +109,7 @@ export function ExperienceFeatures() {
         </FadeUp>
 
         <StaggerContainer
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-12"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 pt-7 sm:pt-12"
           stagger={0.1}
           delayChildren={0.06}
         >
@@ -146,9 +146,9 @@ export function ExperienceFeatures() {
                     </div>
                   </div>
 
-                  <div className="p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-serif text-3xl font-normal text-primary group-hover:text-primary transition-colors leading-tight mb-3">
+                      <h3 className="font-serif text-3xl font-normal text-primary group-hover:text-primary transition-colors leading-tight mb-2 sm:mb-3">
                         {pillar.title}
                       </h3>
                       <p className="text-tertiary text-sm leading-relaxed font-light">
@@ -156,7 +156,7 @@ export function ExperienceFeatures() {
                       </p>
                     </div>
 
-                    <div className="pt-6 mt-6 border-t border-tertiary/8 flex items-center justify-between">
+                    <div className="pt-4 mt-4 sm:pt-6 sm:mt-6 border-t border-tertiary/8 flex items-center justify-between">
                       <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary group-hover:text-primary transition-colors">
                         {pillar.cta}
                       </span>
@@ -172,8 +172,8 @@ export function ExperienceFeatures() {
         </StaggerContainer>
 
         <FadeUp delay={0.15}>
-          <div className="mt-14 rounded-2xl bg-secondary border border-tertiary/8 p-6 sm:p-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x divide-primary/10">
+          <div className="mt-8 sm:mt-14 rounded-2xl bg-secondary border border-tertiary/8 p-4 sm:p-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:divide-x divide-primary/10">
               {estateAmenities.map(({ icon: Icon, label, detail }, idx) => (
                 <div
                   key={label}

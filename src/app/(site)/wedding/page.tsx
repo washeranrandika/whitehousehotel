@@ -192,7 +192,7 @@ export default function WeddingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(weddingJsonLd) }}
       />
 
-      <section className="relative min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-36 pb-20 lg:pt-44 lg:pb-28">
+      <section className="relative min-h-[70vh] sm:min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
         <Image
           src="/images/IMG_0998.PNG"
           alt="White House Grand Wedding Ballroom with botanical green walls and marble floors"
@@ -204,8 +204,8 @@ export default function WeddingPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/92 via-primary/65 to-primary/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/40" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <div className="max-w-3xl space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+          <div className="max-w-3xl space-y-4 sm:space-y-6">
             <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
               Weddings &amp; Private Receptions · Up to 250 Guests
             </p>
@@ -223,7 +223,7 @@ export default function WeddingPage() {
               botanical ballroom - backed by an additive-free 100% Halal banquet
               kitchen and dedicated coordination.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
               <LinkButton
                 variant="secondary"
                 size="lg"
@@ -247,9 +247,9 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
+      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div className="max-w-2xl">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 01 · Spatial Choreography
@@ -265,7 +265,7 @@ export default function WeddingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 mt-7 sm:mt-12">
             {[
               {
                 step: "Zone I · Arrival",
@@ -299,7 +299,7 @@ export default function WeddingPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="p-7 flex-1">
+                <div className="p-4 sm:p-7 flex-1">
                   <p className="text-[10.5px] uppercase tracking-[0.22em] text-primary font-semibold mb-2">
                     {zone.step}
                   </p>
@@ -316,9 +316,9 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28 bg-secondary border-y border-tertiary/8">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+      <section className="py-12 sm:py-20 lg:py-28 bg-secondary border-y border-tertiary/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
             <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
               02 · Celebration Tiers
             </p>
@@ -332,7 +332,7 @@ export default function WeddingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 items-stretch">
             {packages.map((pkg) => {
               const enquiryUrl = `/contact?type=Wedding&guests=${encodeURIComponent(
                 `${pkg.capacity} · ${pkg.name}`,
@@ -341,7 +341,7 @@ export default function WeddingPage() {
               return (
                 <div
                   key={pkg.name}
-                  className={`rounded-2xl p-8 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
+                  className={`rounded-2xl p-5 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
                     pkg.featured
                       ? "bg-primary text-secondary border border-tertiary/35 shadow-2xl lg:-translate-y-2"
                       : "bg-secondary text-primary border border-tertiary/10 shadow-lg"
@@ -388,7 +388,7 @@ export default function WeddingPage() {
                       </p>
                     </div>
 
-                    <ul className="space-y-3.5 mb-8">
+                    <ul className="space-y-2.5 sm:space-y-3.5 mb-5 sm:mb-8">
                       {pkg.services.map((s) => (
                         <li
                           key={s}
@@ -429,9 +429,9 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-24 lg:py-28 bg-secondary">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-2xl mb-14">
+      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-8 sm:mb-14">
             <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
               03 · Specifications &amp; Production
             </p>
@@ -441,11 +441,11 @@ export default function WeddingPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-20">
             {facilities.map(({ icon: Icon, label, desc }) => (
               <div
                 key={label}
-                className="bg-secondary rounded-2xl p-6 border border-tertiary/8 shadow-lg"
+                className="bg-secondary rounded-2xl p-4 sm:p-6 border border-tertiary/8 shadow-lg"
               >
                 <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center mb-4 text-primary">
                   <Icon className="w-5 h-5" />
@@ -460,8 +460,8 @@ export default function WeddingPage() {
             ))}
           </div>
 
-          <div className="bg-primary text-secondary rounded-2xl p-8 sm:p-12 border border-tertiary/25">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-secondary/10">
+          <div className="bg-primary text-secondary rounded-2xl p-5 sm:p-12 border border-tertiary/25">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-8 mb-5 sm:mb-8 border-b border-secondary/10">
               <div>
                 <p className="text-secondary uppercase tracking-[0.24em] text-[11px] font-semibold mb-2">
                   Private Events &amp; Galas
@@ -481,7 +481,7 @@ export default function WeddingPage() {
               </LinkButton>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {eventTypes.map((evt) => (
                 <div key={evt.title} className="space-y-2">
                   <span className="text-[10.5px] uppercase tracking-[0.2em] text-secondary font-semibold">

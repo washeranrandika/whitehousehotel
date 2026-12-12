@@ -67,8 +67,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       
-      <header className="bg-primary text-secondary pt-36 pb-28 lg:pt-44 text-center border-b border-tertiary/20">
-        <div className="max-w-3xl mx-auto px-6 space-y-5">
+      <header className="bg-primary text-secondary pt-24 pb-16 sm:pt-36 sm:pb-28 lg:pt-44 text-center border-b border-tertiary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5">
           <span className="inline-block bg-secondary/10 border border-secondary/15 text-secondary text-[10.5px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5 rounded-full">
             {post.category}
           </span>
@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </header>
 
       
-      <div className="max-w-4xl mx-auto px-6 -mt-16 relative z-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-10 sm:-mt-16 relative z-10">
         <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-secondary border border-tertiary/10 shadow-2xl">
           <Image
             src={post.coverImage}
@@ -106,16 +106,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </div>
 
       
-      <article className="max-w-3xl mx-auto px-6 py-16">
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary hover:text-primary mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary hover:text-primary mb-5 sm:mb-8 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>All Journal Dispatches</span>
         </Link>
 
-        <p className="font-serif italic text-2xl sm:text-3xl text-primary leading-snug pb-8 mb-8 border-b border-tertiary/10">
+        <p className="font-serif italic text-2xl sm:text-3xl text-primary leading-snug pb-5 sm:pb-8 mb-5 sm:mb-8 border-b border-tertiary/10">
           {post.excerpt}
         </p>
 
@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
 
         
-        <div className="mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="mt-10 sm:mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
           <div>
             <p className="text-[10.5px] uppercase tracking-[0.22em] text-primary font-semibold mb-1">
               Experience White House
@@ -148,17 +148,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       
       {related.length > 0 && (
-        <section className="py-16 bg-secondary border-t border-tertiary/8">
-          <div className="max-w-4xl mx-auto px-6">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-6">
+        <section className="py-10 sm:py-16 bg-secondary border-t border-tertiary/8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-4 sm:mb-6">
               Continue Reading
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {related.map((item) => (
                 <Link
                   key={item.id}
                   href={`/blog/${item.slug}`}
-                  className="group bg-secondary rounded-2xl p-6 border border-tertiary/8 hover:shadow-lg transition-all"
+                  className="group bg-secondary rounded-2xl p-4 sm:p-6 border border-tertiary/8 hover:shadow-lg transition-all"
                 >
                   <span className="text-[10px] uppercase tracking-[0.2em] text-primary font-semibold">
                     {item.category}

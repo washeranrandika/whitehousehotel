@@ -46,10 +46,10 @@ const latestPosts = [
 
 export function LatestBlogs() {
   return (
-    <section className="py-24 lg:py-28 bg-secondary border-t border-tertiary/8">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-12 sm:py-20 lg:py-28 bg-secondary border-t border-tertiary/8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-tertiary/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-10 border-b border-tertiary/10">
             <div>
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 07 · The Journal
@@ -73,7 +73,7 @@ export function LatestBlogs() {
         </FadeUp>
 
         <StaggerContainer
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-7 sm:mt-12"
           stagger={0.1}
           delayChildren={0.08}
         >
@@ -93,7 +93,7 @@ export function LatestBlogs() {
                   </span>
                 </div>
 
-                <div className="pt-5 flex-1 flex flex-col justify-between">
+                <div className="pt-3.5 sm:pt-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-tertiary mb-2.5">
                       <span className="font-serif italic text-sm text-primary normal-case tracking-normal">

@@ -39,9 +39,9 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-secondary/80 border-t border-tertiary/15 pb-20 md:pb-0">
+    <footer className="bg-primary text-secondary/80 border-t border-tertiary/15 pb-16 md:pb-0">
       <div className="border-b border-tertiary/10">
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10">
           <div className="space-y-4 max-w-2xl">
             <p className="text-secondary text-[11px] font-semibold uppercase tracking-[0.28em]">
               Reservations &amp; Private Enquiries
@@ -78,9 +78,9 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-6">
             <Link href="/" className="inline-block">
               <BrandLogo light size="lg" />
             </Link>
@@ -198,7 +198,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-tertiary/10 bg-primary">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] tracking-[0.12em] uppercase text-secondary/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] tracking-[0.12em] uppercase text-secondary/50">
           <p>
             &copy; {new Date().getFullYear()} White House Hotel &amp; Restaurant. All
             rights reserved.

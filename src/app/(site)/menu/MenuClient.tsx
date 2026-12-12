@@ -63,7 +63,7 @@ export function MenuClient({
 
   return (
     <>
-      <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/outdoor-patio.jpg"
           alt="Al fresco dining & culinary craft at White House Hotel"
@@ -74,7 +74,7 @@ export function MenuClient({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/55" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-5">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
           <div className="inline-flex items-center gap-2 bg-secondary/10 backdrop-blur-md border border-secondary/15 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-secondary font-semibold">
             <Leaf className="w-3.5 h-3.5" />
             <span>100% Halal · Zero Artificial Enhancers</span>
@@ -93,9 +93,9 @@ export function MenuClient({
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-secondary min-h-[70vh]">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="bg-secondary rounded-2xl border border-tertiary/10 p-4 sm:p-5 shadow-lg mb-8">
+      <section className="py-10 sm:py-16 lg:py-24 bg-secondary min-h-[70vh]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="bg-secondary rounded-2xl border border-tertiary/10 p-3.5 sm:p-5 shadow-lg mb-6 sm:mb-8">
             <div className="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-primary" />
@@ -152,7 +152,7 @@ export function MenuClient({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-tertiary/8 no-scrollbar">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-tertiary/8 no-scrollbar">
               {categories.map((cat) => {
                 const active = activeCategory === cat;
                 return (
@@ -172,7 +172,7 @@ export function MenuClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="text-center py-20 bg-secondary rounded-2xl border border-tertiary/10">
+            <div className="text-center py-12 sm:py-20 px-4 bg-secondary rounded-2xl border border-tertiary/10">
               <Utensils className="w-10 h-10 text-primary/50 mx-auto mb-3" />
               <p className="font-serif text-2xl text-primary mb-1">
                 No dishes match your current filter
@@ -195,7 +195,7 @@ export function MenuClient({
               </Button>
             </div>
           ) : viewMode === "cards" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
               {filtered.map((item) => (
                 <article
                   key={item.id}
@@ -226,17 +226,17 @@ export function MenuClient({
                     </span>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h2 className="font-serif text-2xl sm:text-[26px] font-normal text-primary group-hover:text-primary transition-colors leading-snug mb-2">
+                      <h2 className="font-serif text-2xl sm:text-[26px] font-normal text-primary group-hover:text-primary transition-colors leading-snug mb-1.5 sm:mb-2">
                         {item.name}
                       </h2>
-                      <p className="text-tertiary text-sm leading-relaxed font-light mb-5 line-clamp-3">
+                      <p className="text-tertiary text-sm leading-relaxed font-light mb-3.5 sm:mb-5 line-clamp-3">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 border-t border-tertiary/8">
+                    <div className="flex items-center justify-between pt-3 sm:pt-4 border-t border-tertiary/8">
                       <div className="flex items-center gap-2 flex-wrap">
                         <SpiceBadge level={item.spiceLevel} />
                         {item.dietaryTags?.map((tag) => (
@@ -255,8 +255,8 @@ export function MenuClient({
               ))}
             </div>
           ) : (
-            <div className="bg-secondary rounded-2xl border border-tertiary/10 p-6 sm:p-12 shadow-lg">
-              <div className="flex items-center justify-between pb-5 mb-8 border-b border-tertiary/10">
+            <div className="bg-secondary rounded-2xl border border-tertiary/10 p-4 sm:p-12 shadow-lg">
+              <div className="flex items-center justify-between pb-3.5 sm:pb-5 mb-5 sm:mb-8 border-b border-tertiary/10">
                 <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-primary">
                   White House Kitchen Ledger · {filtered.length} Plates
                 </span>
@@ -265,11 +265,11 @@ export function MenuClient({
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-5 sm:gap-y-8">
                 {filtered.map((item) => (
                   <div
                     key={item.id}
-                    className="pb-6 border-b border-tertiary/8 flex items-start gap-4"
+                    className="pb-4 sm:pb-6 border-b border-tertiary/8 flex items-start gap-3 sm:gap-4"
                   >
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-secondary border border-tertiary/10">
                       <Image
@@ -310,7 +310,7 @@ export function MenuClient({
             </div>
           )}
 
-          <div className="mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-10 sm:mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-5 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-2">
                 Dine In · Garden Patio · Private Catering

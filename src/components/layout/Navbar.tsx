@@ -112,20 +112,20 @@ export function Navbar() {
       
       <div
         className={cn(
-          "fixed inset-x-0 z-50 px-3 sm:px-6 transition-all duration-300 pointer-events-none",
-          isScrolled ? "top-2.5" : "top-3.5 sm:top-4"
+          "fixed inset-x-0 z-50 px-2.5 sm:px-6 transition-all duration-300 pointer-events-none",
+          isScrolled ? "top-2 sm:top-2.5" : "top-2.5 sm:top-4"
         )}
       >
         <header
           className={cn(
             "pointer-events-auto max-w-7xl mx-auto transition-all duration-300 bg-primary/95 backdrop-blur-2xl border border-secondary/15 shadow-lg",
             isScrolled && !drawerOpen
-              ? "rounded-xl px-4 sm:px-6 py-2"
-              : "rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3"
+              ? "rounded-xl px-3 sm:px-6 py-1.5 sm:py-2"
+              : "rounded-2xl px-3 sm:px-6 py-2 sm:py-3"
           )}
         >
           
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-5">
             
             <div className="flex items-center justify-self-start gap-3.5 xl:gap-5">
               <Button
@@ -186,7 +186,7 @@ export function Navbar() {
               href="/"
               onClick={() => setDrawerOpenPath(null)}
               aria-label="White House Hotel & Family Restaurant Home"
-              className="justify-self-center shrink-0 px-4 sm:px-7 xl:px-9 transition-opacity duration-200 hover:opacity-90"
+              className="justify-self-center shrink-0 px-2 sm:px-7 xl:px-9 transition-opacity duration-200 hover:opacity-90"
             >
               <BrandLogo
                 light
@@ -247,7 +247,7 @@ export function Navbar() {
                 size="sm"
                 href="/contact#booking-form"
                 onClick={() => setDrawerOpenPath(null)}
-                className="gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] px-3.5 sm:px-5 py-2.5 whitespace-nowrap shrink-0 group"
+                className="gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap shrink-0 group"
               >
                 <span>Reserve</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -265,7 +265,7 @@ export function Navbar() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="pt-6 mt-4 border-t border-secondary/15 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-3 max-h-[78vh] overflow-y-auto no-scrollbar">
+                <div className="pt-4 sm:pt-6 mt-3 sm:mt-4 border-t border-secondary/15 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 pb-2 sm:pb-3 max-h-[78vh] overflow-y-auto no-scrollbar">
                   
                   <div className="lg:col-span-7 space-y-1">
                     <p className="text-[10px] uppercase tracking-[0.28em] text-secondary/55 font-semibold mb-3">
@@ -397,7 +397,7 @@ export function Navbar() {
       </div>
 
       
-      <div className="md:hidden fixed bottom-3 inset-x-4 z-40">
+      <div className="md:hidden fixed bottom-2.5 inset-x-3 z-40">
         <div className="bg-primary/95 backdrop-blur-xl border border-secondary/20 rounded-full shadow-2xl grid grid-cols-3 divide-x divide-secondary/10 overflow-hidden">
           <Link
             href="/menu"

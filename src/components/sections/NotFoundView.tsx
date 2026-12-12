@@ -32,7 +32,7 @@ const recoveryLinks = [
 
 export function NotFoundView() {
   return (
-    <section className="relative bg-primary text-secondary min-h-[85vh] flex items-center pt-36 pb-24 lg:pt-44 lg:pb-28 overflow-hidden">
+    <section className="relative bg-primary text-secondary min-h-[80vh] sm:min-h-[85vh] flex items-center pt-24 pb-12 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 overflow-hidden">
       <Image
         src="/images/main-1.PNG"
         alt="White House Hotel & Family Restaurant"
@@ -43,8 +43,8 @@ export function NotFoundView() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/85 to-primary/65" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 w-full">
-        <div className="text-center max-w-2xl mx-auto space-y-6">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 w-full">
+        <div className="text-center max-w-2xl mx-auto space-y-4 sm:space-y-6">
           <p className="text-[11px] uppercase tracking-[0.32em] text-secondary/70 font-semibold">
             Error 404 · Page Not Found
           </p>
@@ -86,12 +86,12 @@ export function NotFoundView() {
         </div>
 
         {/* Helpful Precinct Recovery Directory */}
-        <div className="mt-16 pt-10 border-t border-secondary/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-10 sm:mt-16 pt-7 sm:pt-10 border-t border-secondary/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {recoveryLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group rounded-2xl border border-secondary/15 bg-secondary/5 hover:bg-secondary/10 p-5 transition-all flex flex-col justify-between gap-4"
+              className="group rounded-2xl border border-secondary/15 bg-secondary/5 hover:bg-secondary/10 p-4 sm:p-5 transition-all flex flex-col justify-between gap-3 sm:gap-4"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] uppercase tracking-[0.22em] text-secondary/60 font-semibold">

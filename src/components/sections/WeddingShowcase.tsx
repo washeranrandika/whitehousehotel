@@ -75,12 +75,12 @@ export function WeddingShowcase() {
   )}#booking-form`;
 
   return (
-    <section className="py-24 lg:py-32 bg-primary text-secondary overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+    <section className="py-12 sm:py-20 lg:py-32 bg-primary text-secondary overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           
           <SlideInLeft className="lg:col-span-6">
-            <div className="space-y-7">
+            <div className="space-y-5 sm:space-y-7">
               <div>
                 <p className="text-secondary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                   04 · Weddings &amp; Grand Celebrations
@@ -110,7 +110,7 @@ export function WeddingShowcase() {
                       variant={isActive ? "secondary" : "outlineInverse"}
                       size="sm"
                       onClick={() => setSelectedId(tier.id)}
-                      className="w-full justify-start rounded-lg px-3 py-3 text-left normal-case tracking-normal"
+                      className="w-full justify-start rounded-lg px-2 sm:px-3 py-2 sm:py-3 text-left normal-case tracking-normal"
                     >
                       <span
                         className={cn(
@@ -136,9 +136,9 @@ export function WeddingShowcase() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className="bg-primary border border-tertiary/25 rounded-2xl p-6 sm:p-7 space-y-5"
+                  className="bg-primary border border-tertiary/25 rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-5"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b border-secondary/10">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-secondary/10">
                     <div>
                       <span className="inline-block text-[10px] uppercase tracking-[0.22em] text-secondary font-semibold mb-1">
                         {activeTier.badge} · {activeTier.guests}
@@ -161,7 +161,7 @@ export function WeddingShowcase() {
                     {activeTier.summary}
                   </p>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                     {activeTier.inclusions.map((inc) => (
                       <li
                         key={inc}
@@ -176,7 +176,7 @@ export function WeddingShowcase() {
               </AnimatePresence>
 
               
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
                 <LinkButton
                   variant="secondary"
                   size="lg"
@@ -210,7 +210,7 @@ export function WeddingShowcase() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/85 via-primary/30 to-transparent p-5 flex items-end justify-between">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/85 via-primary/30 to-transparent p-3.5 sm:p-5 flex items-end justify-between">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.22em] text-secondary font-semibold">
                       Main Reception Hall
@@ -226,7 +226,7 @@ export function WeddingShowcase() {
               </div>
 
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-secondary/10 bg-primary img-zoom">
                   <Image
                     src="/images/buffet-hall.jpg"
@@ -242,7 +242,7 @@ export function WeddingShowcase() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-secondary/10 bg-primary p-5 flex flex-col justify-between">
+                <div className="rounded-2xl border border-secondary/10 bg-primary p-3.5 sm:p-5 flex flex-col justify-between">
                   <Sparkles className="w-5 h-5 text-secondary" />
                   <div className="space-y-3 my-2">
                     <div className="flex items-center gap-2.5 text-xs text-secondary/85">

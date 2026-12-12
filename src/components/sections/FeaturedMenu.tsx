@@ -145,10 +145,10 @@ export async function FeaturedMenu() {
   const ledgerDishes = featuredItems.slice(2, 6);
 
   return (
-    <section className="py-24 lg:py-32 bg-secondary">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-12 sm:py-20 lg:py-32 bg-secondary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
           <div className="max-w-2xl">
             <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
               03 · From the Pass · 100% Natural &amp; Halal
@@ -175,7 +175,7 @@ export async function FeaturedMenu() {
         </div>
 
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 mt-7 sm:mt-12">
           {spotlightDishes.map((dish, idx) => (
             <article
               key={dish.id}
@@ -203,7 +203,7 @@ export async function FeaturedMenu() {
                 </div>
               </Link>
 
-              <div className="p-7 flex-1 flex flex-col justify-between">
+              <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-primary font-semibold mb-2">
                     <span>{dish.category}</span>
@@ -246,8 +246,8 @@ export async function FeaturedMenu() {
 
         
         {ledgerDishes.length> 0 && (
-          <div className="mt-10 bg-secondary rounded-2xl border border-tertiary/8 p-6 sm:p-10">
-            <div className="flex items-center justify-between pb-5 mb-7 border-b border-tertiary/10">
+          <div className="mt-6 sm:mt-10 bg-secondary rounded-2xl border border-tertiary/8 p-4 sm:p-10">
+            <div className="flex items-center justify-between pb-3.5 sm:pb-5 mb-4 sm:mb-7 border-b border-tertiary/10">
               <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-primary">
                 Selected House Classics · À La Carte
               </span>
@@ -256,7 +256,7 @@ export async function FeaturedMenu() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 sm:gap-x-10 gap-y-5 sm:gap-y-8">
               {ledgerDishes.map((item) => (
                 <Link
                   key={item.id}
@@ -300,7 +300,7 @@ export async function FeaturedMenu() {
         )}
 
         
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <p className="text-xs uppercase tracking-[0.18em] text-tertiary">
             Breakfast · Rice &amp; Curry · Coastal Seafood · Biryanis · Artisanal Desserts
           </p>

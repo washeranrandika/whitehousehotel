@@ -42,10 +42,10 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="py-24 lg:py-28 bg-secondary">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div>
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
                 06 · Guest Reflections
@@ -69,27 +69,27 @@ export function Testimonials() {
         </FadeUp>
 
         <StaggerContainer
-          className="grid grid-cols-1 lg:grid-cols-3 gap-7 mt-12"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-7 mt-7 sm:mt-12"
           stagger={0.09}
           delayChildren={0.06}
         >
           {testimonials.map((item) => (
             <StaggerItem key={item.id} y={24}>
-              <article className="h-full bg-secondary rounded-2xl border border-tertiary/8 p-7 sm:p-8 shadow-lg flex flex-col justify-between">
+              <article className="h-full bg-secondary rounded-2xl border border-tertiary/8 p-5 sm:p-8 shadow-lg flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center justify-between mb-4 sm:mb-6">
                     <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-primary bg-secondary px-3 py-1 rounded-full">
                       {item.event}
                     </span>
                     <Quote className="w-5 h-5 text-secondary/60" />
                   </div>
 
-                  <blockquote className="font-serif text-2xl text-primary leading-[1.38] font-normal mb-8">
+                  <blockquote className="font-serif text-2xl text-primary leading-[1.38] font-normal mb-5 sm:mb-8">
                     &ldquo;{item.content}&rdquo;
                   </blockquote>
                 </div>
 
-                <div className="flex items-center gap-3.5 pt-5 border-t border-tertiary/8">
+                <div className="flex items-center gap-3 sm:gap-3.5 pt-4 sm:pt-5 border-t border-tertiary/8">
                   <Image
                     src={item.avatar}
                     alt={item.author}

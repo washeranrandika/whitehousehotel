@@ -58,7 +58,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
   return (
     <>
       
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-7 sm:mb-12">
         {categories.map((cat) => {
           const active = activeCategory === cat;
           return (
@@ -80,7 +80,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
       </div>
 
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {filtered.map((item, idx) => (
           <button
             key={item.id}
@@ -95,7 +95,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent flex flex-col justify-end p-5">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent flex flex-col justify-end p-4 sm:p-5">
               <div className="flex items-end justify-between gap-3">
                 <div>
                   <span className="text-secondary text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
