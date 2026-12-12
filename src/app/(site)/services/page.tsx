@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
+import {
   ArrowRight,
   Check,
   Utensils,
@@ -13,26 +19,17 @@ import {
   Truck,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/services" },
-  title: "Stay & Precinct Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Boutique Stays & Catering",
   description:
-    "Explore boutique hotel suites, 100% Halal fine dining, 250-guest wedding receptions, outdoor catering, and private garden events at White House Hotel & Family Restaurant.",
-  openGraph: {
-    url: "/services",
-    title: "Stay & Precinct Services | White House Hotel",
-    description:
-      "Boutique hotel suites, 100% Halal fine dining, 250-guest ballroom receptions, outdoor catering, and garden lawn events.",
-    images: [
-      {
-        url: "/images/main-1.PNG",
-        width: 1200,
-        height: 900,
-        alt: "White House Hotel Suites & Precinct Facade",
-      },
-    ],
-  },
-};
+    "Discover sunlit boutique hotel suites, 100% Halal family dining, 250-guest ballroom events, garden lawn gatherings, and off-site catering services.",
+  path: "/services",
+  ogTitle: "Boutique Stays, Dining & Catering | White House Hotel",
+  ogDescription:
+    "Boutique hotel suites, 100% Halal fine dining, 250-guest ballroom receptions, outdoor catering, and garden lawn events.",
+  image: "/images/hero/mansion.jpg",
+  imageAlt: "White House Hotel Suites & Precinct Facade",
+});
 
 const services = [
   {
@@ -180,14 +177,44 @@ const services = [
 ];
 
 export default function ServicesPage() {
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `${SITE_NAME} Hospitality Services`,
+    url: toAbsoluteUrl("/services"),
+    itemListElement: services.map((svc, idx) => ({
+      "@type": "Offer",
+      position: idx + 1,
+      itemOffered: {
+        "@type": "Service",
+        name: svc.title,
+        description: svc.description,
+        url: toAbsoluteUrl(`/services#${svc.id}`),
+        image: toAbsoluteUrl(svc.imgSrc),
+      },
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services & Stays", path: "/services" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([servicesJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
-          src="/images/main-1.PNG"
+          src="/images/hero/mansion.jpg"
           alt="White House Hotel & Restaurant architectural precinct"
           fill
-          priority
+          preload
+          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

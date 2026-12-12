@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  getSiteUrl,
+  toAbsoluteUrl,
+} from "@/lib/seo";
+import {
   Check,
   Users,
   Music,
@@ -15,26 +21,24 @@ import {
   Phone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/wedding" },
-  title: "Weddings & 250-Guest Ballroom",
+export const metadata: Metadata = buildPageMetadata({
+  title: "250-Guest Wedding Ballroom",
   description:
-    "Host up to 250 guests at White House Hotel & Family Restaurant's chandelier & botanical ballroom. Explore transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
-  openGraph: {
-    url: "/wedding",
-    title: "Weddings & 250-Guest Ballroom | White House Hotel",
-    description:
-      "Botanical & marble reception ballroom for up to 250 guests with transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
-    images: [
-      {
-        url: "/images/IMG_0998.PNG",
-        width: 1200,
-        height: 900,
-        alt: "White House 250-Guest Grand Wedding Ballroom",
-      },
-    ],
-  },
-};
+    "Host up to 250 guests in our botanical marble wedding ballroom. Transparent Pearl, Diamond & Royal packages with 100% Halal Sri Lankan banquets.",
+  path: "/wedding",
+  ogTitle: "250-Guest Wedding Ballroom & Packages | White House Hotel",
+  ogDescription:
+    "Botanical & marble reception ballroom for up to 250 guests with transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
+  image: "/images/hero/ballroom.jpg",
+  imageAlt: "White House 250-Guest Grand Wedding Ballroom",
+  keywords: [
+    "250 guest wedding hall Sri Lanka",
+    "Halal wedding venue Sri Lanka",
+    "wedding packages LKR Sri Lanka",
+    "Poruwa and Nikah reception hall",
+    "White House wedding ballroom",
+  ],
+});
 
 const facilities = [
   {
@@ -156,12 +160,25 @@ const eventTypes = [
 ];
 
 export default function WeddingPage() {
+  const siteUrl = getSiteUrl();
+
   const weddingJsonLd = {
     "@context": "https://schema.org",
     "@type": "EventVenue",
+    "@id": `${siteUrl}/wedding#ballroom`,
     name: "White House Grand Wedding Ballroom",
     description:
       "Botanical marble reception hall and chandelier buffet promenade hosting weddings and private celebrations for up to 250 guests.",
+    url: toAbsoluteUrl("/wedding"),
+    image: [
+      toAbsoluteUrl("/images/hero/ballroom.jpg"),
+      toAbsoluteUrl("/images/buffet-hall.jpg"),
+    ],
+    telephone: "+94716009100",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "LK",
+    },
     maximumAttendeeCapacity: 250,
     makesOffer: [
       {
@@ -169,35 +186,80 @@ export default function WeddingPage() {
         name: "Pearl Wedding Package (Up to 100 Guests)",
         price: "85000",
         priceCurrency: "LKR",
+        url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
+        availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
         name: "Diamond Wedding Package (Up to 200 Guests)",
         price: "165000",
         priceCurrency: "LKR",
+        url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
+        availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
         name: "Royal Ballroom Wedding Package (Up to 250 Guests)",
         price: "295000",
         priceCurrency: "LKR",
+        url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
+        availability: "https://schema.org/InStock",
       },
     ],
   };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How many guests can the White House Wedding Ballroom accommodate?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our air-conditioned marble and botanical reception ballroom comfortably accommodates up to 250 seated guests, supported by an adjacent chandelier buffet promenade and over 200 private courtyard parking bays.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Are wedding banquets at White House Hotel 100% Halal and additive-free?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Every wedding banquet and reception menu is prepared in our 100% Halal-certified kitchen using natural whole spices and fresh ingredients with zero artificial taste enhancers.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What wedding packages are available?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We offer three transparent tiers: Pearl (up to 100 guests, LKR 85,000), Diamond (up to 200 guests, LKR 165,000), and Royal Ballroom (up to 250 guests, LKR 295,000), alongside bespoke Poruwa, Nikah, and homecoming reception planning.",
+        },
+      },
+    ],
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Weddings & Ballroom", path: "/wedding" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(weddingJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([weddingJsonLd, faqJsonLd, breadcrumbJsonLd]),
+        }}
       />
 
       <section className="relative min-h-[70vh] sm:min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
         <Image
-          src="/images/IMG_0998.PNG"
+          src="/images/hero/ballroom.jpg"
           alt="White House Grand Wedding Ballroom with botanical green walls and marble floors"
           fill
-          priority
+          preload
+          quality={90}
           sizes="100vw"
           className="object-cover object-center"
         />

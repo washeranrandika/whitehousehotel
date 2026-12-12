@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
 import { Prisma, MenuCategory } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  getSiteUrl,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 import { MenuClient, type MenuDish } from "./MenuClient";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/menu" },
-  title: "Dine & 100% Halal Menu",
+export const metadata: Metadata = buildPageMetadata({
+  title: "100% Halal Menu & Dining",
   description:
-    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts - cooked fresh with zero artificial enhancers.",
-  openGraph: {
-    url: "/menu",
-    title: "Dine & 100% Halal Menu | White House Hotel & Family Restaurant",
-    description:
-      "200+ additive-free Sri Lankan Rice & Curry, coastal seafood, saffron dum biryani, hoppers, and artisanal desserts.",
-    images: [
-      {
-        url: "/images/food/garlic_butter_prawns_1785926162414.png",
-        width: 1024,
-        height: 1024,
-        alt: "Cast-Iron Garlic Butter Prawns - White House Kitchen",
-      },
-    ],
-  },
-};
+    "Explore 200+ additive-free, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron dum biryani, hoppers, and desserts cooked fresh daily.",
+  path: "/menu",
+  ogTitle: "100% Halal Menu & Dining | White House Hotel",
+  ogDescription:
+    "200+ additive-free Sri Lankan Rice & Curry, coastal seafood, saffron dum biryani, hoppers, and artisanal desserts.",
+  image: "/images/hero/kitchen.jpg",
+  imageAlt: "Cast-Iron Garlic Butter Prawns - White House Kitchen",
+  keywords: [
+    "Halal Sri Lankan menu",
+    "Sri Lankan rice and curry",
+    "saffron chicken dum biryani",
+    "garlic butter prawns Sri Lanka",
+    "additive-free Halal dining",
+  ],
+});
 
 type MenuItemWithRelations = Prisma.MenuItemGetPayload<{
   include: {
@@ -177,5 +182,50 @@ export default async function MenuPage() {
 
   const categories = ["All", ...uniqueCategories];
 
-  return <MenuClient categories={categories} menuItems={menuItems} />;
+  const menuJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": `${getSiteUrl()}/menu#menu`,
+    name: `${SITE_NAME} — 100% Natural Halal Menu`,
+    description:
+      "Over 200 additive-free Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts prepared fresh daily.",
+    url: toAbsoluteUrl("/menu"),
+    inLanguage: "en",
+    hasMenuSection: uniqueCategories.map((categoryName) => ({
+      "@type": "MenuSection",
+      name: categoryName,
+      hasMenuItem: menuItems
+        .filter((item) => item.category === categoryName)
+        .slice(0, 10)
+        .map((item) => ({
+          "@type": "MenuItem",
+          name: item.name,
+          description: item.description || undefined,
+          image: toAbsoluteUrl(item.image),
+          suitableForDiet: "https://schema.org/HalalDiet",
+          offers: {
+            "@type": "Offer",
+            price: String(item.basePrice),
+            priceCurrency: "LKR",
+          },
+        })),
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Menu & Dining", path: "/menu" },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([menuJsonLd, breadcrumbJsonLd]),
+        }}
+      />
+      <MenuClient categories={categories} menuItems={menuItems} />
+    </>
+  );
 }

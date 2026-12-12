@@ -1,38 +1,66 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 import { BlogClient } from "./BlogClient";
 import { JOURNAL_POSTS } from "./posts-data";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog" },
-  title: "The Journal",
+export const metadata: Metadata = buildPageMetadata({
+  title: "The Journal & Event Guides",
   description:
-    "Culinary dispatches, 250-guest Sri Lankan wedding planning guides, and natural Halal kitchen notes from White House Hotel & Family Restaurant.",
-  openGraph: {
-    url: "/blog",
-    title: "The White House Journal | Stories & Kitchen Notes",
-    description:
-      "Culinary stories, 250-guest wedding choreography guides, and natural Halal spice notes from White House Hotel.",
-    images: [
-      {
-        url: "/images/food/chicken_biryani_1785926200420.png",
-        width: 1024,
-        height: 1024,
-        alt: "The White House Journal - Culinary & Event Dispatches",
-      },
-    ],
-  },
-};
+    "Read Sri Lankan wedding planning guides for up to 250 guests, natural Halal kitchen stories, and hospitality notes from White House Hotel.",
+  path: "/blog",
+  ogTitle: "The White House Journal | Culinary & Wedding Guides",
+  ogDescription:
+    "Culinary stories, 250-guest wedding choreography guides, and natural Halal spice notes from White House Hotel.",
+  image: "/images/hero/kitchen.jpg",
+  imageAlt: "The White House Journal - Culinary & Event Dispatches",
+});
 
 export default function BlogPage() {
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${SITE_NAME} Journal`,
+    url: toAbsoluteUrl("/blog"),
+    blogPost: JOURNAL_POSTS.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      url: toAbsoluteUrl(`/blog/${post.slug}`),
+      image: toAbsoluteUrl(post.coverImage),
+      datePublished: post.publishedAt.toISOString(),
+      author: {
+        "@type": "Organization",
+        name: post.author,
+      },
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Journal", path: "/blog" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([blogJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-secondary/20">
         <Image
-          src="/images/food/chicken_biryani_1785926200420.png"
+          src="/images/hero/kitchen.jpg"
           alt="The White House Journal - Culinary & Event Stories"
           fill
-          priority
+          preload
+          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

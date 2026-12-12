@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, FileText, Mail, Phone } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
   description:
-    "Terms of service and booking guidelines for restaurant dining, boutique hotel stays, and 250-guest wedding hall events at White House Hotel & Family Restaurant.",
-  openGraph: {
-    url: "/terms",
-    title: "Terms of Service | White House Hotel & Family Restaurant",
-    description:
-      "Booking, cancellation, and hospitality guidelines for dining, boutique stays, and 250-guest celebrations at White House Hotel.",
-  },
-};
+    "Booking guidelines and terms of service for restaurant dining, boutique hotel stays, and 250-guest wedding receptions at White House Hotel.",
+  path: "/terms",
+  ogTitle: "Terms of Service | White House Hotel",
+  ogDescription:
+    "Booking, cancellation, and hospitality guidelines for dining, boutique stays, and 250-guest celebrations at White House Hotel.",
+});
 
 const clauses = [
   {
@@ -81,8 +79,17 @@ const clauses = [
 ];
 
 export default function TermsOfServicePage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Terms of Service", path: "/terms" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Monochrome Editorial Header */}
       <section className="bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 border-b border-tertiary/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">

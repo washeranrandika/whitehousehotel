@@ -1,26 +1,102 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getSiteUrl, toAbsoluteUrl } from "@/lib/seo";
 import { JOURNAL_POSTS } from "./(site)/blog/posts-data";
 
+export const revalidate = 3600;
+
+const SITE_LAST_UPDATED = new Date("2026-12-12T00:00:00.000Z");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL}`
-      : "http://localhost:3000");
-  const now = new Date();
+  const siteUrl = getSiteUrl();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: siteUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/menu`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/wedding`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/gallery`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: siteUrl,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 1,
+      images: [
+        toAbsoluteUrl("/images/hero/mansion.jpg"),
+        toAbsoluteUrl("/images/hero/garden.jpg"),
+        toAbsoluteUrl("/images/hero/ballroom.jpg"),
+        toAbsoluteUrl("/images/hero/kitchen.jpg"),
+      ],
+    },
+    {
+      url: `${siteUrl}/menu`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: [
+        toAbsoluteUrl("/images/hero/kitchen.jpg"),
+        toAbsoluteUrl("/images/food/chicken_biryani_1785926200420.png"),
+        toAbsoluteUrl("/images/food/seafood_fried_rice_1785926143125.png"),
+      ],
+    },
+    {
+      url: `${siteUrl}/wedding`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: [
+        toAbsoluteUrl("/images/hero/ballroom.jpg"),
+        toAbsoluteUrl("/images/buffet-hall.jpg"),
+      ],
+    },
+    {
+      url: `${siteUrl}/services`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [
+        toAbsoluteUrl("/images/hero/mansion.jpg"),
+        toAbsoluteUrl("/images/hero/garden.jpg"),
+      ],
+    },
+    {
+      url: `${siteUrl}/about`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [toAbsoluteUrl("/images/hero/mansion.jpg")],
+    },
+    {
+      url: `${siteUrl}/gallery`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.75,
+      images: [
+        toAbsoluteUrl("/images/hero/mansion.jpg"),
+        toAbsoluteUrl("/images/hero/garden.jpg"),
+        toAbsoluteUrl("/images/hero/ballroom.jpg"),
+        toAbsoluteUrl("/images/hero/kitchen.jpg"),
+      ],
+    },
+    {
+      url: `${siteUrl}/blog`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/contact`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${siteUrl}/privacy`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteUrl}/terms`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 
   const seenSlugs = new Set<string>();
@@ -32,23 +108,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/blog/${post.slug}`,
       lastModified: post.publishedAt,
       changeFrequency: "monthly",
-      priority: 0.65,
+      priority: 0.7,
+      images: [toAbsoluteUrl(post.coverImage)],
     });
   }
 
   try {
     const dbPosts = await prisma.blogPost.findMany({
       where: { isPublished: true },
-      select: { slug: true, updatedAt: true, publishedAt: true },
+      select: { slug: true, updatedAt: true, publishedAt: true, coverImage: true },
     });
     for (const post of dbPosts) {
       if (!seenSlugs.has(post.slug)) {
         seenSlugs.add(post.slug);
         articleRoutes.push({
           url: `${siteUrl}/blog/${post.slug}`,
-          lastModified: post.updatedAt || post.publishedAt || now,
+          lastModified: post.updatedAt || post.publishedAt || SITE_LAST_UPDATED,
           changeFrequency: "monthly",
-          priority: 0.65,
+          priority: 0.7,
+          ...(post.coverImage
+            ? { images: [toAbsoluteUrl(post.coverImage)] }
+            : {}),
         });
       }
     }

@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Mail, Phone, ShieldCheck } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privacy" },
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Read how White House Hotel & Family Restaurant collects, protects, and uses guest information for dining reservations, boutique stays, and 250-guest wedding enquiries.",
-  openGraph: {
-    url: "/privacy",
-    title: "Privacy Policy | White House Hotel & Family Restaurant",
-    description:
-      "How White House Hotel & Family Restaurant protects guest privacy across table reservations, boutique suite stays, and event enquiries.",
-  },
-};
+    "Learn how White House Hotel & Family Restaurant collects and safeguards guest data across dining reservations, boutique stays, and 250-guest events.",
+  path: "/privacy",
+  ogTitle: "Privacy Policy | White House Hotel",
+  ogDescription:
+    "How White House Hotel & Family Restaurant protects guest privacy across table reservations, boutique suite stays, and event enquiries.",
+});
 
 const sections = [
   {
@@ -79,8 +77,17 @@ const sections = [
 ];
 
 export default function PrivacyPolicyPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Monochrome Editorial Header */}
       <section className="bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 border-b border-tertiary/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">

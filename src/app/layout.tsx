@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import {
+  DEFAULT_OG_ALT,
+  DEFAULT_OG_IMAGE,
+  getSiteUrl,
+  SHORT_SITE_NAME,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+const siteUrl = getSiteUrl();
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -26,20 +30,20 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0A0D10",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "White House Hotel & Family Restaurant",
+  applicationName: SITE_NAME,
   title: {
-    default: "White House Hotel & Family Restaurant | Dining, Stays & Weddings",
-    template: "%s | White House Hotel & Family Restaurant",
+    default: `${SITE_NAME} | Dining & Weddings`,
+    template: `%s | ${SHORT_SITE_NAME}`,
   },
   description:
-    "Enjoy 100% natural Halal Sri Lankan dining with zero artificial enhancers, tranquil boutique hotel stays, and wedding receptions for up to 250 guests at White House Hotel & Family Restaurant.",
+    "100% natural Halal Sri Lankan dining with zero artificial enhancers, sunlit boutique suites, and a 250-guest wedding ballroom at White House Hotel.",
   keywords: [
     "White House Hotel Sri Lanka",
     "White House Family Restaurant",
@@ -49,11 +53,11 @@ export const metadata: Metadata = {
     "wedding venue Sri Lanka",
     "Halal banquet hall",
     "boutique hotel accommodation Sri Lanka",
-    "event hall and catering",
+    "event hall and catering Sri Lanka",
   ],
-  authors: [{ name: "White House Hotel & Family Restaurant" }],
-  creator: "White House Hotel & Family Restaurant",
-  publisher: "White House Hotel & Family Restaurant",
+  authors: [{ name: SITE_NAME, url: siteUrl }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: { canonical: "/" },
   category: "hospitality",
   formatDetection: {
@@ -65,25 +69,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_LK",
     url: "/",
-    title: "White House Hotel & Family Restaurant | Dining, Stays & Weddings",
+    title: `${SITE_NAME} | Dining & Weddings`,
     description:
-      "100% natural Halal Sri Lankan dining, boutique stays, and wedding receptions for up to 250 guests.",
-    siteName: "White House Hotel & Family Restaurant",
+      "100% natural Halal Sri Lankan dining, sunlit boutique suites, and wedding receptions for up to 250 guests.",
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/opengraph-image.jpg",
+        url: toAbsoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: "White House Hotel & Family Restaurant - 100% Natural Halal Dining, Boutique Stays & 250-Guest Wedding Ballroom",
+        alt: DEFAULT_OG_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "White House Hotel & Family Restaurant",
+    title: `${SITE_NAME} | Dining & Weddings`,
     description:
       "100% natural Halal dining, boutique stays, and wedding receptions for up to 250 guests in Sri Lanka.",
-    images: ["/twitter-image.jpg"],
+    images: [toAbsoluteUrl("/twitter-image.jpg")],
   },
   robots: {
     index: true,
@@ -110,22 +114,31 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "White House Hotel & Family Restaurant",
+      name: SITE_NAME,
+      alternateName: SHORT_SITE_NAME,
       inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#venue` },
     },
     {
       "@type": ["Restaurant", "Hotel", "EventVenue"],
       "@id": `${siteUrl}/#venue`,
-      name: "White House Hotel & Family Restaurant",
-      alternateName: "White House Hotel",
+      name: SITE_NAME,
+      alternateName: SHORT_SITE_NAME,
       description:
         "Sunlit Sri Lankan hospitality estate offering 100% natural, additive-free Halal dining, boutique suites, and a wedding & event ballroom for up to 250 guests.",
       url: siteUrl,
-      logo: `${siteUrl}/logo-black.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: toAbsoluteUrl("/logo-black.png"),
+        width: 997,
+        height: 538,
+      },
       image: [
-        `${siteUrl}/opengraph-image.jpg`,
-        `${siteUrl}/images/main-1.PNG`,
-        `${siteUrl}/images/IMG_0998.PNG`,
+        toAbsoluteUrl(DEFAULT_OG_IMAGE),
+        toAbsoluteUrl("/images/hero/mansion.jpg"),
+        toAbsoluteUrl("/images/hero/garden.jpg"),
+        toAbsoluteUrl("/images/hero/ballroom.jpg"),
+        toAbsoluteUrl("/images/hero/kitchen.jpg"),
       ],
       founder: {
         "@type": "Person",
@@ -142,10 +155,21 @@ const structuredData = {
         "International",
         "Continental",
       ],
-      hasMenu: `${siteUrl}/menu`,
-      acceptsReservations: true,
+      hasMenu: toAbsoluteUrl("/menu"),
+      acceptsReservations: toAbsoluteUrl("/contact#booking-form"),
       telephone: "+94716009100",
       email: "sheranrandika@gmail.com",
+      sameAs: ["https://wa.me/94716009100"],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+94716009100",
+          email: "sheranrandika@gmail.com",
+          contactType: "reservations",
+          areaServed: "LK",
+          availableLanguage: ["English", "Sinhala", "Tamil"],
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         addressCountry: "LK",

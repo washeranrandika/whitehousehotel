@@ -313,25 +313,30 @@ export default function ContactPage() {
                       value: "White House Hotel & Restaurant, Sri Lanka",
                       href: "https://maps.google.com",
                     },
-                  ].map(({ icon: Icon, label, value, href }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      className="flex items-start gap-4 group"
-                    >
-                      <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center shrink-0 group- transition-colors">
-                        <Icon className="w-4 h-4 text-primary group-hover:text-secondary transition-colors" />
-                      </div>
-                      <div>
-                        <p className="text-[11px] text-tertiary uppercase tracking-wider">
-                          {label}
-                        </p>
-                        <p className="text-primary text-sm font-medium group-hover:text-primary transition-colors">
-                          {value}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
+                  ].map(({ icon: Icon, label, value, href }) => {
+                    const isExternal = href.startsWith("http");
+                    return (
+                      <a
+                        key={label}
+                        href={href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        className="flex items-start gap-4 group"
+                      >
+                        <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center shrink-0 group- transition-colors">
+                          <Icon className="w-4 h-4 text-primary group-hover:text-secondary transition-colors" />
+                        </div>
+                        <div>
+                          <p className="text-[11px] text-tertiary uppercase tracking-wider">
+                            {label}
+                          </p>
+                          <p className="text-primary text-sm font-medium group-hover:text-primary transition-colors">
+                            {value}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
 

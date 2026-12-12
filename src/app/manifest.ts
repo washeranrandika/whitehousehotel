@@ -2,14 +2,17 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: "White House Hotel & Family Restaurant",
     short_name: "White House",
     description:
       "100% natural Halal Sri Lankan dining, sunlit boutique suites, and wedding receptions for up to 250 guests.",
+    lang: "en",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAF8F5",
-    theme_color: "#0A0D10",
+    background_color: "#FFFFFF",
+    theme_color: "#000000",
+    categories: ["food", "travel", "hospitality"],
     icons: [
       {
         src: "/icon-192.png",

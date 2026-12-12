@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 import { GalleryClient, type LookbookItem } from "./GalleryClient";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/gallery" },
-  title: "Visual Lookbook & Gallery",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Photo Gallery & Lookbook",
   description:
-    "Explore the sunlit architecture, garden patio, 250-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Family Restaurant.",
-  openGraph: {
-    url: "/gallery",
-    title: "Estate Visual Lookbook | White House Hotel",
-    description:
-      "Inspect our sunlit white colonnades, bougainvillea garden lawn, 250-guest ballroom, and natural Halal culinary photography.",
-    images: [
-      {
-        url: "/images/outdoor-patio.jpg",
-        width: 1024,
-        height: 1024,
-        alt: "White House Hotel Garden Lawn & Patio Lookbook",
-      },
-    ],
-  },
-};
+    "Browse sunlit white colonnades, bougainvillea garden dining, our 250-guest botanical ballroom, and freshly cooked Halal dishes at White House Hotel.",
+  path: "/gallery",
+  ogTitle: "Estate Visual Lookbook & Gallery | White House Hotel",
+  ogDescription:
+    "Inspect our sunlit white colonnades, bougainvillea garden lawn, 250-guest ballroom, and natural Halal culinary photography.",
+  image: "/images/hero/garden.jpg",
+  imageAlt: "White House Hotel Garden Lawn & Patio Lookbook",
+});
 
 const lookbookItems: LookbookItem[] = [
   {
@@ -104,15 +101,40 @@ const lookbookItems: LookbookItem[] = [
 ];
 
 export default function GalleryPage() {
+  const galleryJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: `${SITE_NAME} Visual Lookbook`,
+    url: toAbsoluteUrl("/gallery"),
+    associatedMedia: lookbookItems.map((item) => ({
+      "@type": "ImageObject",
+      name: item.label,
+      caption: item.caption,
+      contentUrl: toAbsoluteUrl(item.src),
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Gallery", path: "/gallery" },
+  ]);
+
   return (
     <>
-      
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([galleryJsonLd, breadcrumbJsonLd]),
+        }}
+      />
+
       <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
-          src="/images/outdoor-patio.jpg"
+          src="/images/hero/garden.jpg"
           alt="White House Hotel & Restaurant Visual Lookbook"
           fill
-          priority
+          preload
+          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

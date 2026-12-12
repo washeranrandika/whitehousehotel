@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Award,
   Leaf,
@@ -10,27 +9,25 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  getSiteUrl,
+  SITE_NAME,
+  toAbsoluteUrl,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
+export const metadata: Metadata = buildPageMetadata({
   title: "Our Story & Heritage",
   description:
-    "Discover the story of White House Hotel & Family Restaurant - founded in 2009 and guided by Mr. Tikiri Kumara with a 100% natural, Halal-certified culinary philosophy.",
-  openGraph: {
-    url: "/about",
-    title: "Our Story & Heritage | White House Hotel",
-    description:
-      "Over 15 years of Sri Lankan hospitality guided by Mr. Tikiri Kumara - uniting 100% natural Halal dining, boutique stays, and 250-guest celebrations.",
-    images: [
-      {
-        url: "/images/main-1.PNG",
-        width: 1200,
-        height: 900,
-        alt: "White House Hotel & Family Restaurant Heritage Architecture",
-      },
-    ],
-  },
-};
+    "Founded in 2009 by Mr. Tikiri Kumara, White House Hotel unites 100% natural Halal Sri Lankan cooking, boutique stays, and 250-guest hospitality.",
+  path: "/about",
+  ogTitle: "Our Story & Heritage | White House Hotel",
+  ogDescription:
+    "Over 15 years of Sri Lankan hospitality guided by Mr. Tikiri Kumara — uniting 100% natural Halal dining, boutique stays, and 250-guest celebrations.",
+  image: "/images/hero/mansion.jpg",
+  imageAlt: "White House Hotel & Family Restaurant Heritage Architecture",
+});
 
 const milestones = [
   {
@@ -83,14 +80,34 @@ const hallmarks = [
 ];
 
 export default function AboutPage() {
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${SITE_NAME}`,
+    url: toAbsoluteUrl("/about"),
+    mainEntity: { "@id": `${getSiteUrl()}/#venue` },
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Our Story", path: "/about" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([aboutJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
-          src="/images/main-1.PNG"
+          src="/images/hero/mansion.jpg"
           alt="White House Hotel & Restaurant sunlit white colonnades"
           fill
-          priority
+          preload
+          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-30"
         />
