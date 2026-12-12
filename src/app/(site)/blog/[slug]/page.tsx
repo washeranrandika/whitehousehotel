@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { LinkButton } from "@/components/ui/LinkButton";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { formatDate, readingTime } from "@/lib/utils";
 import { JOURNAL_POSTS } from "../posts-data";
 
@@ -36,31 +37,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = JOURNAL_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
-    return (
-      <div className="min-h-[75vh] pt-28 bg-secondary flex items-center justify-center px-6">
-        <div className="text-center max-w-md space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold">
-            The Journal
-          </p>
-          <h1 className="font-serif text-4xl text-primary">
-            Dispatch Not Found
-          </h1>
-          <p className="text-sm text-tertiary font-light">
-            The article you are looking for may have moved. Explore our latest
-            stories from the kitchen and ballroom below.
-          </p>
-          <LinkButton
-            variant="primary"
-            size="md"
-            href="/blog"
-            className="gap-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-secondary" />
-            <span>Back to Journal</span>
-          </LinkButton>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   const related = JOURNAL_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
