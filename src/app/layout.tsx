@@ -96,6 +96,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    other: {
+      "msvalidate.01": "A85396D0434DBD6771F317BFC00752C5",
+    },
+  },
 };
 
 const structuredData = {
