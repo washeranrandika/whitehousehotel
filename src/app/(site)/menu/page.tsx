@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/menu" },
   title: "Dine & 100% Halal Menu",
   description:
-    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts — cooked fresh with zero artificial enhancers.",
+    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts - cooked fresh with zero artificial enhancers.",
   openGraph: {
     url: "/menu",
     title: "Dine & 100% Halal Menu | White House Hotel & Family Restaurant",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: "/images/food/garlic_butter_prawns_1785926162414.png",
         width: 1024,
         height: 1024,
-        alt: "Cast-Iron Garlic Butter Prawns — White House Kitchen",
+        alt: "Cast-Iron Garlic Butter Prawns - White House Kitchen",
       },
     ],
   },
@@ -172,8 +172,8 @@ export default async function MenuPage() {
   const uniqueCategories = useFallback
     ? Array.from(new Set(fallbackMenuDishes.map((d) => d.category)))
     : dbCategories.length > 0
-    ? dbCategories.map((c) => c.name)
-    : Array.from(new Set(mappedItems.map((d) => d.category)));
+      ? dbCategories.map((c) => c.name)
+      : Array.from(new Set(mappedItems.map((d) => d.category)));
 
   const categories = ["All", ...uniqueCategories];
 

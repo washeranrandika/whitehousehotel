@@ -191,7 +191,7 @@ export default function WeddingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(weddingJsonLd) }}
       />
-      
+
       <section className="relative min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-36 pb-20 lg:pt-44 lg:pb-28">
         <Image
           src="/images/IMG_0998.PNG"
@@ -220,7 +220,7 @@ export default function WeddingPage() {
             </h1>
             <p className="text-secondary/80 text-base sm:text-lg max-w-xl font-light leading-relaxed">
               Arrive beneath sunlit white colonnades into a luminous marble and
-              botanical ballroom — backed by an additive-free 100% Halal banquet
+              botanical ballroom - backed by an additive-free 100% Halal banquet
               kitchen and dedicated coordination.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -247,7 +247,6 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      
       <section className="py-24 lg:py-28 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
@@ -261,8 +260,8 @@ export default function WeddingPage() {
               </h2>
             </div>
             <p className="text-tertiary text-sm sm:text-base max-w-md font-light leading-relaxed">
-              Every wedding unfolds across three connected architectural zones so
-              arrival, dining, and celebration feel unhurried.
+              Every wedding unfolds across three connected architectural zones
+              so arrival, dining, and celebration feel unhurried.
             </p>
           </div>
 
@@ -317,7 +316,6 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      
       <section className="py-24 lg:py-28 bg-secondary border-y border-tertiary/8">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -329,15 +327,15 @@ export default function WeddingPage() {
               <span className="italic text-primary">Wedding Packages.</span>
             </h2>
             <p className="text-tertiary text-base font-light leading-relaxed">
-              Every tier can be tailored by our Head of Chef and floral coordinator to
-              honour your family&apos;s traditions.
+              Every tier can be tailored by our Head of Chef and floral
+              coordinator to honour your family&apos;s traditions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
             {packages.map((pkg) => {
               const enquiryUrl = `/contact?type=Wedding&guests=${encodeURIComponent(
-                `${pkg.capacity} · ${pkg.name}`
+                `${pkg.capacity} · ${pkg.name}`,
               )}#booking-form`;
 
               return (
@@ -392,7 +390,10 @@ export default function WeddingPage() {
 
                     <ul className="space-y-3.5 mb-8">
                       {pkg.services.map((s) => (
-                        <li key={s} className="flex items-start gap-2.5 text-sm">
+                        <li
+                          key={s}
+                          className="flex items-start gap-2.5 text-sm"
+                        >
                           <Check
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
                               pkg.featured ? "text-secondary" : "text-primary"
@@ -428,7 +429,6 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      
       <section className="py-24 lg:py-28 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mb-14">
@@ -450,7 +450,9 @@ export default function WeddingPage() {
                 <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center mb-4 text-primary">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-2xl text-primary mb-1.5">{label}</h3>
+                <h3 className="font-serif text-2xl text-primary mb-1.5">
+                  {label}
+                </h3>
                 <p className="text-tertiary text-xs sm:text-sm font-light leading-relaxed">
                   {desc}
                 </p>
@@ -458,7 +460,6 @@ export default function WeddingPage() {
             ))}
           </div>
 
-          
           <div className="bg-primary text-secondary rounded-2xl p-8 sm:p-12 border border-tertiary/25">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-secondary/10">
               <div>

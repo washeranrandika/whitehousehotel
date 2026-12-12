@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Leaf, ShieldCheck, Users, Check, ArrowRight } from "lucide-react";
+import {
+  Award,
+  Leaf,
+  ShieldCheck,
+  Users,
+  Check,
+  ArrowRight,
+} from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "Our Story & Heritage",
   description:
-    "Discover the story of White House Hotel & Family Restaurant — founded in 2009 and guided by Mr. Tikiri Kumara with a 100% natural, Halal-certified culinary philosophy.",
+    "Discover the story of White House Hotel & Family Restaurant - founded in 2009 and guided by Mr. Tikiri Kumara with a 100% natural, Halal-certified culinary philosophy.",
   openGraph: {
     url: "/about",
     title: "Our Story & Heritage | White House Hotel",
     description:
-      "Over 15 years of Sri Lankan hospitality guided by Mr. Tikiri Kumara — uniting 100% natural Halal dining, boutique stays, and 250-guest celebrations.",
+      "Over 15 years of Sri Lankan hospitality guided by Mr. Tikiri Kumara - uniting 100% natural Halal dining, boutique stays, and 250-guest celebrations.",
     images: [
       {
         url: "/images/main-1.PNG",
@@ -66,7 +73,7 @@ const milestones = [
 
 const hallmarks = [
   "Personally owned & guided by Mr. Tikiri Kumara",
-  "100% natural ingredients — zero artificial taste enhancers",
+  "100% natural ingredients - zero artificial taste enhancers",
   "Led by our seasoned Head of Chef & 150+ hospitality staff",
   "100% Halal-certified dining & banquet kitchen",
   "250-guest marble & botanical grand ballroom",
@@ -78,7 +85,6 @@ const hallmarks = [
 export default function AboutPage() {
   return (
     <>
-      
       <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/main-1.PNG"
@@ -99,14 +105,13 @@ export default function AboutPage() {
             <span className="italic text-secondary">Honest Hospitality.</span>
           </h1>
           <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            Guided by founder Mr. Tikiri Kumara, White House has spent over 15 years
-            bringing families together around wholesome food, sunlit architecture, and
-            joyful celebrations.
+            Guided by founder Mr. Tikiri Kumara, White House has spent over 15
+            years bringing families together around wholesome food, sunlit
+            architecture, and joyful celebrations.
           </p>
         </div>
       </section>
 
-      
       <section className="py-24 lg:py-28 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center mb-24">
@@ -124,23 +129,26 @@ export default function AboutPage() {
                   <strong className="font-medium text-primary">
                     Owner Mr. Tikiri Kumara
                   </strong>{" "}
-                  with a conviction that luxury hospitality begins with care for guest
-                  well-being.
+                  with a conviction that luxury hospitality begins with care for
+                  guest well-being.
                 </p>
                 <p>
                   Under our{" "}
-                  <strong className="font-medium text-primary">Head of Chef</strong>,
-                  our kitchen follows an uncompromising standard:{" "}
+                  <strong className="font-medium text-primary">
+                    Head of Chef
+                  </strong>
+                  , our kitchen follows an uncompromising standard:{" "}
                   <strong className="font-medium text-primary">
                     we never use MSG or artificial taste enhancers
                   </strong>
-                  . Every curry paste, saffron stock, and coastal seafood glaze is
-                  built slowly from fresh produce and whole roasted Ceylon spices.
+                  . Every curry paste, saffron stock, and coastal seafood glaze
+                  is built slowly from fresh produce and whole roasted Ceylon
+                  spices.
                 </p>
                 <p>
-                  Today, more than 150 team members carry that promise across our
-                  restaurant, garden lawn, boutique suites, and 250-guest grand
-                  ballroom.
+                  Today, more than 150 team members carry that promise across
+                  our restaurant, garden lawn, boutique suites, and 250-guest
+                  grand ballroom.
                 </p>
               </div>
             </div>
@@ -175,7 +183,9 @@ export default function AboutPage() {
                   <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif text-2xl text-primary mb-2">{title}</h3>
+                  <h3 className="font-serif text-2xl text-primary mb-2">
+                    {title}
+                  </h3>
                   <p className="text-tertiary text-sm font-light leading-relaxed">
                     {desc}
                   </p>
@@ -184,7 +194,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-24">
             {[
               {
@@ -224,7 +233,6 @@ export default function AboutPage() {
             ))}
           </div>
 
-          
           <div className="bg-secondary rounded-2xl border border-tertiary/8 p-8 sm:p-14">
             <div className="max-w-2xl mb-10">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
@@ -253,7 +261,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      
       <section className="py-24 lg:py-28 bg-primary text-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 mb-12 border-b border-secondary/10">
@@ -287,7 +294,9 @@ export default function AboutPage() {
                   <span className="font-serif italic text-4xl text-secondary block mb-3">
                     {m.year}
                   </span>
-                  <h3 className="font-serif text-2xl text-secondary mb-2">{m.title}</h3>
+                  <h3 className="font-serif text-2xl text-secondary mb-2">
+                    {m.title}
+                  </h3>
                   <p className="text-sm text-secondary/70 font-light leading-relaxed">
                     {m.description}
                   </p>

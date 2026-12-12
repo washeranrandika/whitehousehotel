@@ -62,7 +62,7 @@ const services = [
     eyebrow: "Dine · Natural Halal Kitchen",
     title: "Restaurant & Fine Dining",
     description:
-      "An unhurried culinary destination serving over 200 Sri Lankan Rice & Curry, saffron biryani, and coastal seafood dishes — cooked fresh daily with zero artificial flavour enhancers.",
+      "An unhurried culinary destination serving over 200 Sri Lankan Rice & Curry, saffron biryani, and coastal seafood dishes - cooked fresh daily with zero artificial flavour enhancers.",
     features: [
       "200+ Fresh Natural Dishes",
       "100% Halal Certified Kitchen",
@@ -112,7 +112,8 @@ const services = [
       "Ideal for Intimate Gatherings",
     ],
     ctaLabel: "Reserve Garden Lawn",
-    ctaHref: "/contact?type=Table%20Reservation&guests=6%E2%80%938%20Guests%20%C2%B7%20Garden%20Patio#booking-form",
+    ctaHref:
+      "/contact?type=Table%20Reservation&guests=6%E2%80%938%20Guests%20%C2%B7%20Garden%20Patio#booking-form",
     imgSrc: "/images/outdoor-patio.jpg",
   },
   {
@@ -122,7 +123,7 @@ const services = [
     eyebrow: "Off-Site · Island Hospitality",
     title: "Bespoke Outdoor Catering",
     description:
-      "Bring the signature flavours of the White House Halal kitchen to your home, corporate campus, or marquee venue — complete with silver chafing service and uniformed staff.",
+      "Bring the signature flavours of the White House Halal kitchen to your home, corporate campus, or marquee venue - complete with silver chafing service and uniformed staff.",
     features: [
       "Custom Menu Curation",
       "100% Natural Halal Preparation",
@@ -172,7 +173,8 @@ const services = [
       "Pre-Ordered Feast Options",
     ],
     ctaLabel: "Reserve Private Dining",
-    ctaHref: "/contact?type=Table%20Reservation&guests=10%2B%20Guests%20%C2%B7%20Private%20Dining#booking-form",
+    ctaHref:
+      "/contact?type=Table%20Reservation&guests=10%2B%20Guests%20%C2%B7%20Private%20Dining#booking-form",
     imgSrc: "/images/food/chicken_biryani_1785926200420.png",
   },
 ];
@@ -180,7 +182,6 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      
       <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/main-1.PNG"
@@ -201,13 +202,12 @@ export default function ServicesPage() {
             <span className="italic text-secondary">Gather.</span>
           </h1>
           <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            Explore every facet of the White House precinct — from sunlit upstairs
-            suites and garden tables to full-scale event catering.
+            Explore every facet of the White House precinct - from sunlit
+            upstairs suites and garden tables to full-scale event catering.
           </p>
         </div>
       </section>
 
-      
       <div className="bg-secondary border-b border-tertiary/10">
         <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
           {services.map((svc) => (
@@ -224,7 +224,6 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      
       <section className="py-20 lg:py-28 bg-secondary">
         <div className="max-w-7xl mx-auto px-6 space-y-24 lg:space-y-28">
           {services.map((svc, i) => {
@@ -236,7 +235,6 @@ export default function ServicesPage() {
                 id={svc.id}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center scroll-mt-28"
               >
-                
                 <div className={`lg:col-span-6 ${!isEven ? "lg:order-2" : ""}`}>
                   <div className="aspect-[16/11] rounded-2xl overflow-hidden img-zoom border border-tertiary/10 shadow-lg relative bg-secondary">
                     <Image
@@ -252,8 +250,9 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                
-                <div className={`lg:col-span-6 space-y-6 ${!isEven ? "lg:order-1" : ""}`}>
+                <div
+                  className={`lg:col-span-6 space-y-6 ${!isEven ? "lg:order-1" : ""}`}
+                >
                   <div className="inline-flex items-center gap-3">
                     <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center text-primary">
                       <Icon className="w-5 h-5" />

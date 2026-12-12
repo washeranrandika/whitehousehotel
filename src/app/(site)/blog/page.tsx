@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: "/images/food/chicken_biryani_1785926200420.png",
         width: 1024,
         height: 1024,
-        alt: "The White House Journal — Culinary & Event Dispatches",
+        alt: "The White House Journal - Culinary & Event Dispatches",
       },
     ],
   },
@@ -27,7 +27,6 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      
       <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-secondary/20">
         <Image
           src="/images/food/chicken_biryani_1785926200420.png"

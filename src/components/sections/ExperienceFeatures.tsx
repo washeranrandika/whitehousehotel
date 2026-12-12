@@ -12,7 +12,11 @@ import {
   Car,
   ShieldCheck,
 } from "lucide-react";
-import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
+import {
+  FadeUp,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/AnimatedSection";
 
 const pillars = [
   {
@@ -20,7 +24,7 @@ const pillars = [
     tag: "Dine · Restaurant & Lawn",
     title: "Natural Kitchen & Garden Lawn",
     description:
-      "Over 200 Sri Lankan, biryani, and coastal seafood dishes cooked fresh to order with 100% natural produce and zero artificial enhancers — served indoors or beneath our garden parasols.",
+      "Over 200 Sri Lankan, biryani, and coastal seafood dishes cooked fresh to order with 100% natural produce and zero artificial enhancers - served indoors or beneath our garden parasols.",
     image: "/images/outdoor-patio.jpg",
     alt: "Al fresco garden lawn dining at White House Hotel & Restaurant",
     meta: "6:00 AM – 11:00 PM · 100% Halal",
@@ -83,7 +87,6 @@ export function ExperienceFeatures() {
   return (
     <section className="py-20 lg:py-28 bg-secondary">
       <div className="max-w-7xl mx-auto px-6">
-        
         <FadeUp>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-tertiary/10">
             <div className="max-w-2xl">
@@ -92,17 +95,19 @@ export function ExperienceFeatures() {
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
                 Three Worlds,{" "}
-                <span className="italic text-primary">One White-Columned Estate.</span>
+                <span className="italic text-primary">
+                  One White-Columned Estate.
+                </span>
               </h2>
             </div>
             <p className="text-tertiary text-sm sm:text-base max-w-md font-light leading-relaxed">
-              Inspired by timeless sanctuary venues, move effortlessly from morning garden
-              dining to grand evening receptions and restful upstairs suites.
+              Inspired by timeless sanctuary venues, move effortlessly from
+              morning garden dining to grand evening receptions and restful
+              upstairs suites.
             </p>
           </div>
         </FadeUp>
 
-        
         <StaggerContainer
           className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-12"
           stagger={0.1}
@@ -116,7 +121,6 @@ export function ExperienceFeatures() {
                   href={pillar.href}
                   className="group flex flex-col h-full bg-secondary rounded-2xl overflow-hidden border border-tertiary/8 shadow-lg hover:shadow-lg transition-all duration-500"
                 >
-                  
                   <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[10/11] overflow-hidden bg-secondary">
                     <Image
                       src={pillar.image}
@@ -127,7 +131,6 @@ export function ExperienceFeatures() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/65 via-transparent to-transparent" />
 
-                    
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
                       <span className="bg-secondary/92 backdrop-blur-md text-primary text-[10.5px] font-semibold uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full">
                         {pillar.tag}
@@ -137,14 +140,12 @@ export function ExperienceFeatures() {
                       </span>
                     </div>
 
-                    
                     <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-secondary/90 font-medium">
                       <Icon className="w-3.5 h-3.5 text-secondary" />
                       <span>{pillar.meta}</span>
                     </div>
                   </div>
 
-                  
                   <div className="p-7 flex-1 flex flex-col justify-between">
                     <div>
                       <h3 className="font-serif text-3xl font-normal text-primary group-hover:text-primary transition-colors leading-tight mb-3">
@@ -170,14 +171,17 @@ export function ExperienceFeatures() {
           })}
         </StaggerContainer>
 
-        
         <FadeUp delay={0.15}>
           <div className="mt-14 rounded-2xl bg-secondary border border-tertiary/8 p-6 sm:p-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x divide-primary/10">
               {estateAmenities.map(({ icon: Icon, label, detail }, idx) => (
                 <div
                   key={label}
-                  className={idx > 0 ? "lg:pl-6 flex items-start gap-3.5" : "flex items-start gap-3.5"}
+                  className={
+                    idx > 0
+                      ? "lg:pl-6 flex items-start gap-3.5"
+                      : "flex items-start gap-3.5"
+                  }
                 >
                   <div className="w-9 h-9 rounded-lg bg-secondary border border-tertiary/10 flex items-center justify-center shrink-0 text-primary">
                     <Icon className="w-4 h-4" />

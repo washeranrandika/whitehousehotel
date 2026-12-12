@@ -63,7 +63,6 @@ export function MenuClient({
 
   return (
     <>
-      
       <section className="relative bg-primary text-secondary pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/outdoor-patio.jpg"
@@ -87,16 +86,15 @@ export function MenuClient({
           </h1>
 
           <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            Prepared fresh to order under our Head of Chef — featuring whole roasted
-            Ceylon spices, lagoon seafood, saffron biryanis, and morning hoppers.
+            Prepared fresh to order under our Head of Chef - featuring whole
+            roasted Ceylon spices, lagoon seafood, saffron biryanis, and morning
+            hoppers.
           </p>
         </div>
       </section>
 
-      
       <section className="py-16 lg:py-24 bg-secondary min-h-[70vh]">
         <div className="max-w-7xl mx-auto px-6">
-          
           <div className="bg-secondary rounded-2xl border border-tertiary/10 p-4 sm:p-5 shadow-lg mb-8">
             <div className="flex flex-col lg:flex-row gap-3.5 items-stretch lg:items-center justify-between">
               <div className="relative flex-1">
@@ -117,17 +115,16 @@ export function MenuClient({
                   size="sm"
                   onClick={() => setFeaturedOnly(!featuredOnly)}
                   className="gap-2 rounded-xl px-5 py-3"
-               >
+                >
                   <Sparkles
                     className={cn(
                       "w-3.5 h-3.5",
-                      featuredOnly ? "text-secondary" : "text-primary"
+                      featuredOnly ? "text-secondary" : "text-primary",
                     )}
                   />
                   <span>Chef&apos;s Signatures</span>
                 </Button>
 
-                
                 <div className="inline-flex bg-secondary p-1 rounded-xl border border-tertiary/10">
                   <Button
                     type="button"
@@ -136,7 +133,7 @@ export function MenuClient({
                     onClick={() => setViewMode("cards")}
                     className="gap-1.5 rounded-lg px-3.5 py-2 normal-case tracking-normal"
                     aria-label="Visual card view"
-                 >
+                  >
                     <LayoutGrid className="w-3.5 h-3.5 text-primary" />
                     <span>Gallery</span>
                   </Button>
@@ -147,7 +144,7 @@ export function MenuClient({
                     onClick={() => setViewMode("ledger")}
                     className="gap-1.5 rounded-lg px-3.5 py-2 normal-case tracking-normal"
                     aria-label="Print menu ledger view"
-                 >
+                  >
                     <BookOpen className="w-3.5 h-3.5 text-primary" />
                     <span>Print Menu</span>
                   </Button>
@@ -155,7 +152,6 @@ export function MenuClient({
               </div>
             </div>
 
-            
             <div className="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-tertiary/8 no-scrollbar">
               {categories.map((cat) => {
                 const active = activeCategory === cat;
@@ -167,7 +163,7 @@ export function MenuClient({
                     size="sm"
                     onClick={() => setActiveCategory(cat)}
                     className="px-4 py-2 whitespace-nowrap"
-                 >
+                  >
                     {cat}
                   </Button>
                 );
@@ -175,7 +171,6 @@ export function MenuClient({
             </div>
           </div>
 
-          
           {filtered.length === 0 ? (
             <div className="text-center py-20 bg-secondary rounded-2xl border border-tertiary/10">
               <Utensils className="w-10 h-10 text-primary/50 mx-auto mb-3" />
@@ -195,7 +190,7 @@ export function MenuClient({
                   setFeaturedOnly(false);
                 }}
                 className="rounded-lg"
-             >
+              >
                 Reset All Filters
               </Button>
             </div>
@@ -205,7 +200,7 @@ export function MenuClient({
                 <article
                   key={item.id}
                   className="bg-secondary rounded-2xl overflow-hidden border border-tertiary/8 shadow-lg hover:shadow-lg transition-all duration-500 group flex flex-col justify-between"
-               >
+                >
                   <div className="aspect-[4/3] bg-secondary img-zoom relative overflow-hidden">
                     <Image
                       src={item.image}
@@ -245,9 +240,7 @@ export function MenuClient({
                       <div className="flex items-center gap-2 flex-wrap">
                         <SpiceBadge level={item.spiceLevel} />
                         {item.dietaryTags?.map((tag) => (
-                          <Badge key={tag.name}>
-                            {tag.name}
-                          </Badge>
+                          <Badge key={tag.name}>{tag.name}</Badge>
                         ))}
                       </div>
                       {item.prepTime && (
@@ -277,7 +270,7 @@ export function MenuClient({
                   <div
                     key={item.id}
                     className="pb-6 border-b border-tertiary/8 flex items-start gap-4"
-                 >
+                  >
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-secondary border border-tertiary/10">
                       <Image
                         src={item.image}
@@ -307,9 +300,7 @@ export function MenuClient({
                       <div className="flex items-center gap-2 flex-wrap">
                         <SpiceBadge level={item.spiceLevel} />
                         {item.dietaryTags?.map((tag) => (
-                          <Badge key={tag.name}>
-                            {tag.name}
-                          </Badge>
+                          <Badge key={tag.name}>{tag.name}</Badge>
                         ))}
                       </div>
                     </div>
@@ -319,7 +310,6 @@ export function MenuClient({
             </div>
           )}
 
-          
           <div className="mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-2">
@@ -327,7 +317,9 @@ export function MenuClient({
               </p>
               <h3 className="font-serif text-3xl sm:text-4xl text-primary font-normal">
                 Reserve a garden table or{" "}
-                <span className="italic text-primary">custom banquet menu.</span>
+                <span className="italic text-primary">
+                  custom banquet menu.
+                </span>
               </h3>
             </div>
             <LinkButton
@@ -335,7 +327,7 @@ export function MenuClient({
               size="lg"
               href="/contact?type=Table%20Reservation#booking-form"
               className="shrink-0 gap-3 group"
-           >
+            >
               <span>Reserve Your Table</span>
               <ArrowRight className="w-4 h-4 text-secondary transition-transform group-hover:translate-x-1" />
             </LinkButton>

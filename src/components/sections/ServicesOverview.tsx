@@ -1,8 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { Utensils, Hotel, Heart, ChefHat, PartyPopper, Coffee, ArrowRight } from "lucide-react";
-import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
+import {
+  Utensils,
+  Hotel,
+  Heart,
+  ChefHat,
+  PartyPopper,
+  Coffee,
+  ArrowRight,
+} from "lucide-react";
+import {
+  FadeUp,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/AnimatedSection";
 
 const services = [
   {
@@ -60,7 +72,6 @@ export function ServicesOverview() {
     <section className="py-24 lg:py-28 bg-secondary">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
           <FadeUp className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="space-y-5">
               <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
@@ -68,14 +79,13 @@ export function ServicesOverview() {
               </p>
               <h2 className="font-serif text-4xl md:text-[52px] font-normal text-primary leading-[1.04] tracking-[-0.015em]">
                 Every Occasion,{" "}
-                <span className="italic text-primary">
-                  Considered
-                </span>
+                <span className="italic text-primary">Considered</span>
               </h2>
               <div className="w-12 h-px bg-secondary" />
               <p className="text-tertiary text-base leading-relaxed font-light">
-                A complete hospitality estate under one roof — thoughtfully designed to
-                shift seamlessly from intimate dining to grand celebrations.
+                A complete hospitality estate under one roof - thoughtfully
+                designed to shift seamlessly from intimate dining to grand
+                celebrations.
               </p>
               <div className="pt-2">
                 <Link
@@ -89,7 +99,6 @@ export function ServicesOverview() {
             </div>
           </FadeUp>
 
-          
           <StaggerContainer
             className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 border-t border-l border-tertiary/12"
             stagger={0.07}

@@ -74,7 +74,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "White House Hotel & Family Restaurant — 100% Natural Halal Dining, Boutique Stays & 250-Guest Wedding Ballroom",
+        alt: "White House Hotel & Family Restaurant - 100% Natural Halal Dining, Boutique Stays & 250-Guest Wedding Ballroom",
       },
     ],
   },

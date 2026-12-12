@@ -5,7 +5,15 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send, Sparkles } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  MessageCircle,
+  Send,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const schema = z.object({
@@ -41,7 +49,7 @@ function ContactFormSection() {
       eventType: prefilledType,
       eventDate: prefilledDate,
       subject: prefilledType
-        ? `${prefilledType}${prefilledGuests ? ` — ${prefilledGuests}` : ""}`
+        ? `${prefilledType}${prefilledGuests ? ` - ${prefilledGuests}` : ""}`
         : "",
       message:
         prefilledType || prefilledGuests
@@ -61,8 +69,8 @@ function ContactFormSection() {
       setValue(
         "subject",
         `${prefilledType || "Reservation"}${
-          prefilledGuests ? ` — ${prefilledGuests}` : ""
-        }`
+          prefilledGuests ? ` - ${prefilledGuests}` : ""
+        }`,
       );
       setValue(
         "message",
@@ -70,7 +78,7 @@ function ContactFormSection() {
           prefilledType || "a reservation"
         }${prefilledGuests ? ` for ${prefilledGuests}` : ""}${
           prefilledDate ? ` on ${prefilledDate}` : ""
-        }.`
+        }.`,
       );
     }
   }, [prefilledType, prefilledDate, prefilledGuests, setValue]);
@@ -95,7 +103,10 @@ function ContactFormSection() {
   };
 
   return (
-    <div id="booking-form" className="bg-secondary border border-tertiary/10 rounded-2xl p-8 md:p-10">
+    <div
+      id="booking-form"
+      className="bg-secondary border border-tertiary/10 rounded-2xl p-8 md:p-10"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h2 className="font-serif text-3xl font-normal text-primary">
           Reservation &amp; Private Enquiry
@@ -113,10 +124,12 @@ function ContactFormSection() {
           <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
             <Send className="w-7 h-7 text-tertiary" />
           </div>
-          <h3 className="font-serif text-3xl text-primary mb-2">Enquiry Received</h3>
+          <h3 className="font-serif text-3xl text-primary mb-2">
+            Enquiry Received
+          </h3>
           <p className="text-tertiary">
-            Thank you for contacting White House. Our concierge desk will respond
-            shortly.
+            Thank you for contacting White House. Our concierge desk will
+            respond shortly.
           </p>
           <Button
             type="button"
@@ -141,7 +154,9 @@ function ContactFormSection() {
                 placeholder="Your full name"
               />
               {errors.name && (
-                <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.name.message}
+                </p>
               )}
             </div>
             <div>
@@ -155,7 +170,9 @@ function ContactFormSection() {
                 placeholder="your@email.com"
               />
               {errors.email && (
-                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.email.message}
+                </p>
               )}
             </div>
           </div>
@@ -223,11 +240,19 @@ function ContactFormSection() {
               placeholder="Tell us about your preferred timing, seating, or celebration details..."
             />
             {errors.message && (
-              <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.message.message}
+              </p>
             )}
           </div>
 
-          <Button type="submit" variant="primary" size="lg" loading={loading} className="w-full">
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            loading={loading}
+            className="w-full"
+          >
             <Send className="w-4 h-4" />
             Confirm Enquiry
           </Button>
@@ -240,13 +265,13 @@ function ContactFormSection() {
 export default function ContactPage() {
   return (
     <>
-      
       <div className="bg-primary pt-36 pb-20 lg:pt-44 lg:pb-24 text-center border-b border-tertiary/20">
         <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
           Concierge &amp; Reservations
         </p>
         <h1 className="font-serif text-5xl md:text-6xl text-secondary font-normal mb-4">
-          Plan Your <span className="italic text-secondary">Visit or Celebration</span>
+          Plan Your{" "}
+          <span className="italic text-secondary">Visit or Celebration</span>
         </h1>
         <p className="text-secondary/70 text-base sm:text-lg max-w-xl mx-auto font-light">
           Speak directly with our hospitality desk for garden tables, 250-guest
@@ -257,7 +282,6 @@ export default function ContactPage() {
       <section className="py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
             <div className="space-y-8">
               <div>
                 <h2 className="font-serif text-3xl font-normal text-primary mb-6">
@@ -290,7 +314,11 @@ export default function ContactPage() {
                       href: "https://maps.google.com",
                     },
                   ].map(({ icon: Icon, label, value, href }) => (
-                    <a key={label} href={href} className="flex items-start gap-4 group">
+                    <a
+                      key={label}
+                      href={href}
+                      className="flex items-start gap-4 group"
+                    >
                       <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center shrink-0 group- transition-colors">
                         <Icon className="w-4 h-4 text-primary group-hover:text-secondary transition-colors" />
                       </div>
@@ -307,7 +335,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              
               <div className="bg-secondary rounded-2xl border border-tertiary/8 p-6">
                 <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-4 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" /> Opening Hours
@@ -327,7 +354,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            
             <div className="lg:col-span-2">
               <Suspense
                 fallback={

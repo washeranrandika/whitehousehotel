@@ -11,14 +11,15 @@ export default async function BlogPostsPage() {
       include: { category: true, tags: true },
       orderBy: { createdAt: "desc" },
     });
-  } catch {
-  }
+  } catch {}
 
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-primary">Blog Posts</h1>
+          <h1 className="font-serif text-2xl font-bold text-primary">
+            Blog Posts
+          </h1>
           <p className="text-tertiary text-sm mt-0.5">{posts.length} posts</p>
         </div>
         <LinkButton
@@ -35,37 +36,65 @@ export default async function BlogPostsPage() {
         <table className="w-full">
           <thead className="bg-secondary border-b border-tertiary">
             <tr>
-              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">Title</th>
-              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">Category</th>
-              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">Status</th>
-              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">Date</th>
+              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">
+                Title
+              </th>
+              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">
+                Category
+              </th>
+              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">
+                Status
+              </th>
+              <th className="text-left px-6 py-4 text-xs font-semibold text-tertiary uppercase tracking-wider">
+                Date
+              </th>
               <th className="px-6 py-4" />
             </tr>
           </thead>
           <tbody className="divide-y divide-tertiary">
             {posts.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-6 py-12 text-center text-tertiary text-sm">
+                <td
+                  colSpan={5}
+                  className="px-6 py-12 text-center text-tertiary text-sm"
+                >
                   No blog posts yet.{" "}
-                  <Link href="/admin/blog/posts/new" className="text-primary hover:underline">
+                  <Link
+                    href="/admin/blog/posts/new"
+                    className="text-primary hover:underline"
+                  >
                     Create your first post
                   </Link>
                 </td>
               </tr>
             ) : (
               posts.map((post: any) => (
-                <tr key={post.id} className="hover:bg-secondary/50 transition-colors">
+                <tr
+                  key={post.id}
+                  className="hover:bg-secondary/50 transition-colors"
+                >
                   <td className="px-6 py-4">
                     <div>
-                      <p className="font-medium text-sm text-primary line-clamp-1">{post.title}</p>
-                      <p className="text-xs text-tertiary mt-0.5">/{post.slug}</p>
+                      <p className="font-medium text-sm text-primary line-clamp-1">
+                        {post.title}
+                      </p>
+                      <p className="text-xs text-tertiary mt-0.5">
+                        /{post.slug}
+                      </p>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-tertiary">{"category" in post && (post as any).category?.name || "—"}</td>
+                  <td className="px-6 py-4 text-sm text-tertiary">
+                    {("category" in post && (post as any).category?.name) ||
+                      "-"}
+                  </td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      post.isPublished ? "bg-secondary text-primary" : "bg-secondary text-primary"
-                    }`}>
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        post.isPublished
+                          ? "bg-secondary text-primary"
+                          : "bg-secondary text-primary"
+                      }`}
+                    >
                       {post.isPublished ? "Published" : "Draft"}
                     </span>
                   </td>

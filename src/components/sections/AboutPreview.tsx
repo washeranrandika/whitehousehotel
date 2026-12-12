@@ -8,13 +8,14 @@ import { LinkButton } from "@/components/ui/LinkButton";
 
 export function AboutPreview() {
   return (
-    <section id="about" className="py-24 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden">
+    <section
+      id="about"
+      className="py-24 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-
           <SlideInLeft className="lg:col-span-6">
             <div className="relative pb-12 sm:pb-16">
-
               <div className="relative w-[86%] aspect-[4/5] overflow-hidden rounded-2xl border border-tertiary/10 bg-secondary shadow-lg img-zoom">
                 <Image
                   src="/images/food/hoppers_1785926180683.png"
@@ -25,7 +26,6 @@ export function AboutPreview() {
                 />
               </div>
 
-
               <div className="hidden sm:block absolute bottom-0 right-0 w-[50%] aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-tertiary shadow-2xl bg-secondary img-zoom">
                 <Image
                   src="/images/food/watalappam_1785926189768.png"
@@ -35,7 +35,6 @@ export function AboutPreview() {
                   className="object-cover"
                 />
               </div>
-
 
               <div className="absolute top-5 right-2 sm:right-6 bg-primary text-secondary px-4 py-3 rounded-xl shadow-xl border border-secondary/10 max-w-[195px]">
                 <div className="flex items-center gap-2 text-secondary text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
@@ -48,7 +47,6 @@ export function AboutPreview() {
               </div>
             </div>
           </SlideInLeft>
-
 
           <SlideInRight delay={0.1} className="lg:col-span-6">
             <div className="space-y-7">
@@ -68,45 +66,50 @@ export function AboutPreview() {
                   <strong className="font-medium text-primary">
                     Mr. Tikiri Kumara
                   </strong>
-                  , White House Hotel &amp; Restaurant was conceived as a calm sanctuary
-                  where families, travellers, and wedding guests dine without compromise.
+                  , White House Hotel &amp; Restaurant was conceived as a calm
+                  sanctuary where families, travellers, and wedding guests dine
+                  without compromise.
                 </p>
                 <p>
-                  Under our Head of Chef, every curry, biryani, and coastal seafood dish
-                  is prepared from scratch using whole roasted spices, fresh catch, and
-                  100% Halal-certified ingredients — strictly free from MSG or artificial
-                  flavourings.
+                  Under our Head of Chef, every curry, biryani, and coastal
+                  seafood dish is prepared from scratch using whole roasted
+                  spices, fresh catch, and 100% Halal-certified ingredients -
+                  strictly free from MSG or artificial flavourings.
                 </p>
               </div>
 
-
               <blockquote className="bg-secondary border-l-2 border-tertiary rounded-r-xl p-5 sm:p-6 shadow-sm">
                 <p className="font-serif italic text-xl sm:text-2xl text-primary leading-snug">
-                  &ldquo;When guests gather under our roof — whether for a quiet morning
-                  hopper or a 250-guest wedding feast — the food should feel as pure and
-                  generous as home.&rdquo;
+                  &ldquo;When guests gather under our roof - whether for a quiet
+                  morning hopper or a 250-guest wedding feast - the food should
+                  feel as pure and generous as home.&rdquo;
                 </p>
                 <footer className="mt-3 text-[11px] uppercase tracking-[0.2em] text-primary font-semibold">
-                  — Mr. Tikiri Kumara · Founder &amp; Proprietor
+                  - Mr. Tikiri Kumara · Founder &amp; Proprietor
                 </footer>
               </blockquote>
 
-
               <div className="grid grid-cols-3 gap-6 pt-3 border-t border-tertiary/12">
                 <div>
-                  <p className="font-serif text-3xl sm:text-4xl text-primary">200+</p>
+                  <p className="font-serif text-3xl sm:text-4xl text-primary">
+                    200+
+                  </p>
                   <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
                     Natural Dishes
                   </p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl sm:text-4xl text-primary">100%</p>
+                  <p className="font-serif text-3xl sm:text-4xl text-primary">
+                    100%
+                  </p>
                   <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
                     Halal Certified
                   </p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl sm:text-4xl text-primary">Est. &apos;09</p>
+                  <p className="font-serif text-3xl sm:text-4xl text-primary">
+                    Est. &apos;09
+                  </p>
                   <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
                     Family Heritage
                   </p>
