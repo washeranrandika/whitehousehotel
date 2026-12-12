@@ -10,11 +10,11 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Reservations & Contact",
   description:
-    "Call 071 600 9100 or enquire online to reserve a garden dining table, book a boutique suite, or tour our 250-guest wedding ballroom in Sri Lanka.",
+    "Visit Hakmana Road, Nathuwala, Walasmulla or call 071 600 9100 to reserve dining tables, boutique suites, or tour our 250-guest wedding ballroom.",
   path: "/contact",
-  ogTitle: "Reservations & Concierge Desk | White House Hotel",
+  ogTitle: "Reservations & Directions (Walasmulla) | White House Hotel",
   ogDescription:
-    "Reserve a garden dining table, book a boutique suite, or tour our 250-guest wedding ballroom in Sri Lanka.",
+    "Find White House Hotel on Hakmana Road, Nathuwala, Walasmulla. Reserve garden tables, boutique suites, or a 250-guest ballroom tour.",
 });
 
 export default function ContactLayout({

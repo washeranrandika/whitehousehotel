@@ -4,7 +4,10 @@ import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import {
   DEFAULT_OG_ALT,
   DEFAULT_OG_IMAGE,
+  GEO_COORDINATES,
   getSiteUrl,
+  GOOGLE_MAPS_URL,
+  HOTEL_ADDRESS,
   SHORT_SITE_NAME,
   SITE_NAME,
   toAbsoluteUrl,
@@ -43,17 +46,19 @@ export const metadata: Metadata = {
     template: `%s | ${SHORT_SITE_NAME}`,
   },
   description:
-    "100% natural Halal Sri Lankan dining with zero artificial enhancers, sunlit boutique suites, and a 250-guest wedding ballroom at White House Hotel.",
+    "100% natural Halal Sri Lankan dining, sunlit boutique suites, and a 250-guest wedding ballroom on Hakmana Road, Nathuwala, Walasmulla.",
   keywords: [
+    "White House Hotel Walasmulla",
+    "White House Restaurant Nathuwala",
     "White House Hotel Sri Lanka",
-    "White House Family Restaurant",
-    "Halal restaurant Sri Lanka",
-    "natural Sri Lankan dining",
+    "hotel in Walasmulla",
+    "Halal restaurant Walasmulla",
+    "wedding hall Walasmulla",
+    "reception hall Hakmana Road",
     "wedding hall 250 guests Sri Lanka",
-    "wedding venue Sri Lanka",
-    "Halal banquet hall",
-    "boutique hotel accommodation Sri Lanka",
-    "event hall and catering Sri Lanka",
+    "boutique hotel Hambantota",
+    "natural Sri Lankan dining",
+    "Halal banquet hall Sri Lanka",
   ],
   authors: [{ name: SITE_NAME, url: siteUrl }],
   creator: SITE_NAME,
@@ -159,7 +164,13 @@ const structuredData = {
       acceptsReservations: toAbsoluteUrl("/contact#booking-form"),
       telephone: "+94716009100",
       email: "sheranrandika@gmail.com",
-      sameAs: ["https://wa.me/94716009100"],
+      hasMap: GOOGLE_MAPS_URL,
+      sameAs: ["https://wa.me/94716009100", GOOGLE_MAPS_URL],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: GEO_COORDINATES.latitude,
+        longitude: GEO_COORDINATES.longitude,
+      },
       contactPoint: [
         {
           "@type": "ContactPoint",
@@ -172,12 +183,18 @@ const structuredData = {
       ],
       address: {
         "@type": "PostalAddress",
-        addressCountry: "LK",
+        streetAddress: HOTEL_ADDRESS.streetAddress,
+        addressLocality: HOTEL_ADDRESS.addressLocality,
+        addressRegion: HOTEL_ADDRESS.addressRegion,
+        postalCode: HOTEL_ADDRESS.postalCode,
+        addressCountry: HOTEL_ADDRESS.addressCountry,
       },
-      areaServed: {
-        "@type": "Country",
-        name: "Sri Lanka",
-      },
+      areaServed: [
+        { "@type": "City", name: "Walasmulla" },
+        { "@type": "AdministrativeArea", name: "Hambantota District" },
+        { "@type": "AdministrativeArea", name: "Southern Province" },
+        { "@type": "Country", name: "Sri Lanka" },
+      ],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",

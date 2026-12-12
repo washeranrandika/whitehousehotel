@@ -223,7 +223,7 @@ export function HeroSection() {
               <div className="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 sm:py-1.5">
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
                 <span className="text-[11px] uppercase tracking-[0.22em] font-medium text-secondary/95">
-                  Est. 2009 · 100% Natural &amp; Halal Certified
+                  Est. 2009 · Walasmulla · 100% Natural &amp; Halal Certified
                 </span>
               </div>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, ShieldCheck, Award, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { GOOGLE_MAPS_URL, HOTEL_ADDRESS } from "@/lib/seo";
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -169,11 +170,16 @@ export function Footer() {
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
-                <span className="text-secondary/75 leading-relaxed text-xs">
-                  White House Hotel &amp; Restaurant
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-secondary/75 hover:text-secondary transition-colors leading-relaxed text-xs"
+                >
+                  {HOTEL_ADDRESS.streetAddress},
                   <br />
-                  Main Street, Sri Lanka
-                </span>
+                  {HOTEL_ADDRESS.addressLocality}, Sri Lanka
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-secondary shrink-0" />

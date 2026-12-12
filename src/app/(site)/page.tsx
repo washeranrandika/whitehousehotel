@@ -11,13 +11,13 @@ import { LatestBlogs } from "@/components/sections/LatestBlogs";
 
 export const metadata: Metadata = buildPageMetadata({
   title: SITE_NAME,
-  absoluteTitle: "White House Hotel & Family Restaurant | Dining & Weddings",
+  absoluteTitle: "White House Hotel & Family Restaurant | Walasmulla",
   description:
-    "Experience 100% natural Halal Sri Lankan dining with zero artificial enhancers, garden tables, boutique suites, and a 250-guest wedding ballroom.",
+    "100% natural Halal Sri Lankan dining, sunlit garden tables, boutique suites, and a 250-guest wedding ballroom on Hakmana Road, Nathuwala, Walasmulla.",
   path: "/",
-  ogTitle: "White House Hotel & Family Restaurant | Dining, Stays & Weddings",
+  ogTitle: "White House Hotel & Family Restaurant | Walasmulla, Sri Lanka",
   ogDescription:
-    "100% natural Halal Sri Lankan dining, sunlit boutique suites, and a 250-guest grand wedding ballroom.",
+    "100% natural Halal Sri Lankan dining, sunlit boutique suites, and a 250-guest grand wedding ballroom on Hakmana Road, Nathuwala, Walasmulla.",
 });
 
 export default function HomePage() {

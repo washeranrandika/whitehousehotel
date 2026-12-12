@@ -13,8 +13,14 @@ import {
   MessageCircle,
   Send,
   Sparkles,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import {
+  GOOGLE_MAPS_EMBED_URL,
+  GOOGLE_MAPS_URL,
+  HOTEL_ADDRESS,
+} from "@/lib/seo";
 
 const schema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -310,8 +316,8 @@ export default function ContactPage() {
                     {
                       icon: MapPin,
                       label: "Estate Address",
-                      value: "White House Hotel & Restaurant, Sri Lanka",
-                      href: "https://maps.google.com",
+                      value: HOTEL_ADDRESS.displayFull,
+                      href: GOOGLE_MAPS_URL,
                     },
                   ].map(({ icon: Icon, label, value, href }) => {
                     const isExternal = href.startsWith("http");
@@ -367,6 +373,46 @@ export default function ContactPage() {
               >
                 <ContactFormSection />
               </Suspense>
+            </div>
+          </div>
+
+          <div className="mt-10 sm:mt-16 pt-8 sm:pt-14 border-t border-tertiary/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-8">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.26em] font-semibold text-primary mb-2">
+                  Location &amp; Directions
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-primary">
+                  Find White House{" "}
+                  <span className="italic text-primary">on the Map</span>
+                </h2>
+                <p className="text-tertiary text-sm font-light mt-1">
+                  {HOTEL_ADDRESS.displayFull}
+                </p>
+              </div>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 bg-secondary px-4 sm:px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold text-primary hover:bg-primary hover:text-secondary transition-colors shrink-0"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Open in Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-tertiary/15 bg-secondary shadow-sm">
+              <iframe
+                src={GOOGLE_MAPS_EMBED_URL}
+                title="White House Hotel & Family Restaurant Location Map"
+                width="600"
+                height="450"
+                className="w-full h-[320px] sm:h-[420px] lg:h-[460px] border-0 block"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
           </div>
         </div>

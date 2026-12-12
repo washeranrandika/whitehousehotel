@@ -4,7 +4,10 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  GEO_COORDINATES,
   getSiteUrl,
+  GOOGLE_MAPS_URL,
+  HOTEL_ADDRESS,
   toAbsoluteUrl,
 } from "@/lib/seo";
 import {
@@ -24,18 +27,20 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "250-Guest Wedding Ballroom",
   description:
-    "Host up to 250 guests in our botanical marble wedding ballroom. Transparent Pearl, Diamond & Royal packages with 100% Halal Sri Lankan banquets.",
+    "Host up to 250 guests in our botanical marble wedding hall on Hakmana Road, Nathuwala, Walasmulla. Pearl, Diamond & Royal Halal banquet packages.",
   path: "/wedding",
-  ogTitle: "250-Guest Wedding Ballroom & Packages | White House Hotel",
+  ogTitle: "250-Guest Wedding Ballroom in Walasmulla | White House Hotel",
   ogDescription:
-    "Botanical & marble reception ballroom for up to 250 guests with transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
+    "Botanical & marble reception ballroom for up to 250 guests on Hakmana Road, Nathuwala, Walasmulla with transparent Halal wedding packages.",
   image: "/images/hero/ballroom.jpg",
   imageAlt: "White House 250-Guest Grand Wedding Ballroom",
   keywords: [
+    "wedding hall Walasmulla",
+    "reception hall Hakmana Road",
     "250 guest wedding hall Sri Lanka",
-    "Halal wedding venue Sri Lanka",
+    "Halal wedding venue Hambantota",
     "wedding packages LKR Sri Lanka",
-    "Poruwa and Nikah reception hall",
+    "Poruwa and Nikah reception hall Walasmulla",
     "White House wedding ballroom",
   ],
 });
@@ -175,9 +180,19 @@ export default function WeddingPage() {
       toAbsoluteUrl("/images/buffet-hall.jpg"),
     ],
     telephone: "+94716009100",
+    hasMap: GOOGLE_MAPS_URL,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: GEO_COORDINATES.latitude,
+      longitude: GEO_COORDINATES.longitude,
+    },
     address: {
       "@type": "PostalAddress",
-      addressCountry: "LK",
+      streetAddress: HOTEL_ADDRESS.streetAddress,
+      addressLocality: HOTEL_ADDRESS.addressLocality,
+      addressRegion: HOTEL_ADDRESS.addressRegion,
+      postalCode: HOTEL_ADDRESS.postalCode,
+      addressCountry: HOTEL_ADDRESS.addressCountry,
     },
     maximumAttendeeCapacity: 250,
     makesOffer: [

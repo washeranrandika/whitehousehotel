@@ -9,6 +9,24 @@ export const DEFAULT_OG_IMAGE = "/opengraph-image.jpg";
 export const DEFAULT_OG_ALT =
   "White House Hotel & Family Restaurant - 100% Natural Halal Dining, Boutique Stays & 250-Guest Wedding Ballroom";
 
+export const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/Q7gouLdQwtfaJyDh9";
+export const GOOGLE_MAPS_EMBED_URL =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.93277232472238!2d80.69074524374705!3d6.140863547719088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae14f00424b4c79%3A0x999509143c1e3d89!2sWhite%20House%20Restaurant!5e0!3m2!1sen!2slk!4v1797067122104!5m2!1sen!2slk";
+export const GEO_COORDINATES = {
+  latitude: 6.140863547719088,
+  longitude: 80.69074524374705,
+} as const;
+
+export const HOTEL_ADDRESS = {
+  streetAddress: "Hakmana Road, Nathuwala",
+  addressLocality: "Walasmulla",
+  addressRegion: "Southern Province",
+  postalCode: "82450",
+  addressCountry: "LK",
+  displayShort: "Hakmana Road, Nathuwala, Walasmulla",
+  displayFull: "Hakmana Road, Nathuwala, Walasmulla, Sri Lanka",
+} as const;
+
 function normalizeOrigin(raw?: string | null): string | null {
   if (!raw) return null;
   const trimmed = raw.trim().replace(/\/+$/, "");

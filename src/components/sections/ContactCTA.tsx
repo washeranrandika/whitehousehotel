@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, CalendarCheck } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { GOOGLE_MAPS_URL, HOTEL_ADDRESS } from "@/lib/seo";
 
 export function ContactCTA() {
   return (
@@ -40,10 +41,15 @@ export function ContactCTA() {
             <Mail className="w-4 h-4 text-secondary" />
             <span className="text-sm font-medium">sheranrandika@gmail.com</span>
           </LinkButton>
-          <div className="flex items-center gap-2.5 border border-tertiary/20 text-secondary rounded-sm px-6 py-3.5">
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 border border-tertiary/20 hover:border-secondary/60 text-secondary rounded-sm px-6 py-3.5 transition-colors"
+          >
             <MapPin className="w-4 h-4 text-secondary" />
-            <span className="text-sm font-medium">White House Hotel, Sri Lanka</span>
-          </div>
+            <span className="text-sm font-medium">{HOTEL_ADDRESS.displayShort}</span>
+          </a>
         </div>
 
         <LinkButton
