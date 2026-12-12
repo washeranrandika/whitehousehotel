@@ -7,7 +7,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   title: "The Journal",
   description:
-    "Culinary dispatches, Sri Lankan wedding planning guides, and kitchen notes from White House Hotel & Restaurant.",
+    "Culinary dispatches, 250-guest Sri Lankan wedding planning guides, and natural Halal kitchen notes from White House Hotel & Family Restaurant.",
+  openGraph: {
+    url: "/blog",
+    title: "The White House Journal | Stories & Kitchen Notes",
+    description:
+      "Culinary stories, 250-guest wedding choreography guides, and natural Halal spice notes from White House Hotel.",
+    images: [
+      {
+        url: "/images/food/chicken_biryani_1785926200420.png",
+        width: 1024,
+        height: 1024,
+        alt: "The White House Journal — Culinary & Event Dispatches",
+      },
+    ],
+  },
 };
 
 export default function BlogPage() {
@@ -34,7 +48,7 @@ export default function BlogPage() {
             <span className="italic text-secondary">Journal.</span>
           </h1>
           <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-            Notes from our Halal kitchen, 500-guest ballroom directors, and
+            Notes from our Halal kitchen, 250-guest ballroom directors, and
             hospitality stewards.
           </p>
         </div>

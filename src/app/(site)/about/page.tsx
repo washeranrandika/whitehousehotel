@@ -8,7 +8,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "Our Story & Heritage",
   description:
-    "Discover the story of White House Hotel & Restaurant — founded in 2009 and guided by Mr. Tikiri Kumara with a 100% natural, Halal-certified culinary philosophy.",
+    "Discover the story of White House Hotel & Family Restaurant — founded in 2009 and guided by Mr. Tikiri Kumara with a 100% natural, Halal-certified culinary philosophy.",
+  openGraph: {
+    url: "/about",
+    title: "Our Story & Heritage | White House Hotel",
+    description:
+      "Over 15 years of Sri Lankan hospitality guided by Mr. Tikiri Kumara — uniting 100% natural Halal dining, boutique stays, and 250-guest celebrations.",
+    images: [
+      {
+        url: "/images/main-1.PNG",
+        width: 1200,
+        height: 900,
+        alt: "White House Hotel & Family Restaurant Heritage Architecture",
+      },
+    ],
+  },
 };
 
 const milestones = [

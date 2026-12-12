@@ -102,7 +102,7 @@ export function SlideInRight({ children, delay = 0, className }: FadeUpProps) {
   );
 }
 
-/** Scale + fade in — for gallery images */
+/** Scale + fade in - for gallery images */
 export function ScaleFadeIn({ children, delay = 0, className }: FadeUpProps) {
   return (
     <motion.div

@@ -90,7 +90,7 @@ const experienceConfig: Record<
     icon: Heart,
     guestOptions: [
       "Up to 100 Guests · Pearl Tier",
-      "150–250 Guests · Diamond Tier",
+      "100–200 Guests · Diamond Tier",
       "200–250 Guests · Royal Ballroom",
       "Corporate Gala / Milestone Event",
     ],

@@ -6,7 +6,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
   title: "Visual Lookbook & Gallery",
   description:
-    "Explore the sunlit architecture, garden patio, 250-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Restaurant.",
+    "Explore the sunlit architecture, garden patio, 250-guest botanical ballroom, and natural Halal culinary craft of White House Hotel & Family Restaurant.",
+  openGraph: {
+    url: "/gallery",
+    title: "Estate Visual Lookbook | White House Hotel",
+    description:
+      "Inspect our sunlit white colonnades, bougainvillea garden lawn, 250-guest ballroom, and natural Halal culinary photography.",
+    images: [
+      {
+        url: "/images/outdoor-patio.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "White House Hotel Garden Lawn & Patio Lookbook",
+      },
+    ],
+  },
 };
 
 const lookbookItems: LookbookItem[] = [

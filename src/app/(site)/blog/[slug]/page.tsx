@@ -65,8 +65,30 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const related = JOURNAL_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.coverImage,
+    datePublished: post.publishedAt.toISOString(),
+    author: {
+      "@type": "Organization",
+      name: post.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "White House Hotel & Family Restaurant",
+    },
+    articleSection: post.category,
+  };
+
   return (
     <div className="bg-secondary">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       
       <header className="bg-primary text-secondary pt-36 pb-28 lg:pt-44 text-center border-b border-tertiary/20">
         <div className="max-w-3xl mx-auto px-6 space-y-5">

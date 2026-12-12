@@ -17,7 +17,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Stay & Precinct Services",
   description:
-    "Explore boutique hotel suites, 100% Halal fine dining, 250-guest wedding receptions, outdoor catering, and private garden events at White House Hotel & Restaurant.",
+    "Explore boutique hotel suites, 100% Halal fine dining, 250-guest wedding receptions, outdoor catering, and private garden events at White House Hotel & Family Restaurant.",
+  openGraph: {
+    url: "/services",
+    title: "Stay & Precinct Services | White House Hotel",
+    description:
+      "Boutique hotel suites, 100% Halal fine dining, 250-guest ballroom receptions, outdoor catering, and garden lawn events.",
+    images: [
+      {
+        url: "/images/main-1.PNG",
+        width: 1200,
+        height: 900,
+        alt: "White House Hotel Suites & Precinct Facade",
+      },
+    ],
+  },
 };
 
 const services = [

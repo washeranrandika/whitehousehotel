@@ -120,7 +120,7 @@ async function main() {
   for (const svc of services) {
     await prisma.service.upsert({
       where: { slug: svc.slug },
-      update: {},
+      update: { description: svc.description, features: svc.features },
       create: svc,
     });
   }

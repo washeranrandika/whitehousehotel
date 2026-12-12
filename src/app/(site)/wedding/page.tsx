@@ -17,9 +17,23 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/wedding" },
-  title: "Weddings & Grand Ballroom",
+  title: "Weddings & 250-Guest Ballroom",
   description:
-    "Host up to 250 guests at White House Hotel & Restaurant's chandelier & botanical ballroom. Explore transparent wedding packages, Halal banquets, and private tours.",
+    "Host up to 250 guests at White House Hotel & Family Restaurant's chandelier & botanical ballroom. Explore transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
+  openGraph: {
+    url: "/wedding",
+    title: "Weddings & 250-Guest Ballroom | White House Hotel",
+    description:
+      "Botanical & marble reception ballroom for up to 250 guests with transparent Pearl, Diamond & Royal wedding packages and 100% Halal banquets.",
+    images: [
+      {
+        url: "/images/IMG_0998.PNG",
+        width: 1200,
+        height: 900,
+        alt: "White House 250-Guest Grand Wedding Ballroom",
+      },
+    ],
+  },
 };
 
 const facilities = [
@@ -142,8 +156,41 @@ const eventTypes = [
 ];
 
 export default function WeddingPage() {
+  const weddingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    name: "White House Grand Wedding Ballroom",
+    description:
+      "Botanical marble reception hall and chandelier buffet promenade hosting weddings and private celebrations for up to 250 guests.",
+    maximumAttendeeCapacity: 250,
+    makesOffer: [
+      {
+        "@type": "Offer",
+        name: "Pearl Wedding Package (Up to 100 Guests)",
+        price: "85000",
+        priceCurrency: "LKR",
+      },
+      {
+        "@type": "Offer",
+        name: "Diamond Wedding Package (Up to 200 Guests)",
+        price: "165000",
+        priceCurrency: "LKR",
+      },
+      {
+        "@type": "Offer",
+        name: "Royal Ballroom Wedding Package (Up to 250 Guests)",
+        price: "295000",
+        priceCurrency: "LKR",
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(weddingJsonLd) }}
+      />
       
       <section className="relative min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-36 pb-20 lg:pt-44 lg:pb-28">
         <Image

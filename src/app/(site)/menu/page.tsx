@@ -5,9 +5,23 @@ import { MenuClient, type MenuDish } from "./MenuClient";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/menu" },
-  title: "Dine & Menu",
+  title: "Dine & 100% Halal Menu",
   description:
-    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts at White House Hotel & Restaurant.",
+    "Explore over 200 natural, 100% Halal Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts — cooked fresh with zero artificial enhancers.",
+  openGraph: {
+    url: "/menu",
+    title: "Dine & 100% Halal Menu | White House Hotel & Family Restaurant",
+    description:
+      "200+ additive-free Sri Lankan Rice & Curry, coastal seafood, saffron dum biryani, hoppers, and artisanal desserts.",
+    images: [
+      {
+        url: "/images/food/garlic_butter_prawns_1785926162414.png",
+        width: 1024,
+        height: 1024,
+        alt: "Cast-Iron Garlic Butter Prawns — White House Kitchen",
+      },
+    ],
+  },
 };
 
 type MenuItemWithRelations = Prisma.MenuItemGetPayload<{
