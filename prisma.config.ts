@@ -7,7 +7,7 @@ export default defineConfig({
   datasource: {
     // Use DIRECT_URL for Prisma CLI (migrations, db push, generate)
     // Use DATABASE_URL (pooled) in the application PrismaClient
-    url: process.env.DIRECT_URL || process.env.DATABASE_URL || "postgresql://neondb_owner:npg_lUx0chDbTa6A@ep-wandering-snow-axi2c5xv-pooler.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+    url: process.env.DIRECT_URL || process.env.DATABASE_URL || "",
   },
   migrations: {
     path: "prisma/migrations",

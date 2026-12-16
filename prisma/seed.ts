@@ -3,7 +3,18 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import bcrypt from "bcryptjs";
 
-const databaseUrl = "postgresql://neondb_owner:npg_lUx0chDbTa6A@ep-wandering-snow-axi2c5xv.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+import { config } from "dotenv";
+config({ path: ".env.local" });
+
+const databaseUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
+const adminEmail = process.env.ADMIN_EMAIL ?? "";
+const adminPassword = process.env.ADMIN_PASSWORD ?? "";
+
+if (!databaseUrl) throw new Error("DIRECT_URL or DATABASE_URL must be set to run the seed.");
+if (!adminEmail || !adminPassword) {
+  throw new Error("ADMIN_EMAIL and ADMIN_PASSWORD must be set to run the seed.");
+}
+if (adminPassword.length < 12) throw new Error("ADMIN_PASSWORD must be at least 12 characters.");
 const pool = new Pool({ connectionString: databaseUrl });
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
@@ -11,13 +22,13 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Seeding White House Hotel database...");
 
-  const passwordHash = await bcrypt.hash("Admin@2025!", 12);
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
   const admin = await prisma.user.upsert({
-    where: { email: "admin@whitehousehotel.lk" },
+    where: { email: adminEmail },
     update: {},
     create: {
       name: "Admin",
-      email: "admin@whitehousehotel.lk",
+      email: adminEmail,
       password: passwordHash,
       role: "ADMIN",
     },
@@ -250,7 +261,6 @@ async function main() {
   console.log("✅ Menu Items seeded");
 
   console.log("\n🎉 Database seeded successfully!");
-  console.log("Admin login: admin@whitehousehotel.lk / Admin@2025!");
 }
 
 main()

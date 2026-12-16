@@ -80,7 +80,7 @@ export default function AdminLogin() {
                   {...register("email")}
                   type="email"
                   className="w-full pl-11 pr-4 py-3 rounded-lg border border-tertiary text-sm focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-primary transition"
-                  placeholder="admin@whitehousehotel.lk"
+                  placeholder="you@example.com"
                 />
               </div>
               {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
