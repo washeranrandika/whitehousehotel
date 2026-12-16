@@ -58,13 +58,13 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
 
             <div className="lg:col-span-5 p-5 sm:p-12 bg-secondary flex flex-col justify-between">
               <div>
-                <span className="inline-block bg-primary text-secondary text-[10px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full mb-3.5 sm:mb-5">
+                <span className="inline-block bg-primary text-secondary text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-none mb-3.5 sm:mb-5">
                   Lead Dispatch · {featured.category}
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-primary mb-3 sm:mb-4 group-hover:text-primary transition-colors leading-[1.08]">
                   {featured.title}
                 </h2>
-                <p className="text-tertiary text-sm sm:text-base font-light leading-relaxed mb-4 sm:mb-6">
+                <p className="text-tertiary text-sm sm:text-base font-normal leading-relaxed mb-4 sm:mb-6">
                   {featured.excerpt}
                 </p>
               </div>
@@ -102,7 +102,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute top-3.5 left-3.5 bg-secondary/95 backdrop-blur-md text-primary text-[10px] font-semibold uppercase tracking-[0.18em] px-3 py-1 rounded-full">
+                  <span className="absolute top-3.5 left-3.5 bg-secondary/95 backdrop-blur-md text-primary text-xs font-semibold uppercase tracking-[0.18em] px-3 py-1 rounded-none">
                     {post.category}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
                   <h3 className="font-serif text-2xl sm:text-[26px] font-normal text-primary mb-2.5 group-hover:text-primary transition-colors leading-snug line-clamp-2">
                     {post.title}
                   </h3>
-                  <p className="text-tertiary text-sm font-light leading-relaxed line-clamp-2">
+                  <p className="text-tertiary text-sm font-normal leading-relaxed line-clamp-2">
                     {post.excerpt}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export function BlogClient({ posts }: { posts: JournalArticle[] }) {
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   {formatDate(post.publishedAt)}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary group-hover:text-primary inline-flex items-center gap-1">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary group-hover:text-primary inline-flex items-center gap-1">
                   <span>Read</span>
                   <ArrowRight className="w-3 h-3 text-primary" />
                 </span>

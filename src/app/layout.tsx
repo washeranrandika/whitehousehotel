@@ -33,7 +33,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#1C1916",
   width: "device-width",
   initialScale: 1,
 };
@@ -165,7 +165,7 @@ const structuredData = {
       telephone: "+94716009100",
       email: "sheranrandika@gmail.com",
       hasMap: GOOGLE_MAPS_URL,
-      sameAs: ["https://wa.me/94716009100", GOOGLE_MAPS_URL],
+      sameAs: ["https://wa.me/94701100062", GOOGLE_MAPS_URL],
       geo: {
         "@type": "GeoCoordinates",
         latitude: GEO_COORDINATES.latitude,

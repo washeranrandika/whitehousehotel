@@ -7,11 +7,12 @@ import {
   BedDouble,
   Calendar,
   Heart,
-  Sparkles,
+  ShieldCheck,
   Users,
   Utensils,
 } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -132,6 +133,12 @@ const experienceConfig: Record<
   },
 };
 
+const heroStats = [
+  { value: "2009", label: "Family-run since" },
+  { value: "200+", label: "Halal dishes" },
+  { value: "250", label: "Wedding guests" },
+];
+
 export function HeroSection() {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -166,122 +173,117 @@ export function HeroSection() {
   const currentConfig = experienceConfig[experience];
 
   return (
-    <section className="relative bg-primary text-secondary">
-      
-      <div className="relative min-h-[82svh] sm:min-h-[88svh] lg:min-h-[92svh] flex flex-col justify-end overflow-hidden pt-24 sm:pt-36 lg:pt-44 pb-8 sm:pb-14 lg:pb-32">
-        
-        {heroScenes.map((scene, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <motion.div
-              key={scene.id}
-              initial={false}
-              animate={{
-                opacity: isActive ? 1 : 0,
-                scale: isActive ? 1 : 1.015,
-              }}
-              transition={{
-                opacity: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
-              }}
-              aria-hidden={!isActive}
-              className={cn(
-                "absolute inset-0 will-change-[opacity,transform]",
-                isActive ? "z-[1]" : "z-0 pointer-events-none",
-              )}
+    <section className="relative bg-secondary text-primary overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] w-[46rem] h-[46rem] rounded-full bg-sand blur-3xl opacity-80"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 lg:pt-36 short:pt-28 pb-8 sm:pb-12 short:pb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 short:gap-10 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 order-2 lg:order-1"
+          >
+            <span className="inline-flex items-center gap-2 rounded-none bg-sand border border-tertiary/10 px-3.5 py-1.5 text-xs font-medium text-primary">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+              Open daily · 6 AM – 11 PM · Walasmulla
+            </span>
+
+            <h1
+              className="font-serif font-normal text-primary leading-[1.02] tracking-[-0.02em] mt-5 short:mt-4 text-[clamp(2.75rem,5.4vw,5.25rem)] short:text-[clamp(2.5rem,4.2vw,3.75rem)]"
             >
-              <Image
-                src={scene.src}
-                alt={scene.alt}
-                fill
-                sizes="100vw"
-                quality={95}
-                placeholder="blur"
-                preload={idx === 0}
-                loading={idx === 0 ? undefined : "eager"}
-                className={cn("object-cover", scene.objectPosition)}
-              />
-            </motion.div>
-          );
-        })}
+              Dine, stay &amp;{" "}
+              <span className="italic text-accent">celebrate</span> at the
+              White House.
+            </h1>
 
-        
-        <div
-          className="absolute inset-0 z-[2] bg-gradient-to-r from-primary/50 via-primary/25 to-primary/15"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 z-[2] bg-gradient-to-t from-primary via-primary/30 to-transparent"
-          aria-hidden="true"
-        />
+            <p className="text-tertiary text-base sm:text-lg short:text-base leading-relaxed mt-5 short:mt-4 max-w-md">
+              A family-run Sri Lankan estate with 200+ natural Halal dishes,
+              garden dining, calm boutique suites and a 250-guest ballroom.
+            </p>
 
-        
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-end">
-            
-            <div className="lg:col-span-8 space-y-4 sm:space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 px-2 sm:px-4 py-1 sm:py-1.5">
-                <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                <span className="text-[11px] uppercase tracking-[0.22em] font-medium text-secondary/95">
-                  Est. 2009 · Walasmulla · 100% Natural &amp; Halal Certified
-                </span>
-              </div>
-
-              <h1
-                className="font-serif font-normal text-secondary leading-[1.04] tracking-[-0.015em]"
-                style={{ fontSize: "clamp(2.75rem, 5vw, 4.9rem)" }}
+            <div className="flex flex-wrap items-center gap-3 mt-7 short:mt-5">
+              <LinkButton
+                variant="primary"
+                size="lg"
+                href="/contact#booking-form"
+                className="gap-2 group"
               >
-                Where Sunlit Architecture
-                <span className="block mt-1">
-                  Meets{" "}
-                  <span className="italic font-normal text-secondary">
-                    Table, Stay &amp; Celebration.
-                  </span>
-                </span>
-              </h1>
-
-              <p className="text-secondary/80 text-base sm:text-lg max-w-xl leading-relaxed font-light">
-                A tranquil Sri Lankan hospitality estate guided by Mr. Tikiri
-                Kumara - uniting over 200 additive-free dishes, open-air garden
-                dining, restful boutique suites, and a 250-guest grand ballroom.
-              </p>
-
-              
-              <div className="flex flex-wrap items-center gap-3 sm:gap-6 pt-0.5 sm:pt-1">
-                <LinkButton
-                  variant="outlineInverse"
-                  size="md"
-                  href={currentConfig.secondaryHref}
-                  className="gap-2 group"
-                >
-                  <span>{currentConfig.secondaryLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </LinkButton>
-                <span className="text-secondary/25 hidden sm:inline">|</span>
-                <span className="text-xs text-secondary/70 tracking-wide">
-                  Open Daily · 6:00 AM – 11:00 PM
-                </span>
-              </div>
+                <span>Book a table</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </LinkButton>
+              <LinkButton variant="outline" size="lg" href="/menu">
+                View menu
+              </LinkButton>
             </div>
 
-            
-            <div className="lg:col-span-4 lg:pb-1">
-              <div className="bg-primary/65 backdrop-blur-md border border-secondary/15 rounded-xl p-4 sm:p-5 space-y-3 sm:space-y-4">
-                <div className="flex items-center justify-between text-[10.5px] uppercase tracking-[0.22em] text-secondary">
-                  <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <Sparkles className="w-3 h-3" />
-                    Estate Lookbook
-                  </span>
-                  <span className="tabular-nums text-secondary/65">
-                    {activeScene.index} / 04
-                  </span>
+            <dl className="grid grid-cols-3 gap-4 mt-9 pt-6 border-t border-tertiary/15 max-w-md short:hidden">
+              {heroStats.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="font-serif text-3xl sm:text-4xl text-primary leading-none">
+                    {stat.value}
+                  </dd>
+                  <dd className="text-xs uppercase tracking-[0.14em] text-tertiary mt-2">
+                    {stat.label}
+                  </dd>
                 </div>
+              ))}
+            </dl>
+          </motion.div>
 
-                <p className="font-serif italic text-xl text-secondary/95 leading-snug min-h-[3.25rem]">
-                  &ldquo;{activeScene.caption}&rdquo;
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 order-1 lg:order-2 relative"
+          >
+            <div className="relative h-[340px] sm:h-[480px] lg:h-[600px] short:h-[calc(100svh-18.5rem)] short:min-h-[300px] overflow-hidden bg-sand shadow-[0_30px_80px_-30px_rgb(var(--color-primary)/0.35)]">
+              {heroScenes.map((scene, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <motion.div
+                    key={scene.id}
+                    initial={false}
+                    animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 1.03 }}
+                    transition={{
+                      opacity: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+                      scale: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+                    }}
+                    aria-hidden={!isActive}
+                    className={cn(
+                      "absolute inset-0 will-change-[opacity,transform]",
+                      isActive ? "z-[1]" : "z-0 pointer-events-none"
+                    )}
+                  >
+                    <Image
+                      src={scene.src}
+                      alt={scene.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      quality={90}
+                      placeholder="blur"
+                      preload={idx === 0}
+                      loading={idx === 0 ? undefined : "eager"}
+                      className={cn("object-cover", scene.objectPosition)}
+                    />
+                  </motion.div>
+                );
+              })}
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-3/5 z-[2] bg-gradient-to-t from-primary/70 via-primary/25 to-transparent"
+              />
+
+              <div className="absolute inset-x-0 bottom-0 z-[3] p-4 sm:p-6 flex flex-col gap-3">
+                <p className="font-serif italic text-lg sm:text-2xl text-secondary leading-snug max-w-lg drop-shadow">
+                  {activeScene.caption}
                 </p>
-
-                <div className="grid grid-cols-4 gap-2 pt-1">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {heroScenes.map((scene, idx) => {
                     const active = idx === activeIndex;
                     return (
@@ -289,136 +291,118 @@ export function HeroSection() {
                         key={scene.id}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
-                        className="text-left group focus:outline-none"
+                        aria-pressed={active}
+                        className={cn(
+                          "rounded-none px-3 py-1.5 text-xs sm:text-xs font-medium backdrop-blur-md transition-colors",
+                          active
+                            ? "bg-secondary text-primary"
+                            : "bg-primary/40 text-secondary border border-secondary/30 hover:bg-primary/60"
+                        )}
                       >
-                        <div className="h-0.5 w-full bg-secondary/20 overflow-hidden rounded-full mb-2">
-                          <div
-                            className={cn(
-                              "h-full bg-secondary transition-all duration-500",
-                              active ? "w-full" : "w-0 group-hover:w-1/2",
-                            )}
-                          />
-                        </div>
-                        <span
-                          className={cn(
-                            "block text-[10px] uppercase tracking-[0.14em] truncate transition-colors",
-                            active
-                              ? "text-secondary font-semibold"
-                              : "text-secondary/50 group-hover:text-secondary/80",
-                          )}
-                        >
-                          {scene.label}
-                        </span>
+                        {scene.label}
                       </button>
                     );
                   })}
                 </div>
               </div>
             </div>
+
+            <div className="hidden sm:flex absolute -left-6 lg:-left-10 top-10 z-10 items-center gap-3 rounded-2xl bg-secondary/95 backdrop-blur-md border border-tertiary/10 shadow-xl px-4 py-3">
+              <span className="w-10 h-10 rounded-none bg-sand flex items-center justify-center text-primary">
+                <ShieldCheck className="w-5 h-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-primary leading-tight">100% Halal</p>
+                <p className="text-xs text-tertiary">Natural, additive-free kitchen</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <form
+          onSubmit={handleBookingSubmit}
+          className="relative mt-10 sm:mt-14 short:mt-6 bg-secondary rounded-2xl shadow-[0_20px_60px_-25px_rgb(var(--color-primary)/0.3)] border border-tertiary/10 overflow-hidden"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 px-3.5 sm:px-6 py-2.5 sm:py-3 border-b border-tertiary/10">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {(Object.keys(experienceConfig) as ExperienceKey[]).map((key) => {
+                const item = experienceConfig[key];
+                const Icon = item.icon;
+                const isSelected = experience === key;
+                return (
+                  <Button
+                    key={key}
+                    type="button"
+                    variant={isSelected ? "primary" : "ghost"}
+                    size="sm"
+                    onClick={() => handleExperienceChange(key)}
+                    aria-pressed={isSelected}
+                    className="gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 normal-case tracking-[0.04em]"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{item.label}</span>
+                  </Button>
+                );
+              })}
+            </div>
+
+            <Link
+              href={currentConfig.secondaryHref}
+              className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {currentConfig.secondaryLabel}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-        </div>
-      </div>
 
-      
-      <div className="relative z-20 bg-secondary text-primary px-4 sm:px-6 pt-4 sm:pt-0 pb-6 sm:pb-8 lg:pb-0">
-        <div className="max-w-7xl mx-auto lg:-mt-16">
-          <form
-            onSubmit={handleBookingSubmit}
-            className="bg-secondary rounded-2xl shadow-lg border border-tertiary/10 overflow-hidden"
-          >
-            
-            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 px-3.5 sm:px-7 py-2.5 sm:py-3.5 bg-secondary border-b border-tertiary/8">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                {(Object.keys(experienceConfig) as ExperienceKey[]).map(
-                  (key) => {
-                    const item = experienceConfig[key];
-                    const Icon = item.icon;
-                    const isSelected = experience === key;
-                    return (
-                      <Button
-                        key={key}
-                        type="button"
-                        variant={isSelected ? "primary" : "ghost"}
-                        size="sm"
-                        onClick={() => handleExperienceChange(key)}
-                        className="gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 normal-case tracking-[0.06em]"
-                      >
-                        <Icon
-                          className={cn(
-                            "w-3.5 h-3.5",
-                            isSelected ? "text-secondary" : "text-primary",
-                          )}
-                        />
-                        <span>{item.label}</span>
-                      </Button>
-                    );
-                  },
-                )}
-              </div>
-
-              <p className="hidden md:block text-[11px] uppercase tracking-[0.2em] text-primary font-semibold">
-                Direct Concierge Desk · Instant Priority Response
-              </p>
+          <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-tertiary/10 items-center">
+            <div className="md:col-span-4 px-4 sm:px-6 py-3 sm:py-4">
+              <label
+                htmlFor="hero-booking-date"
+                className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-tertiary font-semibold mb-1"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Date</span>
+              </label>
+              <input
+                id="hero-booking-date"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer"
+              />
             </div>
 
-            
-            <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-primary/8 items-center">
-              
-              <div className="md:col-span-4 px-4 sm:px-6 py-3 sm:py-4">
-                <label
-                  htmlFor="hero-booking-date"
-                  className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-primary font-semibold mb-1"
-                >
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Preferred Date</span>
-                </label>
-                <input
-                  id="hero-booking-date"
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer"
-                />
-              </div>
-
-              
-              <div className="md:col-span-5 px-4 sm:px-6 py-3 sm:py-4">
-                <label
-                  htmlFor="hero-booking-guests"
-                  className="flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-primary font-semibold mb-1"
-                >
-                  <Users className="w-3.5 h-3.5" />
-                  <span>Party Size &amp; Setting</span>
-                </label>
-                <select
-                  id="hero-booking-guests"
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className="w-full bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer"
-                >
-                  {currentConfig.guestOptions.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              
-              <div className="md:col-span-3 p-3.5 sm:p-4 sm:px-5">
-                <Button
-                  type="submit"
-                  variant="secondary"
-                  size="lg"
-                  className="w-full rounded-xl px-6 group"
-                >
-                  <span>{currentConfig.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4 text-primary transition-transform group-hover:translate-x-1" />
-                </Button>
-              </div>
+            <div className="md:col-span-5 px-4 sm:px-6 py-3 sm:py-4">
+              <label
+                htmlFor="hero-booking-guests"
+                className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-tertiary font-semibold mb-1"
+              >
+                <Users className="w-3.5 h-3.5" />
+                <span>Guests</span>
+              </label>
+              <select
+                id="hero-booking-guests"
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                className="w-full bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer"
+              >
+                {currentConfig.guestOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
             </div>
-          </form>
-        </div>
+
+            <div className="md:col-span-3 p-3.5 sm:p-4">
+              <Button type="submit" variant="primary" size="lg" className="w-full rounded-xl px-6 group">
+                <span>{currentConfig.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   );

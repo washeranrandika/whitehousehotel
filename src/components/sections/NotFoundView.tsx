@@ -32,7 +32,7 @@ const recoveryLinks = [
 
 export function NotFoundView() {
   return (
-    <section className="relative bg-primary text-secondary min-h-[80vh] sm:min-h-[85vh] flex items-center pt-24 pb-12 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 overflow-hidden">
+    <section className="relative bg-primary text-secondary min-h-[80vh] sm:min-h-[85vh] flex items-center pt-24 pb-12 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14 overflow-hidden">
       <Image
         src="/images/main-1.PNG"
         alt="White House Hotel & Family Restaurant"
@@ -45,7 +45,7 @@ export function NotFoundView() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 w-full">
         <div className="text-center max-w-2xl mx-auto space-y-4 sm:space-y-6">
-          <p className="text-[11px] uppercase tracking-[0.32em] text-secondary/70 font-semibold">
+          <p className="text-xs uppercase tracking-[0.32em] text-secondary/70 font-semibold">
             Error 404 · Page Not Found
           </p>
 
@@ -62,7 +62,7 @@ export function NotFoundView() {
             <span className="italic">found.</span>
           </h1>
 
-          <p className="text-secondary/70 text-base sm:text-lg font-light leading-relaxed">
+          <p className="text-secondary/70 text-base sm:text-lg font-normal leading-relaxed">
             The link you followed may have moved or no longer exists. Return to the
             White House lobby or jump directly to dining, boutique stays, or our
             250-guest wedding ballroom.
@@ -85,7 +85,6 @@ export function NotFoundView() {
           </div>
         </div>
 
-        {/* Helpful Precinct Recovery Directory */}
         <div className="mt-10 sm:mt-16 pt-7 sm:pt-10 border-t border-secondary/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {recoveryLinks.map((item) => (
             <Link
@@ -94,16 +93,16 @@ export function NotFoundView() {
               className="group rounded-2xl border border-secondary/15 bg-secondary/5 hover:bg-secondary/10 p-4 sm:p-5 transition-all flex flex-col justify-between gap-3 sm:gap-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10.5px] uppercase tracking-[0.22em] text-secondary/60 font-semibold">
+                <span className="text-xs uppercase tracking-[0.22em] text-secondary/75 font-semibold">
                   {item.index}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-secondary/60 group-hover:text-secondary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 text-secondary/75 group-hover:text-secondary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
               <div>
                 <h2 className="font-serif text-2xl text-secondary font-normal">
                   {item.title}
                 </h2>
-                <p className="text-xs text-secondary/65 font-light mt-1">
+                <p className="text-xs text-secondary/75 font-normal mt-1">
                   {item.desc}
                 </p>
               </div>

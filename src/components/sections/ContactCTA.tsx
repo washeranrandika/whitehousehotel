@@ -6,7 +6,7 @@ export function ContactCTA() {
   return (
     <section className="py-24 bg-primary relative overflow-hidden border-t border-tertiary/20">
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 border border-tertiary/15 px-4 py-1.5 rounded-sm mb-6 text-secondary text-[11px] font-semibold uppercase tracking-[0.24em]">
+        <div className="inline-flex items-center gap-2 border border-tertiary/15 px-4 py-1.5 rounded-sm mb-6 text-secondary text-xs font-semibold uppercase tracking-[0.24em]">
           <CalendarCheck className="w-3.5 h-3.5 text-secondary" />
           <span>Reservations &amp; Event Bookings</span>
         </div>
@@ -17,7 +17,7 @@ export function ContactCTA() {
             Unforgettable Experience?
           </span>
         </h2>
-        <p className="text-secondary/70 text-base sm:text-lg mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+        <p className="text-secondary/70 text-base sm:text-lg mb-10 max-w-2xl mx-auto leading-relaxed font-normal">
           Whether planning your dream wedding, reserving a table for dinner, or
           arranging a stay, our hospitality team is at your service.
         </p>

@@ -156,9 +156,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
       
-      <header className="bg-primary text-secondary pt-24 pb-16 sm:pt-36 sm:pb-28 lg:pt-44 text-center border-b border-tertiary/20">
+      <header className="bg-primary text-secondary pt-24 pb-16 sm:pt-36 sm:pb-28 lg:pt-44 short:pt-32 text-center border-b border-tertiary/20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5">
-          <span className="inline-block bg-secondary/10 border border-secondary/15 text-secondary text-[10.5px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5 rounded-full">
+          <span className="inline-block bg-secondary/10 border border-secondary/15 text-secondary text-xs font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5 rounded-none">
             {post.category}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-secondary leading-[1.03]">
@@ -209,14 +209,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </p>
 
         <div
-          className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-primary prose-headings:mt-10 prose-headings:mb-4 prose-p:text-tertiary prose-p:font-light prose-p:leading-[1.8] prose-a:text-primary"
+          className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-primary prose-headings:mt-10 prose-headings:mb-4 prose-p:text-tertiary prose-p:font-normal prose-p:leading-[1.8] prose-a:text-primary"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
 
         
         <div className="mt-10 sm:mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
           <div>
-            <p className="text-[10.5px] uppercase tracking-[0.22em] text-primary font-semibold mb-1">
+            <p className="text-xs uppercase tracking-[0.22em] text-primary font-semibold mb-1">
               Experience White House
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl text-primary">
@@ -239,7 +239,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {related.length > 0 && (
         <section className="py-10 sm:py-16 bg-secondary border-t border-tertiary/8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-4 sm:mb-6">
+            <p className="text-xs uppercase tracking-[0.24em] text-primary font-semibold mb-4 sm:mb-6">
               Continue Reading
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -249,13 +249,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href={`/blog/${item.slug}`}
                   className="group bg-secondary rounded-2xl p-4 sm:p-6 border border-tertiary/8 hover:shadow-lg transition-all"
                 >
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-primary font-semibold">
+                  <span className="text-xs uppercase tracking-[0.2em] text-primary font-semibold">
                     {item.category}
                   </span>
                   <h4 className="font-serif text-2xl text-primary group-hover:text-primary transition-colors mt-1.5 mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-tertiary font-light line-clamp-2">
+                  <p className="text-xs text-tertiary font-normal line-clamp-2">
                     {item.excerpt}
                   </p>
                 </Link>

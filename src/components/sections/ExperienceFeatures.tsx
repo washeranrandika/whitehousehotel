@@ -12,11 +12,7 @@ import {
   Car,
   ShieldCheck,
 } from "lucide-react";
-import {
-  FadeUp,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/ui/AnimatedSection";
+import { FadeUp } from "@/components/ui/AnimatedSection";
 
 const pillars = [
   {
@@ -85,12 +81,12 @@ const estateAmenities = [
 
 export function ExperienceFeatures() {
   return (
-    <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+    <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div className="max-w-2xl">
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
                 01 · The Precinct
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
@@ -100,7 +96,7 @@ export function ExperienceFeatures() {
                 </span>
               </h2>
             </div>
-            <p className="text-tertiary text-sm sm:text-base max-w-md font-light leading-relaxed">
+            <p className="text-tertiary text-sm sm:text-base max-w-md font-normal leading-relaxed">
               Inspired by timeless sanctuary venues, move effortlessly from
               morning garden dining to grand evening receptions and restful
               upstairs suites.
@@ -108,68 +104,66 @@ export function ExperienceFeatures() {
           </div>
         </FadeUp>
 
-        <StaggerContainer
-          className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 pt-7 sm:pt-12"
-          stagger={0.1}
-          delayChildren={0.06}
-        >
-          {pillars.map((pillar) => {
+        <div className="pt-7 sm:pt-12 space-y-5 sm:space-y-8 lg:space-y-[14vh]">
+          {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <StaggerItem key={pillar.index} y={28}>
-                <Link
-                  href={pillar.href}
-                  className="group flex flex-col h-full bg-secondary rounded-2xl overflow-hidden border border-tertiary/8 shadow-lg hover:shadow-lg transition-all duration-500"
-                >
-                  <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[10/11] overflow-hidden bg-secondary">
-                    <Image
-                      src={pillar.image}
-                      alt={pillar.alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/65 via-transparent to-transparent" />
-
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                      <span className="bg-secondary/92 backdrop-blur-md text-primary text-[10.5px] font-semibold uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full">
+              <div
+                key={pillar.index}
+                className="lg:sticky"
+                style={{ top: `calc(7.5rem + ${idx * 1.75}rem)` }}
+              >
+                <FadeUp y={28} delay={idx * 0.05}>
+                  <Link
+                    href={pillar.href}
+                    className="group grid grid-cols-1 lg:grid-cols-12 bg-secondary overflow-hidden border border-tertiary/12 shadow-[0_24px_60px_-30px_rgb(var(--color-primary)/0.4)]"
+                  >
+                    <div className="relative lg:col-span-7 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(30rem,calc(100svh-12rem))] overflow-hidden bg-sand">
+                      <Image
+                        src={pillar.image}
+                        alt={pillar.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+                      <span className="absolute top-4 left-4 bg-secondary/92 backdrop-blur-md text-primary text-xs font-semibold uppercase tracking-[0.18em] px-3.5 py-1.5">
                         {pillar.tag}
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-primary/75 backdrop-blur-md text-secondary flex items-center justify-center border border-secondary/15 group-hover:bg-tertiary/10 group-hover:text-primary transition-colors duration-300">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
+                      <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-secondary font-medium">
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{pillar.meta}</span>
+                      </div>
                     </div>
 
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-secondary/90 font-medium">
-                      <Icon className="w-3.5 h-3.5 text-secondary" />
-                      <span>{pillar.meta}</span>
-                    </div>
-                  </div>
+                    <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                      <div>
+                        <span className="font-serif italic text-5xl lg:text-7xl text-tertiary/40 leading-none">
+                          {pillar.index}
+                        </span>
+                        <h3 className="font-serif text-3xl lg:text-4xl font-normal text-primary leading-tight mt-4 mb-3">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-tertiary text-sm sm:text-base leading-relaxed">
+                          {pillar.description}
+                        </p>
+                      </div>
 
-                  <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-serif text-3xl font-normal text-primary group-hover:text-primary transition-colors leading-tight mb-2 sm:mb-3">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-tertiary text-sm leading-relaxed font-light">
-                        {pillar.description}
-                      </p>
+                      <div className="pt-5 border-t border-tertiary/12 flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                          {pillar.cta}
+                        </span>
+                        <span className="w-10 h-10 bg-primary text-secondary flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </div>
                     </div>
-
-                    <div className="pt-4 mt-4 sm:pt-6 sm:mt-6 border-t border-tertiary/8 flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary group-hover:text-primary transition-colors">
-                        {pillar.cta}
-                      </span>
-                      <span className="text-xs font-serif italic text-primary">
-                        Chapter {pillar.index}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </StaggerItem>
+                  </Link>
+                </FadeUp>
+              </div>
             );
           })}
-        </StaggerContainer>
+        </div>
 
         <FadeUp delay={0.15}>
           <div className="mt-8 sm:mt-14 rounded-2xl bg-secondary border border-tertiary/8 p-4 sm:p-8">
@@ -190,7 +184,7 @@ export function ExperienceFeatures() {
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                       {label}
                     </p>
-                    <p className="text-xs text-tertiary font-light mt-1 leading-relaxed">
+                    <p className="text-xs text-tertiary font-normal mt-1 leading-relaxed">
                       {detail}
                     </p>
                   </div>

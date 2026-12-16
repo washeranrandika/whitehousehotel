@@ -98,14 +98,14 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
             <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent flex flex-col justify-end p-4 sm:p-5">
               <div className="flex items-end justify-between gap-3">
                 <div>
-                  <span className="text-secondary text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
+                  <span className="text-secondary text-xs font-semibold uppercase tracking-[0.22em] block mb-1">
                     {item.category}
                   </span>
                   <span className="font-serif text-2xl text-secondary font-normal leading-tight block">
                     {item.label}
                   </span>
                 </div>
-                <span className="w-8 h-8 rounded-full bg-secondary/15 backdrop-blur-md text-secondary flex items-center justify-center shrink-0 group-hover:bg-tertiary/10 group-hover:text-primary transition-colors">
+                <span className="w-8 h-8 rounded-none bg-secondary/15 backdrop-blur-md text-secondary flex items-center justify-center shrink-0 group-hover:bg-tertiary/10 group-hover:text-primary transition-colors">
                   <Maximize2 className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -125,7 +125,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
             variant="outlineInverse"
             size="sm"
             onClick={closeLightbox}
-            className="absolute top-5 right-5 w-11 h-11 rounded-full p-0"
+            className="absolute top-5 right-5 w-11 h-11 rounded-none p-0"
             aria-label="Close lookbook viewer"
           >
             <X className="w-5 h-5" />
@@ -139,7 +139,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               e.stopPropagation();
               showPrev();
             }}
-            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full p-0 z-10"
+            className="absolute left-4 sm:left-8 w-11 h-11 rounded-none p-0 z-10"
             aria-label="Previous photograph"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -161,17 +161,17 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-secondary px-1">
               <div>
-                <p className="text-[10.5px] uppercase tracking-[0.22em] text-secondary font-semibold">
+                <p className="text-xs uppercase tracking-[0.22em] text-secondary font-semibold">
                   {currentItem.category}
                 </p>
                 <h3 className="font-serif text-2xl sm:text-3xl font-normal">
                   {currentItem.label}
                 </h3>
-                <p className="text-xs sm:text-sm text-secondary/70 font-light">
+                <p className="text-xs sm:text-sm text-secondary/70 font-normal">
                   {currentItem.caption}
                 </p>
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] text-secondary/50 tabular-nums shrink-0">
+              <span className="text-xs uppercase tracking-[0.2em] text-secondary/75 tabular-nums shrink-0">
                 {(lightboxIndex ?? 0) + 1} / {filtered.length}
               </span>
             </div>
@@ -185,7 +185,7 @@ export function GalleryClient({ items }: { items: LookbookItem[] }) {
               e.stopPropagation();
               showNext();
             }}
-            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full p-0 z-10"
+            className="absolute right-4 sm:right-8 w-11 h-11 rounded-none p-0 z-10"
             aria-label="Next photograph"
           >
             <ChevronRight className="w-5 h-5" />

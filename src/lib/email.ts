@@ -24,9 +24,6 @@ interface ContactData {
   eventDate?: string;
 }
 
-/**
- * Sends an automated branded Thank-You Email to the user who submitted the contact form.
- */
 export async function sendThankYouEmail(data: ContactData) {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
     console.warn("EMAIL_USER or EMAIL_PASS not set in environment. Skipping thank-you email dispatch.");
@@ -109,9 +106,6 @@ export async function sendThankYouEmail(data: ContactData) {
   });
 }
 
-/**
- * Sends a notification email to the Admin when a new contact inquiry arrives.
- */
 export async function sendAdminNotificationEmail(data: ContactData) {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
     return;

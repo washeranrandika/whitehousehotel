@@ -208,7 +208,7 @@ export default function ServicesPage() {
           __html: JSON.stringify([servicesJsonLd, breadcrumbJsonLd]),
         }}
       />
-      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/hero/mansion.jpg"
           alt="White House Hotel & Restaurant architectural precinct"
@@ -221,14 +221,14 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/55" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
-          <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
+          <p className="text-secondary uppercase tracking-[0.28em] text-xs font-semibold">
             The Complete Hospitality Estate
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-secondary leading-[0.98] tracking-[-0.015em]">
             Stay, Dine &amp;{" "}
             <span className="italic text-secondary">Gather.</span>
           </h1>
-          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
             Explore every facet of the White House precinct - from sunlit
             upstairs suites and garden tables to full-scale event catering.
           </p>
@@ -243,7 +243,7 @@ export default function ServicesPage() {
               variant="secondary"
               size="sm"
               href={`#${svc.id}`}
-              className="px-4 py-2 text-[11px] whitespace-nowrap"
+              className="px-4 py-2 text-xs whitespace-nowrap"
             >
               {svc.index} · {svc.title.split("&")[0].trim()}
             </LinkButton>
@@ -251,7 +251,7 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+      <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-20 lg:space-y-28">
           {services.map((svc, i) => {
             const Icon = svc.icon;
@@ -271,7 +271,7 @@ export default function ServicesPage() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover object-center"
                     />
-                    <span className="absolute top-4 left-4 bg-secondary/95 backdrop-blur-md text-primary text-[10.5px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+                    <span className="absolute top-4 left-4 bg-secondary/95 backdrop-blur-md text-primary text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-none">
                       {svc.index} · {svc.eyebrow}
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export default function ServicesPage() {
                     <div className="w-10 h-10 bg-secondary border border-tertiary/10 rounded-xl flex items-center justify-center text-primary">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-primary">
+                    <span className="text-xs uppercase tracking-[0.24em] font-semibold text-primary">
                       {svc.eyebrow}
                     </span>
                   </div>
@@ -293,7 +293,7 @@ export default function ServicesPage() {
                     {svc.title}
                   </h2>
 
-                  <p className="text-tertiary text-base leading-relaxed font-light">
+                  <p className="text-tertiary text-base leading-relaxed font-normal">
                     {svc.description}
                   </p>
 
@@ -301,7 +301,7 @@ export default function ServicesPage() {
                     {svc.features.map((f) => (
                       <li
                         key={f}
-                        className="flex items-center gap-2.5 text-sm text-primary/85 font-light"
+                        className="flex items-center gap-2.5 text-sm text-primary/85 font-normal"
                       >
                         <Check className="w-4 h-4 text-primary shrink-0" />
                         <span>{f}</span>

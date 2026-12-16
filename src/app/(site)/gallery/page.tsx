@@ -128,7 +128,7 @@ export default function GalleryPage() {
         }}
       />
 
-      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/hero/garden.jpg"
           alt="White House Hotel & Restaurant Visual Lookbook"
@@ -141,14 +141,14 @@ export default function GalleryPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/50" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
-          <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
+          <p className="text-secondary uppercase tracking-[0.28em] text-xs font-semibold">
             Visual Archive &amp; Atmosphere
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-secondary leading-[0.98] tracking-[-0.015em]">
             The Estate{" "}
             <span className="italic text-secondary">Lookbook.</span>
           </h1>
-          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
             Click any frame to inspect our sunlit white colonnades, manicured garden
             lawn, 250-guest ballroom, and natural Halal dishes in full detail.
           </p>

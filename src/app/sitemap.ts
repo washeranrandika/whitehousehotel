@@ -142,10 +142,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch {
-    // Gracefully fall back to static journal articles if DB is unreachable at build time
   }
 
-  // Homepage URL without trailing slash to match canonical
   staticRoutes[0].url = siteUrl;
 
   return [...staticRoutes, ...articleRoutes];

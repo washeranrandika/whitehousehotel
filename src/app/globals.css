@@ -4,9 +4,11 @@
 
 
 :root {
-  --color-primary: 0 0 0;
-  --color-secondary: 255 255 255;
-  --color-tertiary: 85 85 85;
+  --color-primary: 28 25 22;
+  --color-secondary: 250 247 242;
+  --color-tertiary: 107 98 89;
+  --color-sand: 240 233 222;
+  --color-accent: 166 124 74;
   --background: rgb(var(--color-secondary));
   --foreground: rgb(var(--color-primary));
 }
@@ -68,7 +70,7 @@ body {
   display: block;
   width: 44px;
   height: 1px;
-  background: rgb(var(--color-tertiary));
+  background: rgb(var(--color-accent));
   margin: 0.9rem auto 0;
   opacity: 0.8;
 }

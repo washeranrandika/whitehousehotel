@@ -51,12 +51,12 @@ const lookbookFrames = [
 
 export function GalleryPreview() {
   return (
-    <section className="py-12 sm:py-20 lg:py-28 bg-secondary border-b border-tertiary/8">
+    <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary border-b border-tertiary/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-10 border-b border-tertiary/10">
             <div>
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
                 05 · Visual Lookbook
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
@@ -95,14 +95,14 @@ export function GalleryPreview() {
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/15 to-transparent flex flex-col justify-end p-4 sm:p-6">
                   <div className="flex items-end justify-between gap-3">
                     <div>
-                      <span className="text-secondary text-[10px] font-semibold uppercase tracking-[0.22em] block mb-1">
+                      <span className="text-secondary text-xs font-semibold uppercase tracking-[0.22em] block mb-1">
                         {frame.category}
                       </span>
                       <span className="font-serif text-xl sm:text-2xl text-secondary font-normal leading-tight block">
                         {frame.label}
                       </span>
                     </div>
-                    <span className="w-8 h-8 rounded-full bg-secondary/15 backdrop-blur-md text-secondary flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 group-hover:bg-tertiary/10 group-hover:text-primary transition-all">
+                    <span className="w-8 h-8 rounded-none bg-secondary/15 backdrop-blur-md text-secondary flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 group-hover:bg-tertiary/10 group-hover:text-primary transition-all">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>

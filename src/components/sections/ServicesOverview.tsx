@@ -69,12 +69,12 @@ const services = [
 
 export function ServicesOverview() {
   return (
-    <section className="py-24 lg:py-28 bg-secondary">
+    <section className="py-24 lg:py-28 short:py-20 bg-secondary">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <FadeUp className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="space-y-5">
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold">
                 05 · Hospitality Directory
               </p>
               <h2 className="font-serif text-4xl md:text-[52px] font-normal text-primary leading-[1.04] tracking-[-0.015em]">
@@ -82,7 +82,7 @@ export function ServicesOverview() {
                 <span className="italic text-primary">Considered</span>
               </h2>
               <div className="w-12 h-px bg-secondary" />
-              <p className="text-tertiary text-base leading-relaxed font-light">
+              <p className="text-tertiary text-base leading-relaxed font-normal">
                 A complete hospitality estate under one roof - thoughtfully
                 designed to shift seamlessly from intimate dining to grand
                 celebrations.
@@ -114,7 +114,7 @@ export function ServicesOverview() {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-6">
-                        <span className="text-[11px] font-semibold tracking-[0.22em] text-primary">
+                        <span className="text-xs font-semibold tracking-[0.22em] text-primary">
                           {service.index}
                         </span>
                         <div className="w-9 h-9 rounded-sm border border-tertiary/12 group-hover:border-tertiary/60 flex items-center justify-center text-primary group-hover:text-primary transition-colors">
@@ -126,12 +126,12 @@ export function ServicesOverview() {
                         {service.title}
                       </h3>
 
-                      <p className="text-tertiary text-sm leading-relaxed font-light mb-6">
+                      <p className="text-tertiary text-sm leading-relaxed font-normal mb-6">
                         {service.description}
                       </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/75 group-hover:text-primary transition-colors">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary/75 group-hover:text-primary transition-colors">
                       <span>Learn More</span>
                       <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-1" />
                     </span>

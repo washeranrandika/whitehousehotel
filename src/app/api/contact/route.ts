@@ -30,7 +30,6 @@ export async function POST(request: Request) {
       },
     });
 
-    // Send thank-you and admin notification emails asynchronously
     try {
       await Promise.all([
         sendThankYouEmail(data),

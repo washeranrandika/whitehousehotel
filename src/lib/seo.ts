@@ -17,6 +17,15 @@ export const GEO_COORDINATES = {
   longitude: 80.69074524374705,
 } as const;
 
+export const CALL_NUMBER_DISPLAY = "071 600 9100";
+export const CALL_HREF = "tel:0716009100";
+export const WHATSAPP_NUMBER_DISPLAY = "070 110 0062";
+export const WHATSAPP_URL = "https://wa.me/94701100062";
+
+export function buildWhatsAppUrl(message: string) {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}
+
 export const HOTEL_ADDRESS = {
   streetAddress: "Hakmana Road, Nathuwala",
   addressLocality: "Walasmulla",
@@ -58,14 +67,6 @@ function isLocalOrigin(origin: string): boolean {
   }
 }
 
-/**
- * Resolves the canonical public origin for metadataBase, sitemap.xml,
- * robots.txt, OpenGraph URLs, and JSON-LD structured data.
- *
- * Intentionally ignores localhost/127.0.0.1 env values so accidentally copied
- * local .env values (e.g. NEXT_PUBLIC_SITE_URL=http://localhost:3000) can
- * never leak into production sitemaps, canonicals, or rich results.
- */
 export function getSiteUrl(): string {
   const candidates = [
     process.env.NEXT_PUBLIC_SITE_URL,

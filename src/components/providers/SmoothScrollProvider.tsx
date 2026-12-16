@@ -1,31 +1,77 @@
 "use client";
 
-import { useEffect } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from "react";
 import Lenis from "lenis";
+
+type ScrollToFn = (
+  target: number | string | HTMLElement,
+  options?: { immediate?: boolean; duration?: number },
+) => void;
+
+const ScrollToContext = createContext<ScrollToFn | null>(null);
+
+export function useSmoothScrollTo() {
+  return useContext(ScrollToContext);
+}
 
 export default function SmoothScrollProvider({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
-    const lenis = new Lenis({
+    const instance = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: 1.5,
     });
 
+    lenisRef.current = instance;
+
+    let rafId = 0;
     function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+      instance.raf(time);
+      rafId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      lenis.destroy();
+      cancelAnimationFrame(rafId);
+      instance.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  return <>{children}</>;
+  const scrollTo = useCallback<ScrollToFn>((target, options) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, {
+        immediate: options?.immediate,
+        duration: options?.duration,
+      });
+      return;
+    }
+
+    if (typeof target === "number") {
+      window.scrollTo({
+        top: target,
+        behavior: options?.immediate ? "auto" : "smooth",
+      });
+    }
+  }, []);
+
+  return (
+    <ScrollToContext.Provider value={scrollTo}>
+      {children}
+    </ScrollToContext.Provider>
+  );
 }

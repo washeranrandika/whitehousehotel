@@ -10,13 +10,13 @@ export function AboutPreview() {
   return (
     <section
       id="about"
-      className="py-12 sm:py-20 lg:py-32 bg-secondary border-y border-tertiary/8 overflow-hidden"
+      className="py-12 sm:py-20 lg:py-32 short:py-20 bg-sand border-y border-tertiary/10 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <SlideInLeft className="lg:col-span-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center tall:items-start">
+          <SlideInLeft className="lg:col-span-6 tall:sticky tall:top-28">
             <div className="relative pb-4 sm:pb-16">
-              <div className="relative w-[86%] aspect-[4/5] overflow-hidden rounded-2xl border border-tertiary/10 bg-secondary shadow-lg img-zoom">
+              <div className="relative w-[86%] aspect-[4/5] tall:aspect-auto tall:h-[min(40rem,calc(100svh-13rem))] overflow-hidden rounded-2xl border border-tertiary/10 bg-secondary shadow-lg img-zoom">
                 <Image
                   src="/images/food/hoppers_1785926180683.png"
                   alt="Traditional Sri Lankan Egg Hoppers & Sambol prepared with 100% natural ingredients"
@@ -26,7 +26,7 @@ export function AboutPreview() {
                 />
               </div>
 
-              <div className="hidden sm:block absolute bottom-0 right-0 w-[50%] aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-tertiary shadow-2xl bg-secondary img-zoom">
+              <div className="hidden sm:block absolute bottom-0 right-0 w-[50%] aspect-[4/3] overflow-hidden rounded-2xl border-[6px] border-sand shadow-2xl bg-secondary img-zoom">
                 <Image
                   src="/images/food/watalappam_1785926189768.png"
                   alt="Artisanal Sri Lankan Watalappam spiced with pure jaggery and roasted cashews"
@@ -37,7 +37,7 @@ export function AboutPreview() {
               </div>
 
               <div className="absolute top-5 right-2 sm:right-6 bg-primary text-secondary px-4 py-3 rounded-xl shadow-xl border border-secondary/10 max-w-[195px]">
-                <div className="flex items-center gap-2 text-secondary text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
+                <div className="flex items-center gap-2 text-secondary text-xs uppercase tracking-[0.2em] font-semibold mb-1">
                   <Leaf className="w-3.5 h-3.5" />
                   <span>Kitchen Ethos</span>
                 </div>
@@ -50,7 +50,7 @@ export function AboutPreview() {
 
           <SlideInRight delay={0.1} className="lg:col-span-6">
             <div className="space-y-4 sm:space-y-7">
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold">
                 02 · Heritage &amp; Culinary Philosophy
               </p>
 
@@ -60,7 +60,7 @@ export function AboutPreview() {
                 Warmth.
               </h2>
 
-              <div className="space-y-4 text-tertiary text-base leading-[1.75] font-light">
+              <div className="space-y-4 text-tertiary text-base leading-[1.75] font-normal">
                 <p>
                   Founded in 2009 and personally guided by{" "}
                   <strong className="font-medium text-primary">
@@ -84,7 +84,7 @@ export function AboutPreview() {
                   morning hopper or a 250-guest wedding feast - the food should
                   feel as pure and generous as home.&rdquo;
                 </p>
-                <footer className="mt-3 text-[11px] uppercase tracking-[0.2em] text-primary font-semibold">
+                <footer className="mt-3 text-xs uppercase tracking-[0.2em] text-primary font-semibold">
                   - Mr. Tikiri Kumara · Founder &amp; Proprietor
                 </footer>
               </blockquote>
@@ -94,7 +94,7 @@ export function AboutPreview() {
                   <p className="font-serif text-3xl sm:text-4xl text-primary">
                     200+
                   </p>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
+                  <p className="text-xs uppercase tracking-[0.16em] text-tertiary mt-1">
                     Natural Dishes
                   </p>
                 </div>
@@ -102,7 +102,7 @@ export function AboutPreview() {
                   <p className="font-serif text-3xl sm:text-4xl text-primary">
                     100%
                   </p>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
+                  <p className="text-xs uppercase tracking-[0.16em] text-tertiary mt-1">
                     Halal Certified
                   </p>
                 </div>
@@ -110,7 +110,7 @@ export function AboutPreview() {
                   <p className="font-serif text-3xl sm:text-4xl text-primary">
                     Est. &apos;09
                   </p>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary mt-1">
+                  <p className="text-xs uppercase tracking-[0.16em] text-tertiary mt-1">
                     Family Heritage
                   </p>
                 </div>

@@ -44,14 +44,14 @@ export function Footer() {
       <div className="border-b border-tertiary/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10">
           <div className="space-y-4 max-w-2xl">
-            <p className="text-secondary text-[11px] font-semibold uppercase tracking-[0.28em]">
+            <p className="text-secondary text-xs font-semibold uppercase tracking-[0.28em]">
               Reservations &amp; Private Enquiries
             </p>
             <h3 className="font-serif text-4xl md:text-5xl font-normal text-secondary leading-[1.06]">
               Plan your table, stay, or{" "}
               <span className="italic text-secondary">grand celebration</span>.
             </h3>
-            <p className="text-secondary/65 text-base font-light leading-relaxed">
+            <p className="text-secondary/75 text-base font-normal leading-relaxed">
               Speak directly with our hospitality desk to book a dining table, tour the
               250-guest ballroom, or reserve a boutique suite.
             </p>
@@ -86,18 +86,18 @@ export function Footer() {
               <BrandLogo light size="lg" />
             </Link>
 
-            <p className="text-secondary/65 text-sm leading-relaxed font-light max-w-sm">
+            <p className="text-secondary/75 text-sm leading-relaxed font-normal max-w-sm">
               Sri Lanka&apos;s landmark destination for wholesome fine dining, 250-guest
               wedding celebrations, and boutique hotel stays. Owned &amp; guided by Mr.
               Tikiri Kumara since 2009.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-secondary">
+              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-xs uppercase tracking-[0.14em] text-secondary">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 100% Halal Certified
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-[11px] uppercase tracking-[0.14em] text-secondary">
+              <span className="inline-flex items-center gap-1.5 border border-tertiary/15 px-3 py-1.5 rounded-sm text-xs uppercase tracking-[0.14em] text-secondary">
                 <Award className="w-3.5 h-3.5" />
                 Est. 2009
               </span>
@@ -121,7 +121,7 @@ export function Footer() {
             </div>
           </div>
           <div className="lg:col-span-3 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
+            <h4 className="text-xs uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Explore
             </h4>
             <ul className="space-y-3">
@@ -139,24 +139,24 @@ export function Footer() {
             </ul>
           </div>
           <div className="lg:col-span-2 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
+            <h4 className="text-xs uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Hours
             </h4>
             <dl className="space-y-4 text-xs">
               <div className="pb-3 border-b border-tertiary/8">
-                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
+                <dt className="text-secondary/75 uppercase tracking-[0.14em] mb-1">
                   Mon – Fri
                 </dt>
                 <dd className="text-secondary font-medium">6:00 AM – 11:00 PM</dd>
               </div>
               <div className="pb-3 border-b border-tertiary/8">
-                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
+                <dt className="text-secondary/75 uppercase tracking-[0.14em] mb-1">
                   Saturday
                 </dt>
                 <dd className="text-secondary font-medium">6:00 AM – 12:00 AM</dd>
               </div>
               <div>
-                <dt className="text-secondary/50 uppercase tracking-[0.14em] mb-1">
+                <dt className="text-secondary/75 uppercase tracking-[0.14em] mb-1">
                   Sunday
                 </dt>
                 <dd className="text-secondary font-medium">7:00 AM – 11:00 PM</dd>
@@ -164,7 +164,7 @@ export function Footer() {
             </dl>
           </div>
           <div className="lg:col-span-3 space-y-5">
-            <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
+            <h4 className="text-xs uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Visit &amp; Contact
             </h4>
             <ul className="space-y-4 text-sm">
@@ -204,7 +204,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-tertiary/10 bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] tracking-[0.12em] uppercase text-secondary/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-xs tracking-[0.12em] uppercase text-secondary/75">
           <p>
             &copy; {new Date().getFullYear()} White House Hotel &amp; Restaurant. All
             rights reserved.

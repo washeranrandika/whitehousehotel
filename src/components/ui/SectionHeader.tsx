@@ -30,7 +30,7 @@ export function SectionHeader({
       {eyebrow && (
         <p
           className={cn(
-            "uppercase tracking-[0.26em] text-[11px] font-semibold mb-3",
+            "uppercase tracking-[0.26em] text-xs font-semibold mb-3",
             light ? "text-secondary" : "text-primary"
           )}
         >
@@ -49,7 +49,7 @@ export function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "text-base md:text-[17px] max-w-2xl leading-relaxed mt-5 font-light",
+            "text-base md:text-[17px] max-w-2xl leading-relaxed mt-5 font-normal",
             align === "center" && "mx-auto",
             light ? "text-secondary/75" : "text-tertiary"
           )}

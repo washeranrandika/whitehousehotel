@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { CallWhatsAppButtons } from "@/components/ui/CallWhatsAppButtons";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -23,7 +24,6 @@ const weddingTiers = [
     name: "Pearl Tier",
     badge: "Intimate Reception",
     guests: "Up to 100 Guests",
-    price: "Rs. 85,000",
     summary:
       "Tailored for graceful engagements, Nikah ceremonies, and intimate family receptions.",
     inclusions: [
@@ -38,7 +38,6 @@ const weddingTiers = [
     name: "Diamond Tier",
     badge: "Most Popular",
     guests: "Up to 200 Guests",
-    price: "Rs. 165,000",
     summary:
       "Our signature mid-scale celebration package balancing lush floral staging with an extended banquet spread.",
     inclusions: [
@@ -53,7 +52,6 @@ const weddingTiers = [
     name: "Royal Ballroom",
     badge: "Flagship Celebration",
     guests: "Up to 250 Guests",
-    price: "Rs. 295,000",
     summary:
       "Full-day estate exclusivity for grand Sri Lankan weddings with dedicated end-to-end coordination.",
     inclusions: [
@@ -75,17 +73,17 @@ export function WeddingShowcase() {
   )}#booking-form`;
 
   return (
-    <section className="py-12 sm:py-20 lg:py-32 bg-primary text-secondary overflow-hidden">
+    <section className="py-12 sm:py-20 lg:py-32 short:py-20 bg-primary text-secondary overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center tall:items-start">
           
           <SlideInLeft className="lg:col-span-6">
             <div className="space-y-5 sm:space-y-7">
               <div>
-                <p className="text-secondary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+                <p className="text-secondary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
                   04 · Weddings &amp; Grand Celebrations
                 </p>
-                <h2 className="font-serif text-4xl sm:text-5xl lg:text-[58px] font-normal text-secondary leading-[1.02] tracking-[-0.015em]">
+                <h2 className="font-serif text-4xl sm:text-5xl lg:text-[44px] xl:text-[58px] font-normal text-secondary leading-[1.02] tracking-[-0.015em]">
                   Unforgettable Weddings,{" "}
                   <span className="italic text-secondary">
                     Choreographed with Grace.
@@ -93,9 +91,9 @@ export function WeddingShowcase() {
                 </h2>
               </div>
 
-              <p className="text-secondary/75 text-base leading-relaxed font-light max-w-xl">
+              <p className="text-secondary/75 text-base leading-relaxed font-normal max-w-xl">
                 From lush botanical green walls and marble reception floors to our
-                chandelier banquet hall, explore transparent celebration tiers built for
+                chandelier banquet hall, explore tailored celebration tiers built for
                 100 to 250 guests.
               </p>
 
@@ -110,17 +108,17 @@ export function WeddingShowcase() {
                       variant={isActive ? "secondary" : "outlineInverse"}
                       size="sm"
                       onClick={() => setSelectedId(tier.id)}
-                      className="w-full justify-start rounded-lg px-2 sm:px-3 py-2 sm:py-3 text-left normal-case tracking-normal"
+                      className="w-full flex-col items-start justify-start gap-0.5 rounded-lg px-2 sm:px-3 py-2 sm:py-3 text-left normal-case tracking-normal"
                     >
                       <span
                         className={cn(
-                          "block text-[10px] uppercase tracking-[0.16em] font-semibold",
+                          "block text-xs uppercase tracking-[0.16em] font-semibold",
                           isActive ? "text-primary/75" : "text-secondary"
                         )}
                       >
                         {tier.guests.replace("Up to ", "")}
                       </span>
-                      <span className="block font-serif text-lg sm:text-xl font-medium leading-tight mt-0.5">
+                      <span className="block font-serif text-lg sm:text-xl font-medium leading-tight">
                         {tier.name}
                       </span>
                     </Button>
@@ -140,24 +138,19 @@ export function WeddingShowcase() {
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-secondary/10">
                     <div>
-                      <span className="inline-block text-[10px] uppercase tracking-[0.22em] text-secondary font-semibold mb-1">
+                      <span className="inline-block text-xs uppercase tracking-[0.22em] text-secondary font-semibold mb-1">
                         {activeTier.badge} · {activeTier.guests}
                       </span>
                       <h3 className="font-serif text-3xl text-secondary font-normal">
                         {activeTier.name}
                       </h3>
                     </div>
-                    <div className="text-right">
-                      <p className="font-serif text-3xl sm:text-4xl text-secondary">
-                        {activeTier.price}
-                      </p>
-                      <p className="text-[10.5px] uppercase tracking-[0.16em] text-secondary/50">
-                        All-Inclusive Starting Rate
-                      </p>
-                    </div>
+                    <p className="text-xs uppercase tracking-[0.16em] text-secondary/75 text-right">
+                      Price on request
+                    </p>
                   </div>
 
-                  <p className="text-sm text-secondary/75 font-light leading-relaxed">
+                  <p className="text-sm text-secondary/75 font-normal leading-relaxed">
                     {activeTier.summary}
                   </p>
 
@@ -177,15 +170,10 @@ export function WeddingShowcase() {
 
               
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-                <LinkButton
-                  variant="secondary"
-                  size="lg"
-                  href={enquiryHref}
-                  className="gap-3 group"
-                >
-                  <span>Enquire {activeTier.name}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </LinkButton>
+                <CallWhatsAppButtons
+                  inverse
+                  message={`Hello White House Hotel, I'd like to check the hall price for the ${activeTier.name} wedding package (${activeTier.guests}).`}
+                />
                 <LinkButton
                   variant="outlineInverse"
                   size="lg"
@@ -194,12 +182,19 @@ export function WeddingShowcase() {
                 >
                   Full Wedding Brochure
                 </LinkButton>
+                <Link
+                  href={enquiryHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary/85 underline-offset-4 hover:underline"
+                >
+                  Or send an enquiry form
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </SlideInLeft>
 
           
-          <SlideInRight delay={0.12} className="lg:col-span-6">
+          <SlideInRight delay={0.12} className="lg:col-span-6 tall:sticky tall:top-28">
             <div className="space-y-4">
               
               <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-secondary/12 bg-primary img-zoom shadow-2xl">
@@ -212,14 +207,14 @@ export function WeddingShowcase() {
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/85 via-primary/30 to-transparent p-3.5 sm:p-5 flex items-end justify-between">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-secondary font-semibold">
+                    <p className="text-xs uppercase tracking-[0.22em] text-secondary font-semibold">
                       Main Reception Hall
                     </p>
                     <p className="font-serif text-2xl text-secondary">
                       Botanical &amp; Marble Grand Ballroom
                     </p>
                   </div>
-                  <span className="text-xs text-secondary/80 bg-secondary/10 backdrop-blur-md px-3 py-1 rounded-full border border-secondary/15">
+                  <span className="text-xs text-secondary/80 bg-secondary/10 backdrop-blur-md px-3 py-1 rounded-none border border-secondary/15">
                     250 Pax
                   </span>
                 </div>
@@ -260,7 +255,7 @@ export function WeddingShowcase() {
                   </div>
                   <Link
                     href="/contact?type=Wedding#booking-form"
-                    className="text-[11px] uppercase tracking-[0.18em] font-semibold text-secondary hover:text-secondary inline-flex items-center gap-1.5 transition-colors"
+                    className="text-xs uppercase tracking-[0.18em] font-semibold text-secondary hover:text-secondary inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Schedule Private Walkthrough</span>
                     <ArrowRight className="w-3 h-3" />

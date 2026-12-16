@@ -42,12 +42,12 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+    <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-sand">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <FadeUp>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div>
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
                 06 · Guest Reflections
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
@@ -56,7 +56,7 @@ export function Testimonials() {
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-3 bg-secondary border border-tertiary/8 rounded-full px-5 py-2.5 self-start md:self-auto">
+            <div className="inline-flex items-center gap-3 bg-secondary border border-tertiary/8 rounded-none px-5 py-2.5 self-start md:self-auto">
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, idx) => (
                   <Star key={idx} className="w-3.5 h-3.5 fill-tertiary text-primary" />
@@ -78,10 +78,10 @@ export function Testimonials() {
               <article className="h-full bg-secondary rounded-2xl border border-tertiary/8 p-5 sm:p-8 shadow-lg flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-6">
-                    <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-primary bg-secondary px-3 py-1 rounded-full">
+                    <span className="text-xs uppercase tracking-[0.2em] font-semibold text-primary bg-secondary px-3 py-1 rounded-none">
                       {item.event}
                     </span>
-                    <Quote className="w-5 h-5 text-secondary/60" />
+                    <Quote className="w-5 h-5 text-secondary/75" />
                   </div>
 
                   <blockquote className="font-serif text-2xl text-primary leading-[1.38] font-normal mb-5 sm:mb-8">
@@ -99,7 +99,7 @@ export function Testimonials() {
                   />
                   <div>
                     <p className="text-sm font-semibold text-primary">{item.author}</p>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-tertiary">
+                    <p className="text-xs uppercase tracking-[0.16em] text-tertiary">
                       {item.role}
                     </p>
                   </div>

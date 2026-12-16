@@ -63,7 +63,7 @@ export function MenuClient({
 
   return (
     <>
-      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-tertiary/20">
+      <section className="relative bg-primary text-secondary pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14 overflow-hidden border-b border-tertiary/20">
         <Image
           src="/images/outdoor-patio.jpg"
           alt="Al fresco dining & culinary craft at White House Hotel"
@@ -75,7 +75,7 @@ export function MenuClient({
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/55" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3.5 sm:space-y-5">
-          <div className="inline-flex items-center gap-2 bg-secondary/10 backdrop-blur-md border border-secondary/15 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-secondary font-semibold">
+          <div className="inline-flex items-center gap-2 bg-secondary/10 backdrop-blur-md border border-secondary/15 rounded-none px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-secondary font-semibold">
             <Leaf className="w-3.5 h-3.5" />
             <span>100% Halal · Zero Artificial Enhancers</span>
           </div>
@@ -85,7 +85,7 @@ export function MenuClient({
             <span className="italic text-secondary">Garden Menu.</span>
           </h1>
 
-          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-secondary/75 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
             Prepared fresh to order under our Head of Chef - featuring whole
             roasted Ceylon spices, lagoon seafood, saffron biryanis, and morning
             hoppers.
@@ -173,11 +173,11 @@ export function MenuClient({
 
           {filtered.length === 0 ? (
             <div className="text-center py-12 sm:py-20 px-4 bg-secondary rounded-2xl border border-tertiary/10">
-              <Utensils className="w-10 h-10 text-primary/50 mx-auto mb-3" />
+              <Utensils className="w-10 h-10 text-primary/75 mx-auto mb-3" />
               <p className="font-serif text-2xl text-primary mb-1">
                 No dishes match your current filter
               </p>
-              <p className="text-sm text-tertiary font-light mb-5">
+              <p className="text-sm text-tertiary font-normal mb-5">
                 Try clearing your search or exploring all kitchen categories.
               </p>
               <Button
@@ -211,17 +211,17 @@ export function MenuClient({
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                      <span className="bg-secondary/95 backdrop-blur-md text-primary text-[10px] uppercase tracking-[0.18em] font-semibold px-3 py-1 rounded-full">
+                      <span className="bg-secondary/95 backdrop-blur-md text-primary text-xs uppercase tracking-[0.18em] font-semibold px-3 py-1 rounded-none">
                         {item.category}
                       </span>
                       {item.isFeatured && (
-                        <span className="bg-primary/85 backdrop-blur-md text-secondary text-[10px] uppercase tracking-[0.16em] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                        <span className="bg-primary/85 backdrop-blur-md text-secondary text-xs uppercase tracking-[0.16em] font-semibold px-2.5 py-1 rounded-none inline-flex items-center gap-1">
                           <Sparkles className="w-2.5 h-2.5" />
                           Signature
                         </span>
                       )}
                     </div>
-                    <span className="absolute bottom-3.5 right-3.5 bg-primary/90 backdrop-blur-md text-secondary text-sm font-semibold tabular-nums px-3.5 py-1 rounded-full">
+                    <span className="absolute bottom-3.5 right-3.5 bg-primary/90 backdrop-blur-md text-secondary text-sm font-semibold tabular-nums px-3.5 py-1 rounded-none">
                       {formatPrice(item.basePrice)}
                     </span>
                   </div>
@@ -231,7 +231,7 @@ export function MenuClient({
                       <h2 className="font-serif text-2xl sm:text-[26px] font-normal text-primary group-hover:text-primary transition-colors leading-snug mb-1.5 sm:mb-2">
                         {item.name}
                       </h2>
-                      <p className="text-tertiary text-sm leading-relaxed font-light mb-3.5 sm:mb-5 line-clamp-3">
+                      <p className="text-tertiary text-sm leading-relaxed font-normal mb-3.5 sm:mb-5 line-clamp-3">
                         {item.description}
                       </p>
                     </div>
@@ -257,10 +257,10 @@ export function MenuClient({
           ) : (
             <div className="bg-secondary rounded-2xl border border-tertiary/10 p-4 sm:p-12 shadow-lg">
               <div className="flex items-center justify-between pb-3.5 sm:pb-5 mb-5 sm:mb-8 border-b border-tertiary/10">
-                <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-primary">
+                <span className="text-xs uppercase tracking-[0.24em] font-semibold text-primary">
                   White House Kitchen Ledger · {filtered.length} Plates
                 </span>
-                <span className="text-[11px] uppercase tracking-[0.18em] text-tertiary hidden sm:inline">
+                <span className="text-xs uppercase tracking-[0.18em] text-tertiary hidden sm:inline">
                   100% Natural · Halal Certified
                 </span>
               </div>
@@ -290,11 +290,11 @@ export function MenuClient({
                           {formatPrice(item.basePrice)}
                         </span>
                       </div>
-                      <p className="text-[10.5px] uppercase tracking-[0.18em] text-primary font-semibold mt-0.5 mb-1.5">
+                      <p className="text-xs uppercase tracking-[0.18em] text-primary font-semibold mt-0.5 mb-1.5">
                         {item.category}
                         {item.prepTime ? ` · ${item.prepTime} min` : ""}
                       </p>
-                      <p className="text-xs sm:text-sm text-tertiary font-light leading-relaxed mb-2.5">
+                      <p className="text-xs sm:text-sm text-tertiary font-normal leading-relaxed mb-2.5">
                         {item.description}
                       </p>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -312,7 +312,7 @@ export function MenuClient({
 
           <div className="mt-10 sm:mt-16 rounded-2xl bg-secondary border border-tertiary/10 p-5 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] text-primary font-semibold mb-2">
+              <p className="text-xs uppercase tracking-[0.24em] text-primary font-semibold mb-2">
                 Dine In · Garden Patio · Private Catering
               </p>
               <h3 className="font-serif text-3xl sm:text-4xl text-primary font-normal">

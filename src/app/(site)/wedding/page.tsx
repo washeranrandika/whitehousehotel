@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { CallWhatsAppButtons } from "@/components/ui/CallWhatsAppButtons";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -92,7 +94,6 @@ const packages = [
   {
     name: "Pearl Tier",
     badge: "Intimate Celebrations",
-    price: "Rs. 85,000",
     capacity: "Up to 100 Guests",
     featured: false,
     summary:
@@ -108,7 +109,6 @@ const packages = [
   {
     name: "Diamond Tier",
     badge: "Most Popular",
-    price: "Rs. 165,000",
     capacity: "Up to 200 Guests",
     featured: true,
     summary:
@@ -125,7 +125,6 @@ const packages = [
   {
     name: "Royal Ballroom",
     badge: "Flagship Full-Day",
-    price: "Rs. 295,000",
     capacity: "Up to 250 Guests",
     featured: false,
     summary:
@@ -199,24 +198,18 @@ export default function WeddingPage() {
       {
         "@type": "Offer",
         name: "Pearl Wedding Package (Up to 100 Guests)",
-        price: "85000",
-        priceCurrency: "LKR",
         url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
         availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
         name: "Diamond Wedding Package (Up to 200 Guests)",
-        price: "165000",
-        priceCurrency: "LKR",
         url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
         availability: "https://schema.org/InStock",
       },
       {
         "@type": "Offer",
         name: "Royal Ballroom Wedding Package (Up to 250 Guests)",
-        price: "295000",
-        priceCurrency: "LKR",
         url: toAbsoluteUrl("/contact?type=Wedding#booking-form"),
         availability: "https://schema.org/InStock",
       },
@@ -248,7 +241,7 @@ export default function WeddingPage() {
         name: "What wedding packages are available?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer three transparent tiers: Pearl (up to 100 guests, LKR 85,000), Diamond (up to 200 guests, LKR 165,000), and Royal Ballroom (up to 250 guests, LKR 295,000), alongside bespoke Poruwa, Nikah, and homecoming reception planning.",
+          text: "We offer three tiers: Pearl (up to 100 guests), Diamond (up to 200 guests), and Royal Ballroom (up to 250 guests), alongside bespoke Poruwa, Nikah, and homecoming reception planning. Call 071 600 9100 or WhatsApp 070 110 0062 for current hall prices and a tailored quote.",
         },
       },
     ],
@@ -268,7 +261,7 @@ export default function WeddingPage() {
         }}
       />
 
-      <section className="relative min-h-[70vh] sm:min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
+      <section className="relative min-h-[70vh] sm:min-h-[78vh] flex items-end bg-primary text-secondary overflow-hidden border-b border-tertiary/20 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14">
         <Image
           src="/images/hero/ballroom.jpg"
           alt="White House Grand Wedding Ballroom with botanical green walls and marble floors"
@@ -283,7 +276,7 @@ export default function WeddingPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
           <div className="max-w-3xl space-y-4 sm:space-y-6">
-            <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold">
+            <p className="text-secondary uppercase tracking-[0.28em] text-xs font-semibold">
               Weddings &amp; Private Receptions · Up to 250 Guests
             </p>
             <h1
@@ -295,7 +288,7 @@ export default function WeddingPage() {
                 Effortlessly Hosted.
               </span>
             </h1>
-            <p className="text-secondary/80 text-base sm:text-lg max-w-xl font-light leading-relaxed">
+            <p className="text-secondary/80 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
               Arrive beneath sunlit white colonnades into a luminous marble and
               botanical ballroom - backed by an additive-free 100% Halal banquet
               kitchen and dedicated coordination.
@@ -324,11 +317,11 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+      <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
             <div className="max-w-2xl">
-              <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+              <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
                 01 · Spatial Choreography
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl font-normal text-primary leading-[1.04]">
@@ -336,7 +329,7 @@ export default function WeddingPage() {
                 <span className="italic text-primary">Seamless Flow.</span>
               </h2>
             </div>
-            <p className="text-tertiary text-sm sm:text-base max-w-md font-light leading-relaxed">
+            <p className="text-tertiary text-sm sm:text-base max-w-md font-normal leading-relaxed">
               Every wedding unfolds across three connected architectural zones
               so arrival, dining, and celebration feel unhurried.
             </p>
@@ -377,13 +370,13 @@ export default function WeddingPage() {
                   />
                 </div>
                 <div className="p-4 sm:p-7 flex-1">
-                  <p className="text-[10.5px] uppercase tracking-[0.22em] text-primary font-semibold mb-2">
+                  <p className="text-xs uppercase tracking-[0.22em] text-primary font-semibold mb-2">
                     {zone.step}
                   </p>
                   <h3 className="font-serif text-3xl text-primary font-normal mb-2.5">
                     {zone.title}
                   </h3>
-                  <p className="text-sm text-tertiary font-light leading-relaxed">
+                  <p className="text-sm text-tertiary font-normal leading-relaxed">
                     {zone.desc}
                   </p>
                 </div>
@@ -393,19 +386,20 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 lg:py-28 bg-secondary border-y border-tertiary/8">
+      <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary border-y border-tertiary/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
-            <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+            <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
               02 · Celebration Tiers
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl font-normal text-primary leading-[1.04] mb-4">
-              Transparent{" "}
+              Tailored{" "}
               <span className="italic text-primary">Wedding Packages.</span>
             </h2>
-            <p className="text-tertiary text-base font-light leading-relaxed">
+            <p className="text-tertiary text-base font-normal leading-relaxed">
               Every tier can be tailored by our Head of Chef and floral
-              coordinator to honour your family&apos;s traditions.
+              coordinator to honour your family&apos;s traditions. Call or
+              WhatsApp us for current hall prices and a quote for your date.
             </p>
           </div>
 
@@ -427,7 +421,7 @@ export default function WeddingPage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-5">
                       <span
-                        className={`text-[10px] uppercase tracking-[0.22em] font-semibold px-3 py-1 rounded-full ${
+                        className={`text-xs uppercase tracking-[0.22em] font-semibold px-3 py-1 rounded-none ${
                           pkg.featured
                             ? "bg-secondary text-primary"
                             : "bg-secondary text-primary"
@@ -450,14 +444,14 @@ export default function WeddingPage() {
 
                     <div className="pb-5 mb-5 border-b border-current/10">
                       <p
-                        className={`font-serif text-4xl ${
-                          pkg.featured ? "text-secondary" : "text-primary"
+                        className={`text-xs uppercase tracking-[0.2em] font-semibold ${
+                          pkg.featured ? "text-secondary/75" : "text-tertiary"
                         }`}
                       >
-                        {pkg.price}
+                        Price on request
                       </p>
                       <p
-                        className={`text-xs mt-2 font-light leading-relaxed ${
+                        className={`text-xs mt-2 font-normal leading-relaxed ${
                           pkg.featured ? "text-secondary/70" : "text-tertiary"
                         }`}
                       >
@@ -479,8 +473,8 @@ export default function WeddingPage() {
                           <span
                             className={
                               pkg.featured
-                                ? "text-secondary/85 font-light"
-                                : "text-tertiary font-light"
+                                ? "text-secondary/85 font-normal"
+                                : "text-tertiary font-normal"
                             }
                           >
                             {s}
@@ -490,15 +484,22 @@ export default function WeddingPage() {
                     </ul>
                   </div>
 
-                  <LinkButton
-                    variant={pkg.featured ? "secondary" : "primary"}
-                    size="lg"
-                    href={enquiryUrl}
-                    className="w-full gap-2"
-                  >
-                    <span>Enquire {pkg.name}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </LinkButton>
+                  <div className="space-y-3">
+                    <CallWhatsAppButtons
+                      block
+                      inverse={pkg.featured}
+                      message={`Hello White House Hotel, I'd like to check the hall price for the ${pkg.name} wedding package (${pkg.capacity}).`}
+                    />
+                    <Link
+                      href={enquiryUrl}
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline ${
+                        pkg.featured ? "text-secondary/85" : "text-primary"
+                      }`}
+                    >
+                      Or send an enquiry form
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}
@@ -506,19 +507,24 @@ export default function WeddingPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 lg:py-28 bg-secondary">
+      <section className="py-12 sm:py-20 lg:py-28 short:py-20 bg-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mb-8 sm:mb-14">
-            <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-12 mb-10 sm:mb-20">
+          <div className="max-w-2xl mb-8 sm:mb-14 lg:mb-0 lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
+            <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
               03 · Specifications &amp; Production
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl font-normal text-primary leading-[1.04]">
               Every Detail,{" "}
               <span className="italic text-primary">In-House.</span>
             </h2>
+            <p className="text-tertiary text-base leading-relaxed mt-5">
+              Climate control, lighting, sound, parking and a Halal banquet
+              kitchen, all run by our own team on the estate.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-20">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {facilities.map(({ icon: Icon, label, desc }) => (
               <div
                 key={label}
@@ -530,17 +536,18 @@ export default function WeddingPage() {
                 <h3 className="font-serif text-2xl text-primary mb-1.5">
                   {label}
                 </h3>
-                <p className="text-tertiary text-xs sm:text-sm font-light leading-relaxed">
+                <p className="text-tertiary text-xs sm:text-sm font-normal leading-relaxed">
                   {desc}
                 </p>
               </div>
             ))}
           </div>
+          </div>
 
           <div className="bg-primary text-secondary rounded-2xl p-5 sm:p-12 border border-tertiary/25">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-8 mb-5 sm:mb-8 border-b border-secondary/10">
               <div>
-                <p className="text-secondary uppercase tracking-[0.24em] text-[11px] font-semibold mb-2">
+                <p className="text-secondary uppercase tracking-[0.24em] text-xs font-semibold mb-2">
                   Private Events &amp; Galas
                 </p>
                 <h3 className="font-serif text-3xl sm:text-4xl text-secondary font-normal">
@@ -561,13 +568,13 @@ export default function WeddingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {eventTypes.map((evt) => (
                 <div key={evt.title} className="space-y-2">
-                  <span className="text-[10.5px] uppercase tracking-[0.2em] text-secondary font-semibold">
+                  <span className="text-xs uppercase tracking-[0.2em] text-secondary font-semibold">
                     {evt.index}
                   </span>
                   <h4 className="font-serif text-2xl text-secondary font-normal">
                     {evt.title}
                   </h4>
-                  <p className="text-xs sm:text-sm text-secondary/70 font-light leading-relaxed">
+                  <p className="text-xs sm:text-sm text-secondary/70 font-normal leading-relaxed">
                     {evt.desc}
                   </p>
                 </div>

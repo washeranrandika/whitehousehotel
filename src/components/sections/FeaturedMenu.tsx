@@ -145,12 +145,12 @@ export async function FeaturedMenu() {
   const ledgerDishes = featuredItems.slice(2, 6);
 
   return (
-    <section className="py-12 sm:py-20 lg:py-32 bg-secondary">
+    <section className="py-12 sm:py-20 lg:py-32 short:py-20 bg-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-12 border-b border-tertiary/10">
           <div className="max-w-2xl">
-            <p className="text-primary uppercase tracking-[0.26em] text-[11px] font-semibold mb-3">
+            <p className="text-primary uppercase tracking-[0.26em] text-xs font-semibold mb-3">
               03 · From the Pass · 100% Natural &amp; Halal
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal text-primary tracking-[-0.015em] leading-[1.03]">
@@ -160,7 +160,7 @@ export async function FeaturedMenu() {
           </div>
 
           <div className="flex flex-col sm:items-end gap-3">
-            <p className="text-tertiary text-sm font-light max-w-sm lg:text-right leading-relaxed">
+            <p className="text-tertiary text-sm font-normal max-w-sm lg:text-right leading-relaxed">
               Every sauce, spice roast, and coastal plate is cooked fresh to order
               without artificial flavour enhancers.
             </p>
@@ -194,18 +194,18 @@ export async function FeaturedMenu() {
                   unoptimized={!isKnownImageSource(dish.image)}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-primary/80 backdrop-blur-md text-secondary text-[10px] uppercase tracking-[0.2em] font-semibold px-3.5 py-1.5 rounded-full">
+                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-primary/80 backdrop-blur-md text-secondary text-xs uppercase tracking-[0.2em] font-semibold px-3.5 py-1.5 rounded-none">
                   <Sparkles className="w-3 h-3 text-secondary" />
                   <span>Chef&apos;s Signature</span>
                 </div>
-                <div className="absolute bottom-4 right-4 bg-secondary/95 backdrop-blur-md text-primary font-semibold text-sm tabular-nums px-4 py-1.5 rounded-full shadow-md">
+                <div className="absolute bottom-4 right-4 bg-secondary/95 backdrop-blur-md text-primary font-semibold text-sm tabular-nums px-4 py-1.5 rounded-none shadow-md">
                   {formatPrice(dish.basePrice)}
                 </div>
               </Link>
 
               <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-primary font-semibold mb-2">
+                  <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-primary font-semibold mb-2">
                     <span>{dish.category}</span>
                     {dish.prepTime && (
                       <span className="inline-flex items-center gap-1 text-tertiary font-normal">
@@ -217,7 +217,7 @@ export async function FeaturedMenu() {
                   <h3 className="font-serif text-3xl font-normal text-primary group-hover:text-primary transition-colors mb-2.5">
                     {dish.name}
                   </h3>
-                  <p className="text-tertiary text-sm leading-relaxed font-light mb-5">
+                  <p className="text-tertiary text-sm leading-relaxed font-normal mb-5">
                     {dish.description}
                   </p>
                 </div>
@@ -233,7 +233,7 @@ export async function FeaturedMenu() {
                   </div>
                   <Link
                     href="/menu"
-                    className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary group-hover:text-primary inline-flex items-center gap-1.5"
+                    className="text-xs font-semibold uppercase tracking-[0.18em] text-primary group-hover:text-primary inline-flex items-center gap-1.5"
                  >
                     <span>Order / View</span>
                     <ArrowRight className="w-3 h-3 text-primary" />
@@ -248,10 +248,10 @@ export async function FeaturedMenu() {
         {ledgerDishes.length> 0 && (
           <div className="mt-6 sm:mt-10 bg-secondary rounded-2xl border border-tertiary/8 p-4 sm:p-10">
             <div className="flex items-center justify-between pb-3.5 sm:pb-5 mb-4 sm:mb-7 border-b border-tertiary/10">
-              <span className="text-[11px] uppercase tracking-[0.24em] font-semibold text-primary">
+              <span className="text-xs uppercase tracking-[0.24em] font-semibold text-primary">
                 Selected House Classics · À La Carte
               </span>
-              <span className="text-[11px] uppercase tracking-[0.18em] text-tertiary hidden sm:inline">
+              <span className="text-xs uppercase tracking-[0.18em] text-tertiary hidden sm:inline">
                 Dine-In · Garden Lawn · Takeaway
               </span>
             </div>
@@ -284,12 +284,12 @@ export async function FeaturedMenu() {
                       </span>
                     </div>
 
-                    <p className="text-[10.5px] uppercase tracking-[0.18em] text-primary font-medium mt-0.5 mb-1.5">
+                    <p className="text-xs uppercase tracking-[0.18em] text-primary font-medium mt-0.5 mb-1.5">
                       {item.category}
                       {item.prepTime ? ` · ${item.prepTime} min` : ""}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-tertiary font-light leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-tertiary font-normal leading-relaxed line-clamp-2">
                       {item.description}
                     </p>
                   </div>

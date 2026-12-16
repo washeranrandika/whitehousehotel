@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata, SITE_NAME } from "@/lib/seo";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { VisitInfoBar } from "@/components/sections/VisitInfoBar";
 import { ExperienceFeatures } from "@/components/sections/ExperienceFeatures";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { FeaturedMenu } from "@/components/sections/FeaturedMenu";
@@ -24,6 +25,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <VisitInfoBar />
       <ExperienceFeatures />
       <AboutPreview />
       <FeaturedMenu />

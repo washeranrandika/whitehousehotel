@@ -8,11 +8,9 @@ interface FadeUpProps {
   delay?: number;
   duration?: number;
   className?: string;
-  /** Distance in px to travel upward */
   y?: number;
 }
 
-/** Single element fade-up on scroll into view */
 export function FadeUp({ children, delay = 0, duration = 0.6, className, y = 40 }: FadeUpProps) {
   return (
     <motion.div
@@ -34,7 +32,6 @@ interface StaggerContainerProps {
   delayChildren?: number;
 }
 
-/** Container that staggers its direct motion children */
 export function StaggerContainer({ children, className, stagger = 0.1, delayChildren = 0.1 }: StaggerContainerProps) {
   return (
     <motion.div
@@ -57,7 +54,6 @@ export function StaggerContainer({ children, className, stagger = 0.1, delayChil
   );
 }
 
-/** Child item to use inside StaggerContainer */
 export function StaggerItem({ children, className, y = 40 }: { children: ReactNode; className?: string; y?: number }) {
   return (
     <motion.div
@@ -72,7 +68,6 @@ export function StaggerItem({ children, className, y = 40 }: { children: ReactNo
   );
 }
 
-/** Slide in from left */
 export function SlideInLeft({ children, delay = 0, className }: FadeUpProps) {
   return (
     <motion.div
@@ -87,7 +82,6 @@ export function SlideInLeft({ children, delay = 0, className }: FadeUpProps) {
   );
 }
 
-/** Slide in from right */
 export function SlideInRight({ children, delay = 0, className }: FadeUpProps) {
   return (
     <motion.div
@@ -102,7 +96,6 @@ export function SlideInRight({ children, delay = 0, className }: FadeUpProps) {
   );
 }
 
-/** Scale + fade in - for gallery images */
 export function ScaleFadeIn({ children, delay = 0, className }: FadeUpProps) {
   return (
     <motion.div

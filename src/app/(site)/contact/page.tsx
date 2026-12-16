@@ -118,7 +118,7 @@ function ContactFormSection() {
           Reservation &amp; Private Enquiry
         </h2>
         {prefilledType && (
-          <span className="inline-flex items-center gap-1.5 bg-primary text-secondary text-[11px] uppercase tracking-[0.16em] font-semibold px-3.5 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-1.5 bg-primary text-secondary text-xs uppercase tracking-[0.16em] font-semibold px-3.5 py-1.5 rounded-none">
             <Sparkles className="w-3 h-3 text-secondary" />
             <span>{prefilledType}</span>
           </span>
@@ -127,7 +127,7 @@ function ContactFormSection() {
 
       {submitted ? (
         <div className="text-center py-12">
-          <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-secondary rounded-none flex items-center justify-center mx-auto mb-4">
             <Send className="w-7 h-7 text-tertiary" />
           </div>
           <h3 className="font-serif text-3xl text-primary mb-2">
@@ -271,15 +271,15 @@ function ContactFormSection() {
 export default function ContactPage() {
   return (
     <>
-      <div className="bg-primary px-4 sm:px-6 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 text-center border-b border-tertiary/20">
-        <p className="text-secondary uppercase tracking-[0.28em] text-[11px] font-semibold mb-4">
+      <div className="bg-primary px-4 sm:px-6 pt-24 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 short:pt-32 short:pb-14 text-center border-b border-tertiary/20">
+        <p className="text-secondary uppercase tracking-[0.28em] text-xs font-semibold mb-4">
           Concierge &amp; Reservations
         </p>
         <h1 className="font-serif text-5xl md:text-6xl text-secondary font-normal mb-4">
           Plan Your{" "}
           <span className="italic text-secondary">Visit or Celebration</span>
         </h1>
-        <p className="text-secondary/70 text-base sm:text-lg max-w-xl mx-auto font-light">
+        <p className="text-secondary/70 text-base sm:text-lg max-w-xl mx-auto font-normal">
           Speak directly with our hospitality desk for garden tables, 250-guest
           ballroom tours, or boutique suite stays.
         </p>
@@ -310,8 +310,8 @@ export default function ContactPage() {
                     {
                       icon: MessageCircle,
                       label: "WhatsApp",
-                      value: "071 600 9100",
-                      href: "https://wa.me/94716009100",
+                      value: "070 110 0062",
+                      href: "https://wa.me/94701100062",
                     },
                     {
                       icon: MapPin,
@@ -333,7 +333,7 @@ export default function ContactPage() {
                           <Icon className="w-4 h-4 text-primary group-hover:text-secondary transition-colors" />
                         </div>
                         <div>
-                          <p className="text-[11px] text-tertiary uppercase tracking-wider">
+                          <p className="text-xs text-tertiary uppercase tracking-wider">
                             {label}
                           </p>
                           <p className="text-primary text-sm font-medium group-hover:text-primary transition-colors">
@@ -357,7 +357,7 @@ export default function ContactPage() {
                     ["Sunday", "7:00 AM – 11:00 PM"],
                   ].map(([day, hours]) => (
                     <div key={day} className="flex justify-between">
-                      <span className="text-tertiary font-light">{day}</span>
+                      <span className="text-tertiary font-normal">{day}</span>
                       <span className="text-primary font-medium">{hours}</span>
                     </div>
                   ))}
@@ -379,14 +379,14 @@ export default function ContactPage() {
           <div className="mt-10 sm:mt-16 pt-8 sm:pt-14 border-t border-tertiary/10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-8">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.26em] font-semibold text-primary mb-2">
+                <p className="text-xs uppercase tracking-[0.26em] font-semibold text-primary mb-2">
                   Location &amp; Directions
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-primary">
                   Find White House{" "}
                   <span className="italic text-primary">on the Map</span>
                 </h2>
-                <p className="text-tertiary text-sm font-light mt-1">
+                <p className="text-tertiary text-sm font-normal mt-1">
                   {HOTEL_ADDRESS.displayFull}
                 </p>
               </div>

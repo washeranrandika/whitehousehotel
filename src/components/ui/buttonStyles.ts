@@ -33,7 +33,7 @@ export function getButtonClassName(
   className?: string
 ) {
   return cn(
-    "inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+    "inline-flex items-center justify-center gap-2.5 rounded-none font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
     variantStyles[variant],
     sizeStyles[size],
     className

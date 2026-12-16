@@ -11,7 +11,6 @@ import {
   X,
   Calendar,
   Utensils,
-  Heart,
   Phone,
   Clock,
   ArrowUpRight,
@@ -24,12 +23,11 @@ import { cn } from "@/lib/utils";
 const precinctChapters = [
   {
     href: "/menu",
-    shortLabel: "Dine",
+    shortLabel: "Menu",
     title: "Kitchen & Garden Menu",
     subtitle: "200+ natural Halal Sri Lankan & coastal dishes",
     index: "01",
-    image: "/images/food/garlic_butter_prawns_1785926162414.png",
-    group: "left",
+    image: "/images/hero/kitchen.jpg",
   },
   {
     href: "/wedding",
@@ -37,8 +35,7 @@ const precinctChapters = [
     title: "The 250-Guest Ballroom",
     subtitle: "Botanical & chandelier wedding receptions",
     index: "02",
-    image: "/images/IMG_0998.PNG",
-    group: "left",
+    image: "/images/hero/ballroom.jpg",
   },
   {
     href: "/services",
@@ -46,26 +43,23 @@ const precinctChapters = [
     title: "Boutique Suites & Precinct",
     subtitle: "Sunlit upstairs rooms, catering & private lawns",
     index: "03",
-    image: "/images/main-1.PNG",
-    group: "left",
+    image: "/images/hero/mansion.jpg",
   },
   {
     href: "/about",
-    shortLabel: "Story",
+    shortLabel: "About",
     title: "Heritage & Stewardship",
     subtitle: "Guided by Mr. Tikiri Kumara since 2009",
     index: "04",
     image: "/images/food/hoppers_1785926180683.png",
-    group: "right",
   },
   {
     href: "/gallery",
-    shortLabel: "Lookbook",
+    shortLabel: "Gallery",
     title: "Estate Visual Archive",
     subtitle: "Architecture, garden patio & banquet craft",
     index: "05",
-    image: "/images/outdoor-patio.jpg",
-    group: "right",
+    image: "/images/hero/garden.jpg",
   },
   {
     href: "/blog",
@@ -74,12 +68,21 @@ const precinctChapters = [
     subtitle: "Culinary dispatches & celebration guides",
     index: "06",
     image: "/images/food/chicken_biryani_1785926200420.png",
-    group: "right",
   },
 ];
 
-const leftWingLinks = precinctChapters.filter((c) => c.group === "left");
-const rightWingLinks = precinctChapters.filter((c) => c.group === "right");
+const drawerChapters = [
+  ...precinctChapters,
+  {
+    href: "/contact",
+    shortLabel: "Contact",
+    title: "Reservations & Private Desk",
+    subtitle: "Table bookings, ballroom tours & suite enquiries",
+    index: "07",
+    image: "/images/hero/mansion.jpg",
+  },
+];
+
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -109,7 +112,20 @@ export function Navbar() {
 
   return (
     <>
-      
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setDrawerOpenPath(null)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-primary/25 backdrop-blur-[2px]"
+          />
+        )}
+      </AnimatePresence>
+
       <div
         className={cn(
           "fixed inset-x-0 z-50 px-2.5 sm:px-6 transition-all duration-300 pointer-events-none",
@@ -118,144 +134,102 @@ export function Navbar() {
       >
         <header
           className={cn(
-            "pointer-events-auto max-w-7xl mx-auto transition-all duration-300 bg-primary/95 backdrop-blur-2xl border border-secondary/15 shadow-lg",
+            "pointer-events-auto max-w-7xl mx-auto transition-all duration-300 bg-secondary/80 backdrop-blur-2xl border border-tertiary/10 shadow-[0_10px_40px_-20px_rgb(var(--color-primary)/0.35)]",
             isScrolled && !drawerOpen
               ? "rounded-xl px-3 sm:px-6 py-1.5 sm:py-2"
-              : "rounded-2xl px-3 sm:px-6 py-2 sm:py-3"
+              : "rounded-2xl px-3 sm:px-6 py-2 sm:py-3 short:py-2"
           )}
         >
           
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-5">
-            
-            <div className="flex items-center justify-self-start gap-3.5 xl:gap-5">
+          <div className="flex items-center justify-between gap-3 sm:gap-6">
+            <Link
+              href="/"
+              onClick={() => setDrawerOpenPath(null)}
+              aria-label="White House Hotel & Family Restaurant Home"
+              className="shrink-0 transition-opacity duration-200 hover:opacity-90"
+            >
+              <BrandLogo priority compact={isScrolled && !drawerOpen} />
+            </Link>
+
+            <nav
+              className="hidden lg:flex items-center gap-5 xl:gap-7"
+              aria-label="Primary"
+            >
+              {precinctChapters.map((link) => {
+                const active =
+                  pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setDrawerOpenPath(null)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative py-1 text-xs uppercase tracking-[0.18em] font-medium whitespace-nowrap transition-colors duration-200 group",
+                      active ? "text-primary" : "text-primary/70 hover:text-primary"
+                    )}
+                  >
+                    {link.shortLabel}
+                    <span
+                      className={cn(
+                        "absolute inset-x-0 -bottom-0.5 h-px bg-primary transition-transform duration-300 origin-center",
+                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      )}
+                    />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <LinkButton
+                variant="outline"
+                size="sm"
+                href="tel:0716009100"
+                title="Reservations: 071 600 9100"
+                aria-label="Call reservations 071 600 9100"
+                className="hidden md:inline-flex gap-2 px-3 py-2 text-xs font-medium normal-case tracking-wide whitespace-nowrap"
+              >
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden xl:inline">071 600 9100</span>
+              </LinkButton>
+
+              <LinkButton
+                variant="primary"
+                size="sm"
+                href="/contact#booking-form"
+                onClick={() => setDrawerOpenPath(null)}
+                className="gap-1.5 sm:gap-2 text-xs sm:text-xs px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap group"
+              >
+                <span>Book</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </LinkButton>
+
               <Button
                 type="button"
-                variant={drawerOpen ? "secondary" : "outlineInverse"}
+                variant={drawerOpen ? "primary" : "outline"}
                 size="sm"
                 onClick={toggleDrawer}
                 aria-expanded={drawerOpen}
-                aria-label="Open visual precinct menu"
-                className="group gap-2 rounded-full px-3 sm:px-3.5 py-2 text-[10.5px] whitespace-nowrap shrink-0"
+                aria-label={drawerOpen ? "Close menu" : "Open menu"}
+                className="group gap-2 rounded-none px-3 py-2 text-xs whitespace-nowrap"
               >
                 {drawerOpen ? (
                   <X className="w-3.5 h-3.5" />
                 ) : (
                   <span className="flex flex-col gap-[3.5px] w-3.5" aria-hidden="true">
-                    <span className={cn("h-[1.5px] w-full rounded-full transition-all group-hover:w-2.5", drawerOpen ? "bg-primary" : "bg-secondary group-hover:bg-primary")} />
-                    <span className={cn("h-[1.5px] w-2.5 rounded-full transition-all group-hover:w-full", drawerOpen ? "bg-primary/70" : "bg-secondary/70 group-hover:bg-primary")} />
+                    <span className="h-[1.5px] w-full rounded-full bg-primary group-hover:bg-secondary transition-colors" />
+                    <span className="h-[1.5px] w-2.5 rounded-full bg-primary/70 group-hover:bg-secondary transition-all group-hover:w-full" />
                   </span>
                 )}
-                <span className="hidden sm:inline">
-                  {drawerOpen ? "Close" : "Explore"}
+                <span className="hidden sm:inline lg:hidden">
+                  {drawerOpen ? "Close" : "Menu"}
                 </span>
               </Button>
-
-              <nav
-                className="hidden lg:flex items-center gap-4 xl:gap-6"
-                aria-label="Primary experiences"
-              >
-                {leftWingLinks.map((link) => {
-                  const active = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setDrawerOpenPath(null)}
-                      className={cn(
-                        "relative py-1 text-[11px] uppercase tracking-[0.18em] font-medium whitespace-nowrap transition-colors duration-200 group",
-                        active ? "text-secondary" : "text-secondary/70 hover:text-secondary"
-                      )}
-                    >
-                      {link.shortLabel}
-                      <span
-                        className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-px bg-secondary transition-transform duration-300 origin-center",
-                          active
-                            ? "scale-x-100"
-                            : "scale-x-0 group-hover:scale-x-100"
-                        )}
-                      />
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-
-            
-            <Link
-              href="/"
-              onClick={() => setDrawerOpenPath(null)}
-              aria-label="White House Hotel & Family Restaurant Home"
-              className="justify-self-center shrink-0 px-2 sm:px-7 xl:px-9 transition-opacity duration-200 hover:opacity-90"
-            >
-              <BrandLogo
-                light
-                centered
-                priority
-                compact={isScrolled && !drawerOpen}
-              />
-            </Link>
-
-            
-            <div className="flex items-center justify-self-end gap-2.5 sm:gap-3.5 xl:gap-5">
-              <nav
-                className="hidden xl:flex items-center gap-5"
-                aria-label="Editorial chapters"
-              >
-                {rightWingLinks.map((link) => {
-                  const active =
-                    pathname === link.href ||
-                    pathname.startsWith(`${link.href}/`);
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setDrawerOpenPath(null)}
-                      className={cn(
-                        "relative py-1 text-[11px] uppercase tracking-[0.18em] font-medium whitespace-nowrap transition-colors duration-200 group",
-                        active ? "text-secondary" : "text-secondary/70 hover:text-secondary"
-                      )}
-                    >
-                      {link.shortLabel}
-                      <span
-                        className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-px bg-secondary transition-transform duration-300 origin-center",
-                          active
-                            ? "scale-x-100"
-                            : "scale-x-0 group-hover:scale-x-100"
-                        )}
-                      />
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <LinkButton
-                variant="outlineInverse"
-                size="sm"
-                href="tel:0716009100"
-                title="Concierge Desk: 071 600 9100"
-                aria-label="Call Concierge Desk 071 600 9100"
-                className="hidden md:inline-flex gap-2 px-3 py-2 text-[11px] font-medium normal-case tracking-wide whitespace-nowrap shrink-0"
-              >
-                <Phone className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden lg:inline xl:hidden">071 600 9100</span>
-              </LinkButton>
-
-              <LinkButton
-                variant="secondary"
-                size="sm"
-                href="/contact#booking-form"
-                onClick={() => setDrawerOpenPath(null)}
-                className="gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] px-3 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap shrink-0 group"
-              >
-                <span>Reserve</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </LinkButton>
             </div>
           </div>
 
-          
           <AnimatePresence>
             {drawerOpen && (
               <motion.div
@@ -265,55 +239,53 @@ export function Navbar() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="pt-4 sm:pt-6 mt-3 sm:mt-4 border-t border-secondary/15 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 pb-2 sm:pb-3 max-h-[78vh] overflow-y-auto no-scrollbar">
-                  
-                  <div className="lg:col-span-7 space-y-1">
-                    <p className="text-[10px] uppercase tracking-[0.28em] text-secondary/55 font-semibold mb-3">
-                      The Precinct Directory
+                <div
+                  data-lenis-prevent
+                  className="pt-4 sm:pt-5 mt-3 sm:mt-4 border-t border-primary/15 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 pb-3 max-h-[calc(100svh-5.75rem)] overflow-y-auto overscroll-contain"
+                >
+                  <div className="lg:col-span-8">
+                    <p className="text-xs uppercase tracking-[0.28em] text-primary/75 font-semibold mb-3">
+                      Explore the hotel
                     </p>
-                    <div className="divide-y divide-secondary/10">
-                      {[
-                        ...precinctChapters,
-                        {
-                          href: "/contact",
-                          shortLabel: "Contact",
-                          title: "Reservations & Private Desk",
-                          subtitle: "Table bookings, ballroom tours & suite enquiries",
-                          index: "07",
-                          image: "/images/main-1.PNG",
-                          group: "right",
-                        },
-                      ].map((chapter) => {
-                        const active = pathname === chapter.href;
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 border-t border-primary/10">
+                      {drawerChapters.map((chapter, idx) => {
+                        const active =
+                          pathname === chapter.href ||
+                          pathname.startsWith(`${chapter.href}/`);
+                        const isFullSpan = idx === drawerChapters.length - 1;
                         return (
                           <Link
                             key={chapter.href}
                             href={chapter.href}
                             onMouseEnter={() => setHoveredChapter(chapter)}
+                            onFocus={() => setHoveredChapter(chapter)}
                             onClick={() => setDrawerOpenPath(null)}
-                            className="group py-3 flex items-center justify-between gap-4 transition-colors"
+                            className={cn(
+                              "group py-2.5 sm:py-3 border-b border-primary/10 flex items-center justify-between gap-3 transition-colors",
+                              isFullSpan && "md:col-span-2"
+                            )}
                           >
-                            <div className="flex items-baseline gap-4 min-w-0">
-                              <span className="text-[10.5px] font-semibold tracking-[0.2em] text-secondary/45 tabular-nums shrink-0">
+                            <div className="flex items-baseline gap-3 min-w-0">
+                              <span className="text-xs font-semibold tracking-[0.2em] text-primary/75 tabular-nums shrink-0">
                                 {chapter.index}
                               </span>
                               <div className="min-w-0">
                                 <p
                                   className={cn(
-                                    "font-serif text-2xl sm:text-3xl leading-tight transition-colors truncate",
+                                    "font-serif text-xl sm:text-2xl leading-snug transition-colors truncate",
                                     active
-                                      ? "italic text-secondary"
-                                      : "text-secondary/85 group-hover:text-secondary"
+                                      ? "italic text-primary"
+                                      : "text-primary/85 group-hover:text-primary"
                                   )}
                                 >
                                   {chapter.title}
                                 </p>
-                                <p className="text-xs text-secondary/50 font-light truncate hidden sm:block">
+                                <p className="text-xs text-primary/70 font-normal truncate hidden sm:block mt-0.5">
                                   {chapter.subtitle}
                                 </p>
                               </div>
                             </div>
-                            <span className="w-8 h-8 rounded-full border border-secondary/15 flex items-center justify-center text-secondary/60 group-hover:border-secondary group-hover:bg-secondary group-hover:text-primary transition-all shrink-0">
+                            <span className="w-8 h-8 rounded-none border border-primary/15 flex items-center justify-center text-primary/75 group-hover:border-primary group-hover:bg-primary group-hover:text-secondary transition-all shrink-0">
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </span>
                           </Link>
@@ -322,8 +294,7 @@ export function Navbar() {
                     </div>
                   </div>
 
-                  
-                  <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+                  <div className="lg:col-span-4 flex flex-col justify-between gap-4">
                     <div className="hidden lg:block relative aspect-[16/10] rounded-xl overflow-hidden border border-secondary/15 bg-primary">
                       <AnimatePresence mode="sync">
                         <motion.div
@@ -338,13 +309,13 @@ export function Navbar() {
                             src={hoveredChapter.image}
                             alt={hoveredChapter.title}
                             fill
-                            sizes="440px"
+                            sizes="400px"
                             className="object-cover"
                           />
                         </motion.div>
                       </AnimatePresence>
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent p-4 flex flex-col justify-end">
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-secondary/70 font-semibold">
+                        <span className="text-xs uppercase tracking-[0.22em] text-secondary/70 font-semibold">
                           Chapter {hoveredChapter.index} · Preview
                         </span>
                         <p className="font-serif italic text-xl text-secondary">
@@ -353,14 +324,13 @@ export function Navbar() {
                       </div>
                     </div>
 
-                    
-                    <div className="rounded-xl bg-secondary/5 border border-secondary/10 p-4 sm:p-5 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] uppercase tracking-[0.18em] text-secondary/85 font-semibold">
+                    <div className="rounded-xl bg-primary/5 border border-primary/10 p-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-primary/85 font-semibold">
                         <span className="inline-flex items-center gap-1.5">
                           <ShieldCheck className="w-3.5 h-3.5" />
                           100% Halal &amp; Natural
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-secondary/65">
+                        <span className="inline-flex items-center gap-1.5 text-primary/75">
                           <Clock className="w-3.5 h-3.5" />
                           6 AM – 11 PM
                         </span>
@@ -368,20 +338,20 @@ export function Navbar() {
 
                       <div className="grid grid-cols-2 gap-2.5 pt-1">
                         <LinkButton
-                          variant="outlineInverse"
+                          variant="outline"
                           size="sm"
                           href="tel:0716009100"
-                          className="gap-2 py-2.5 px-3 text-[11px]"
+                          className="gap-2 py-2.5 px-3 text-xs"
                         >
                           <Phone className="w-3.5 h-3.5" />
                           <span>071 600 9100</span>
                         </LinkButton>
                         <LinkButton
-                          variant="secondary"
+                          variant="primary"
                           size="sm"
                           href="/wedding"
                           onClick={() => setDrawerOpenPath(null)}
-                          className="gap-2 py-2.5 px-3 text-[11px]"
+                          className="gap-2 py-2.5 px-3 text-xs"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>250-Pax Hall</span>
@@ -398,29 +368,30 @@ export function Navbar() {
 
       
       <div className="md:hidden fixed bottom-2.5 inset-x-3 z-40">
-        <div className="bg-primary/95 backdrop-blur-xl border border-secondary/20 rounded-full shadow-2xl grid grid-cols-3 divide-x divide-secondary/10 overflow-hidden">
+        <div className="bg-primary/95 backdrop-blur-xl border border-secondary/20 rounded-none shadow-2xl grid grid-cols-3 divide-x divide-secondary/10 overflow-hidden">
           <Link
             href="/menu"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-secondary/90 hover:text-secondary"
+            className="flex items-center justify-center gap-1.5 py-3 text-xs font-medium text-secondary/90 hover:text-secondary"
           >
             <Utensils className="w-3.5 h-3.5 text-secondary/75" />
-            <span>Dine</span>
+            <span>Menu</span>
           </Link>
-          <Link
-            href="/wedding"
-            className="flex items-center justify-center gap-1.5 py-3 text-[11px] font-medium text-secondary/90 hover:text-secondary"
+          <a
+            href="tel:0716009100"
+            aria-label="Call reservations 071 600 9100"
+            className="flex items-center justify-center gap-1.5 py-3 text-xs font-medium text-secondary/90 hover:text-secondary"
           >
-            <Heart className="w-3.5 h-3.5 text-secondary/75" />
-            <span>Weddings</span>
-          </Link>
+            <Phone className="w-3.5 h-3.5 text-secondary/75" />
+            <span>Call</span>
+          </a>
           <LinkButton
             variant="secondary"
             size="sm"
             href="/contact#booking-form"
-            className="flex-1 gap-1.5 py-3 text-[11px] rounded-none"
+            className="flex-1 gap-1.5 py-3 text-xs rounded-none"
           >
             <Calendar className="w-3.5 h-3.5" />
-            <span>Reserve</span>
+            <span>Book</span>
           </LinkButton>
         </div>
       </div>

@@ -186,7 +186,7 @@ export default async function MenuPage() {
     "@context": "https://schema.org",
     "@type": "Menu",
     "@id": `${getSiteUrl()}/menu#menu`,
-    name: `${SITE_NAME} — 100% Natural Halal Menu`,
+    name: `${SITE_NAME} - 100% Natural Halal Menu`,
     description:
       "Over 200 additive-free Sri Lankan Rice & Curry, coastal seafood, saffron biryanis, and artisanal desserts prepared fresh daily.",
     url: toAbsoluteUrl("/menu"),
