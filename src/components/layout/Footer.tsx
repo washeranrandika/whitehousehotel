@@ -40,7 +40,7 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-secondary/80 border-t border-tertiary/15 pb-16 md:pb-0">
+    <footer className="bg-primary text-secondary/80 border-t border-tertiary/15 pb-20 md:pb-0">
       <div className="border-b border-tertiary/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 md:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10">
           <div className="space-y-4 max-w-2xl">
@@ -124,7 +124,7 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-[0.24em] font-semibold text-secondary pb-3 border-b border-tertiary/10">
               Explore
             </h4>
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 md:block md:space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link

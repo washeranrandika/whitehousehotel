@@ -11,6 +11,7 @@ import {
   X,
   Calendar,
   Utensils,
+  MessageCircle,
   Phone,
   Clock,
   ArrowUpRight,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
+import { CALL_HREF, WHATSAPP_URL } from "@/lib/seo";
 
 const precinctChapters = [
   {
@@ -200,7 +202,7 @@ export function Navbar() {
                 size="sm"
                 href="/contact#booking-form"
                 onClick={() => setDrawerOpenPath(null)}
-                className="gap-1.5 sm:gap-2 text-xs sm:text-xs px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap group"
+                className="hidden md:inline-flex gap-2 text-xs px-5 py-2.5 whitespace-nowrap group"
               >
                 <span>Book</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -223,8 +225,8 @@ export function Navbar() {
                     <span className="h-[1.5px] w-2.5 rounded-full bg-primary/70 group-hover:bg-secondary transition-all group-hover:w-full" />
                   </span>
                 )}
-                <span className="hidden sm:inline lg:hidden">
-                  {drawerOpen ? "Close" : "Menu"}
+                <span className="lg:hidden">
+                  {drawerOpen ? "Close" : "Explore"}
                 </span>
               </Button>
             </div>
@@ -341,20 +343,22 @@ export function Navbar() {
                           variant="outline"
                           size="sm"
                           href="tel:0716009100"
-                          className="gap-2 py-2.5 px-3 text-xs"
+                          className="gap-2 py-2.5 px-3 text-xs whitespace-nowrap"
                         >
                           <Phone className="w-3.5 h-3.5" />
-                          <span>071 600 9100</span>
+                          <span className="sm:hidden">Call us</span>
+                          <span className="hidden sm:inline">071 600 9100</span>
                         </LinkButton>
                         <LinkButton
                           variant="primary"
                           size="sm"
                           href="/wedding"
                           onClick={() => setDrawerOpenPath(null)}
-                          className="gap-2 py-2.5 px-3 text-xs"
+                          className="gap-2 py-2.5 px-3 text-xs whitespace-nowrap"
                         >
                           <Sparkles className="w-3.5 h-3.5" />
-                          <span>250-Pax Hall</span>
+                          <span className="sm:hidden">Weddings</span>
+                          <span className="hidden sm:inline">250-Pax Hall</span>
                         </LinkButton>
                       </div>
                     </div>
@@ -367,34 +371,52 @@ export function Navbar() {
       </div>
 
       
-      <div className="md:hidden fixed bottom-2.5 inset-x-3 z-40">
-        <div className="bg-primary/95 backdrop-blur-xl border border-secondary/20 rounded-none shadow-2xl grid grid-cols-3 divide-x divide-secondary/10 overflow-hidden">
+      {/* Phone tab bar: the four things guests do most */}
+      <nav
+        aria-label="Quick actions"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-primary/95 backdrop-blur-xl border-t border-secondary/15 pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-4">
+          {[
+            { href: "/menu", label: "Menu", icon: Utensils },
+            { href: CALL_HREF, label: "Call", icon: Phone },
+            { href: WHATSAPP_URL, label: "WhatsApp", icon: MessageCircle, external: true },
+          ].map(({ href, label, icon: Icon, external }) => {
+            const active = href === pathname;
+            const cls = cn(
+              "flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-medium transition-colors",
+              active ? "text-secondary" : "text-secondary/75 hover:text-secondary"
+            );
+            const inner = (
+              <>
+                <Icon className="w-5 h-5" aria-hidden="true" />
+                <span>{label}</span>
+              </>
+            );
+            return href.startsWith("/") ? (
+              <Link key={label} href={href} className={cls} aria-current={active ? "page" : undefined}>
+                {inner}
+              </Link>
+            ) : (
+              <a
+                key={label}
+                href={href}
+                className={cls}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {inner}
+              </a>
+            );
+          })}
           <Link
-            href="/menu"
-            className="flex items-center justify-center gap-1.5 py-3 text-xs font-medium text-secondary/90 hover:text-secondary"
-          >
-            <Utensils className="w-3.5 h-3.5 text-secondary/75" />
-            <span>Menu</span>
-          </Link>
-          <a
-            href="tel:0716009100"
-            aria-label="Call reservations 071 600 9100"
-            className="flex items-center justify-center gap-1.5 py-3 text-xs font-medium text-secondary/90 hover:text-secondary"
-          >
-            <Phone className="w-3.5 h-3.5 text-secondary/75" />
-            <span>Call</span>
-          </a>
-          <LinkButton
-            variant="secondary"
-            size="sm"
             href="/contact#booking-form"
-            className="flex-1 gap-1.5 py-3 text-xs rounded-none"
+            className="flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-semibold bg-secondary text-primary"
           >
-            <Calendar className="w-3.5 h-3.5" />
+            <Calendar className="w-5 h-5" aria-hidden="true" />
             <span>Book</span>
-          </LinkButton>
+          </Link>
         </div>
-      </div>
+      </nav>
     </>
   );
 }

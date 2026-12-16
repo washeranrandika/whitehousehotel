@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import Link from "next/link";
-import { Plus, Mail, Eye } from "lucide-react";
+import { Mail } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 export default async function ContactsPage() {

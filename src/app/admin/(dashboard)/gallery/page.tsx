@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Upload, Trash2, X } from "lucide-react";
+import { Upload, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 type Category = "RESTAURANT" | "WEDDING" | "FOOD" | "EVENTS" | "HOTEL";

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Search,
   Sparkles,
@@ -195,13 +194,14 @@ export function MenuClient({
               </Button>
             </div>
           ) : viewMode === "cards" ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
               {filtered.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-secondary rounded-2xl overflow-hidden border border-tertiary/8 shadow-lg hover:shadow-lg transition-all duration-500 group flex flex-col justify-between"
+                  className="bg-secondary rounded-2xl overflow-hidden border border-tertiary/8 shadow-lg hover:shadow-lg transition-all duration-500 group grid grid-cols-[7.5rem_1fr] md:flex md:flex-col md:justify-between"
                 >
-                  <div className="aspect-[4/3] bg-secondary img-zoom relative overflow-hidden">
+                  {/* Phones: compact row with a thumbnail. Tablet and up: photo card. */}
+                  <div className="min-h-[8.5rem] md:min-h-0 md:aspect-[4/3] bg-secondary img-zoom relative overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -210,7 +210,7 @@ export function MenuClient({
                       unoptimized={!isKnownImageSource(item.image)}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                    <div className="absolute top-3.5 left-3.5 hidden md:flex items-center gap-2">
                       <span className="bg-secondary/95 backdrop-blur-md text-primary text-xs uppercase tracking-[0.18em] font-semibold px-3 py-1 rounded-none">
                         {item.category}
                       </span>
@@ -221,22 +221,33 @@ export function MenuClient({
                         </span>
                       )}
                     </div>
-                    <span className="absolute bottom-3.5 right-3.5 bg-primary/90 backdrop-blur-md text-secondary text-sm font-semibold tabular-nums px-3.5 py-1 rounded-none">
+                    <span className="absolute bottom-3.5 right-3.5 hidden md:inline bg-primary/90 backdrop-blur-md text-secondary text-sm font-semibold tabular-nums px-3.5 py-1 rounded-none">
                       {formatPrice(item.basePrice)}
                     </span>
                   </div>
 
-                  <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
+                  <div className="p-3.5 sm:p-6 flex-1 flex flex-col justify-between min-w-0">
                     <div>
-                      <h2 className="font-serif text-2xl sm:text-[26px] font-normal text-primary group-hover:text-primary transition-colors leading-snug mb-1.5 sm:mb-2">
+                      <p className="md:hidden flex items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] text-tertiary mb-1">
+                        <span className="inline-flex items-center gap-1.5 min-w-0">
+                          <span className="truncate">{item.category}</span>
+                          {item.isFeatured && (
+                            <Sparkles className="w-3.5 h-3.5 shrink-0 text-accent" aria-label="Chef's signature" />
+                          )}
+                        </span>
+                        <span className="text-sm font-semibold text-primary tabular-nums normal-case tracking-normal shrink-0">
+                          {formatPrice(item.basePrice)}
+                        </span>
+                      </p>
+                      <h2 className="font-serif text-xl sm:text-[26px] font-normal text-primary group-hover:text-primary transition-colors leading-snug mb-1.5 sm:mb-2">
                         {item.name}
                       </h2>
-                      <p className="text-tertiary text-sm leading-relaxed font-normal mb-3.5 sm:mb-5 line-clamp-3">
+                      <p className="text-tertiary text-sm leading-relaxed font-normal mb-2.5 sm:mb-5 line-clamp-2 md:line-clamp-3">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 sm:pt-4 border-t border-tertiary/8">
+                    <div className="flex items-center justify-between pt-2.5 sm:pt-4 border-t border-tertiary/8">
                       <div className="flex items-center gap-2 flex-wrap">
                         <SpiceBadge level={item.spiceLevel} />
                         {item.dietaryTags?.map((tag) => (

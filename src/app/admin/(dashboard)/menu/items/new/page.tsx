@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowLeft, Upload } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
@@ -30,7 +30,7 @@ export default function NewMenuItemPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<any>({
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<any>({
     resolver: zodResolver(schema),
     defaultValues: {
       spiceLevel: "NONE",

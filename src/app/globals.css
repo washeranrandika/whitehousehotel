@@ -180,3 +180,28 @@ body {
 }
 
 
+
+/* Phones: turn card grids into a swipeable row where the next card peeks in */
+@media (max-width: 767px) {
+  .mobile-rail {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.875rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .mobile-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-rail > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+    margin-top: 0 !important;
+  }
+}

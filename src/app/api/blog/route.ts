@@ -9,7 +9,7 @@ export async function GET() {
       orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
     });
     return NextResponse.json(posts);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch posts" }, { status: 500 });
   }
 }

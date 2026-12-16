@@ -78,7 +78,7 @@ export function GalleryPreview() {
         </FadeUp>
 
         
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-5 mt-7 sm:mt-12">
+        <div className="mobile-rail grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-5 mt-7 sm:mt-12">
           {lookbookFrames.map((frame, i) => (
             <ScaleFadeIn key={frame.id} delay={i * 0.05} className={frame.span}>
               <Link

@@ -335,7 +335,7 @@ export default function WeddingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 mt-7 sm:mt-12">
+          <div className="mobile-rail grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8 mt-7 sm:mt-12">
             {[
               {
                 step: "Zone I · Arrival",
@@ -524,7 +524,7 @@ export default function WeddingPage() {
             </p>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="mobile-rail lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {facilities.map(({ icon: Icon, label, desc }) => (
               <div
                 key={label}

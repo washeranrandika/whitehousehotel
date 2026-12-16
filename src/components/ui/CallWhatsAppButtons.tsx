@@ -22,13 +22,13 @@ export function CallWhatsAppButtons({
   className,
 }: CallWhatsAppButtonsProps) {
   return (
-    <div className={cn("grid gap-2.5", block ? "grid-cols-1 sm:grid-cols-2" : "sm:inline-grid sm:grid-cols-2", className)}>
+    <div className={cn("grid grid-cols-2 gap-2.5", block ? "w-full" : "w-full sm:w-auto sm:inline-grid", className)}>
       <LinkButton
         variant={inverse ? "secondary" : "primary"}
         size="lg"
         href={CALL_HREF}
         aria-label={`Call ${CALL_NUMBER_DISPLAY}`}
-        className="gap-2 px-5 whitespace-nowrap"
+        className="gap-2 px-3 sm:px-5 whitespace-nowrap"
       >
         <Phone className="w-4 h-4" aria-hidden="true" />
         <span>Call</span>
@@ -40,7 +40,7 @@ export function CallWhatsAppButtons({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Check on WhatsApp ${WHATSAPP_NUMBER_DISPLAY}`}
-        className="gap-2 px-5 whitespace-nowrap"
+        className="gap-2 px-3 sm:px-5 whitespace-nowrap"
       >
         <MessageCircle className="w-4 h-4" aria-hidden="true" />
         <span>WhatsApp</span>

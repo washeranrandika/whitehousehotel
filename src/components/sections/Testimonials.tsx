@@ -69,12 +69,12 @@ export function Testimonials() {
         </FadeUp>
 
         <StaggerContainer
-          className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-7 mt-7 sm:mt-12"
+          className="mobile-rail grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-7 mt-7 sm:mt-12"
           stagger={0.09}
           delayChildren={0.06}
         >
           {testimonials.map((item) => (
-            <StaggerItem key={item.id} y={24}>
+            <StaggerItem key={item.id} y={24} className="h-full">
               <article className="h-full bg-secondary rounded-2xl border border-tertiary/8 p-5 sm:p-8 shadow-lg flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4 sm:mb-6">

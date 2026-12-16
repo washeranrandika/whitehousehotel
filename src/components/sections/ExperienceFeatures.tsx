@@ -104,7 +104,7 @@ export function ExperienceFeatures() {
           </div>
         </FadeUp>
 
-        <div className="pt-7 sm:pt-12 space-y-5 sm:space-y-8 lg:space-y-[14vh]">
+        <div className="mobile-rail pt-7 sm:pt-12 space-y-5 sm:space-y-8 lg:space-y-[14vh]">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
@@ -113,10 +113,10 @@ export function ExperienceFeatures() {
                 className="lg:sticky"
                 style={{ top: `calc(7.5rem + ${idx * 1.75}rem)` }}
               >
-                <FadeUp y={28} delay={idx * 0.05}>
+                <FadeUp y={28} delay={idx * 0.05} className="h-full">
                   <Link
                     href={pillar.href}
-                    className="group grid grid-cols-1 lg:grid-cols-12 bg-secondary overflow-hidden border border-tertiary/12 shadow-[0_24px_60px_-30px_rgb(var(--color-primary)/0.4)]"
+                    className="group h-full grid grid-cols-1 content-start lg:grid-cols-12 bg-secondary overflow-hidden border border-tertiary/12 shadow-[0_24px_60px_-30px_rgb(var(--color-primary)/0.4)]"
                   >
                     <div className="relative lg:col-span-7 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(30rem,calc(100svh-12rem))] overflow-hidden bg-sand">
                       <Image

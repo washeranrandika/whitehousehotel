@@ -73,12 +73,12 @@ export function LatestBlogs() {
         </FadeUp>
 
         <StaggerContainer
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-7 sm:mt-12"
+          className="mobile-rail grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-7 sm:mt-12"
           stagger={0.1}
           delayChildren={0.08}
         >
           {latestPosts.map((post) => (
-            <StaggerItem key={post.id} y={24}>
+            <StaggerItem key={post.id} y={24} className="h-full">
               <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-secondary border border-tertiary/10 img-zoom">
                   <Image
