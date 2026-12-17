@@ -204,10 +204,22 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-tertiary/10 bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-xs tracking-[0.12em] uppercase text-secondary/75">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col lg:flex-row justify-between items-center gap-3 sm:gap-4 text-center lg:text-left text-xs tracking-[0.12em] uppercase text-secondary/75">
           <p>
             &copy; {new Date().getFullYear()} White House Hotel &amp; Restaurant. All
             rights reserved.
+          </p>
+          <p>
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://sheranrandika.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Sheran Randika | Software Engineer & Full-Stack Developer"
+              className="text-secondary hover:text-accent underline underline-offset-4 transition-colors"
+            >
+              Sheran Randika
+            </a>
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-secondary transition-colors">
