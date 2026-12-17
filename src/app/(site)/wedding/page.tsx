@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { CallWhatsAppButtons } from "@/components/ui/CallWhatsAppButtons";
@@ -267,7 +267,6 @@ export default function WeddingPage() {
           alt="White House Grand Wedding Ballroom with botanical green walls and marble floors"
           fill
           preload
-          quality={90}
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -341,13 +340,13 @@ export default function WeddingPage() {
                 step: "Zone I · Arrival",
                 title: "White Colonnade Entrance",
                 desc: "Dedicated glass-enclosed Wedding Hall entrance, manicured courtyard photo lawn, and 200+ private parking bays.",
-                src: "/images/main-1.PNG",
+                src: "/images/main-1.jpg",
               },
               {
                 step: "Zone II · Ceremony & Reception",
                 title: "Botanical Marble Ballroom",
                 desc: "High-ceilinged reception hall framed by lush vertical greenery, recessed architectural lighting, and clear sightlines for 250 guests.",
-                src: "/images/IMG_0998.PNG",
+                src: "/images/IMG_0998.jpg",
               },
               {
                 step: "Zone III · The Feast",

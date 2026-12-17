@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   ArrowUpRight,
   Utensils,
@@ -34,7 +34,7 @@ const pillars = [
     title: "The Grand Ballroom",
     description:
       "A luminous reception hall framed by biophilic botanical walls, chandelier lighting, bridal suites, and bespoke in-house banquet feasts orchestrated by dedicated wedding coordinators.",
-    image: "/images/IMG_0998.PNG",
+    image: "/images/IMG_0998.jpg",
     alt: "White House Grand Celebration & Wedding Ballroom",
     meta: "100 – 250 Pax · Full Production",
     cta: "Wedding Lookbook",
@@ -47,7 +47,7 @@ const pillars = [
     title: "Sunlit Boutique Suites",
     description:
       "Retreat upstairs behind white colonnades and pergola terraces to calm, air-conditioned deluxe rooms and family suites with crisp linens and 24/7 concierge care.",
-    image: "/images/main-1.PNG",
+    image: "/images/main-1.jpg",
     alt: "White House sunlit architectural mansion & boutique suites",
     meta: "Deluxe & Suites · 24/7 Concierge",
     cta: "Discover Stays",

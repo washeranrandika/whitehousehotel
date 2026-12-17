@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   Award,
   Leaf,
@@ -107,7 +107,6 @@ export default function AboutPage() {
           alt="White House Hotel & Restaurant sunlit white colonnades"
           fill
           preload
-          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-30"
         />
@@ -214,7 +213,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-12 sm:mb-20 lg:mb-24">
             {[
               {
-                src: "/images/main-1.PNG",
+                src: "/images/main-1.jpg",
                 label: "Sunlit White Colonnades",
               },
               {
@@ -222,7 +221,7 @@ export default function AboutPage() {
                 label: "Bougainvillea Garden Lawn",
               },
               {
-                src: "/images/IMG_0998.PNG",
+                src: "/images/IMG_0998.jpg",
                 label: "Botanical Marble Ballroom",
               },
               {

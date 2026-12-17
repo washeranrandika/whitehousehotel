@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { ArrowRight, Clock, Utensils, Sparkles } from "lucide-react";
 import { Prisma } from "@prisma/client";
 import { Badge, SpiceBadge } from "@/components/ui/Badge";

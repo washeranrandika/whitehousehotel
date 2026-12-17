@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/LinkButton";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeUp, ScaleFadeIn } from "@/components/ui/AnimatedSection";
 
@@ -11,7 +11,7 @@ const lookbookFrames = [
     id: "facade",
     category: "Architecture",
     label: "Sunlit White Colonnades & Wedding Entrance",
-    src: "/images/main-1.PNG",
+    src: "/images/main-1.jpg",
     span: "md:col-span-7",
     aspect: "aspect-[16/11]",
   },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {
   buildBreadcrumbJsonLd,
@@ -50,7 +50,7 @@ const services = [
     ],
     ctaLabel: "Enquire Suite Availability",
     ctaHref: "/contact?type=Boutique%20Suite%20Stay#booking-form",
-    imgSrc: "/images/main-1.PNG",
+    imgSrc: "/images/main-1.jpg",
   },
   {
     index: "02",
@@ -90,7 +90,7 @@ const services = [
     ],
     ctaLabel: "Open Wedding Lookbook",
     ctaHref: "/wedding",
-    imgSrc: "/images/IMG_0998.PNG",
+    imgSrc: "/images/IMG_0998.jpg",
   },
   {
     index: "04",
@@ -214,7 +214,6 @@ export default function ServicesPage() {
           alt="White House Hotel & Restaurant architectural precinct"
           fill
           preload
-          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

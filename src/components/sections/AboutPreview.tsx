@@ -2,7 +2,7 @@
 
 import { SlideInLeft, SlideInRight } from "@/components/ui/AnimatedSection";
 import { ArrowRight, Leaf } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { LinkButton } from "@/components/ui/LinkButton";
 
 export function AboutPreview() {

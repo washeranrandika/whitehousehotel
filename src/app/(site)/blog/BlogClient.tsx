@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Calendar, ArrowRight } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import type { JournalArticle } from "./posts-data";

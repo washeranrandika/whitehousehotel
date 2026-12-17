@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Phone } from "lucide-react";
 import { LinkButton } from "@/components/ui/LinkButton";
@@ -34,7 +34,7 @@ export function NotFoundView() {
   return (
     <section className="relative bg-primary text-secondary min-h-[80vh] sm:min-h-[85vh] flex items-center pt-24 pb-12 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 short:pt-32 short:pb-14 overflow-hidden">
       <Image
-        src="/images/main-1.PNG"
+        src="/images/main-1.jpg"
         alt="White House Hotel & Family Restaurant"
         fill
         priority

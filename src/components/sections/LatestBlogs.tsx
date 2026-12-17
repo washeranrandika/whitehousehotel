@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/LinkButton";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { ArrowRight, Calendar } from "lucide-react";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 import { formatDate } from "@/lib/utils";
@@ -26,7 +26,7 @@ const latestPosts = [
     title: "Choreographing a 250-Guest Ballroom Reception",
     excerpt:
       "From guest arrival under white colonnades to warm chandelier lighting, our events team shares timeless spatial planning notes.",
-    coverImage: "/images/IMG_0998.PNG",
+    coverImage: "/images/IMG_0998.jpg",
     category: "Venue Guide",
     publishedAt: new Date("2025-12-01"),
     slug: "planning-perfect-wedding-hall",

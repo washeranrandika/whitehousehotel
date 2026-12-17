@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -26,7 +26,7 @@ const lookbookItems: LookbookItem[] = [
     category: "Architecture & Lawn",
     label: "Sunlit White Colonnades & Pergola",
     caption: "The main architectural facade and dedicated Wedding Hall entrance.",
-    src: "/images/main-1.PNG",
+    src: "/images/main-1.jpg",
   },
   {
     id: "2",
@@ -40,7 +40,7 @@ const lookbookItems: LookbookItem[] = [
     category: "Grand Ballroom",
     label: "Botanical & Marble Grand Ballroom",
     caption: "Biophilic vertical greenery and recessed lighting hosting up to 250 guests.",
-    src: "/images/IMG_0998.PNG",
+    src: "/images/IMG_0998.jpg",
   },
   {
     id: "4",
@@ -134,7 +134,6 @@ export default function GalleryPage() {
           alt="White House Hotel & Restaurant Visual Lookbook"
           fill
           preload
-          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

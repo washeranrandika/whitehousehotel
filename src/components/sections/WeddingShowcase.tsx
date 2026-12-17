@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { CallWhatsAppButtons } from "@/components/ui/CallWhatsAppButtons";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -199,7 +199,7 @@ export function WeddingShowcase() {
               
               <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-secondary/12 bg-primary img-zoom shadow-2xl">
                 <Image
-                  src="/images/IMG_0998.PNG"
+                  src="/images/IMG_0998.jpg"
                   alt="White House Grand Celebration Ballroom with biophilic green walls"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

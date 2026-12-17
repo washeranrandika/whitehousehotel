@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -60,7 +60,6 @@ export default function BlogPage() {
           alt="The White House Journal - Culinary & Event Stories"
           fill
           preload
-          quality={90}
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />

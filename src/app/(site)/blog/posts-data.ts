@@ -36,7 +36,7 @@ export const JOURNAL_POSTS: JournalArticle[] = [
     publishedAt: new Date("2025-12-01"),
     author: "White House Events Team",
     isFeatured: false,
-    coverImage: "/images/IMG_0998.PNG",
+    coverImage: "/images/IMG_0998.jpg",
     content: `<p>Hosting 150 to 250 guests requires thoughtful spatial flow so elders, families, and the bridal party feel comfortable at every moment.</p><h2>1. Separate Arrival, Reception &amp; Buffet Zones</h2><p>At White House, guests step from our 200-car courtyard beneath sunlit white colonnades directly into the dedicated Wedding Hall entrance. Keeping the silver-service buffet in our adjacent chandelier promenade ensures the main marble ballroom stays serene and uncluttered for photographs.</p><h2>2. Sightlines &amp; Acoustic Warmth</h2><p>Arrange round banquet tables with generous 1.8-metre aisles radiating toward the floral stage, allowing effortless service and unobstructed views during Poruwa, Nikah, or toast ceremonies.</p><h2>3. Lighting Transitions</h2><p>Begin with bright architectural daylight washes for the grand entrance, then dim chandeliers to a warm amber glow as dinner opens.</p>`,
   },
   {

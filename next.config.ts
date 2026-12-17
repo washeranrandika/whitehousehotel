@@ -2,8 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 90, 95],
+    // Keep the number of generated variants low: Vercel Hobby allows only
+    // 5K image transformations/month (each width × format × quality counts).
+    formats: ["image/webp"],
+    qualities: [75],
+    deviceSizes: [640, 828, 1080, 1920],
+    imageSizes: [96, 256, 384],
+    minimumCacheTTL: 2678400, // 31 days
     remotePatterns: [
       {
         protocol: "https",

@@ -11,7 +11,7 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
-import Image, { type StaticImageData } from "next/image";
+import Image, { type StaticImageData } from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -264,7 +264,6 @@ export function HeroSection() {
                       alt={scene.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      quality={90}
                       placeholder="blur"
                       preload={idx === 0}
                       loading={idx === 0 ? undefined : "eager"}

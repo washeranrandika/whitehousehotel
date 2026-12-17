@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Star, Quote } from "lucide-react";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/ui/AnimatedSection";
 
